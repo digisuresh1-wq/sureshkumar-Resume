@@ -1,589 +1,1879 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#101827">
-<title>Sureshkumar Avula | Resume Studio</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b1120" />
+<title>Sureshkumar Avula | 8D Resume Studio</title>
 <style>
-:root{--accent:#174ea6;--soft:#eaf1ff;--ink:#172033;--muted:#536176;--paper:#fff;--line:#d9e0ea;--font:Arial,sans-serif;--radius:10px}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;color:#f8fafc;background:linear-gradient(125deg,#101827,#243b70,#3b2674,#075e62);background-size:300% 300%;animation:bgMove 18s ease infinite;min-height:100vh}
-@keyframes bgMove{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
-@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
-header{text-align:center;padding:20px 12px 10px;animation:enter .6s ease both}
-header h1{font-size:clamp(24px,4vw,38px);margin:0 0 6px;letter-spacing:.3px}
-header p{margin:0;color:#dbeafe;font-size:13.5px}
-.toolbar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;padding:10px 12px;background:#101827eb;backdrop-filter:blur(14px);box-shadow:0 8px 25px #0003}
-button,select,input{font:inherit}
-button,.toolbar select,.toolbar input[type=color],.upload-label{border:0;border-radius:8px;padding:8px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
-button{background:#2563eb;color:#fff;transition:transform .2s,box-shadow .2s}
-button:hover{transform:translateY(-2px);box-shadow:0 7px 18px #0004}
-button.secondary{background:#334155;color:#f8fafc}
-button.light{background:#e2e8f0;color:#172033}
-.toolbar select{background:#fff;color:#172033;max-width:225px}
-.toolbar input[type=color]{width:38px;height:34px;padding:2px;background:#fff}
-.upload-label{background:#0f766e;color:#fff;display:inline-flex;align-items:center}
-.toolbar input[type=file]{display:none}
-.db-pill{font-size:11.5px;padding:5px 10px;border-radius:999px;background:#14532d;color:#dcfce7;font-weight:700}
-.hint{text-align:center;font-size:12px;color:#dbeafe;padding:6px 12px 0}
+  :root {
+    --accent: #1d4ed8;
+    --soft: #eff6ff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --paper: #ffffff;
+    --line: #94a3b8;
+    --font: "Segoe UI", Arial, sans-serif;
+    --radius: 10px;
+    --page-pad: 9mm 11mm;
+    --page-scale: 1;
+    --glow-x: 50%;
+    --glow-y: 50%;
+    --text-3d: none;
+  }
 
-/* 50 Predefined Sections Drawer */
-.sec-drawer{display:none;position:fixed;top:58px;right:12px;width:min(420px,calc(100vw - 24px));max-height:74vh;overflow-y:auto;z-index:50;background:#fff;color:#172033;border:2px solid var(--accent);border-radius:10px;padding:12px;box-shadow:0 20px 45px #0008}
-.sec-drawer.open{display:block}
-.drawer-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cbd5e1;padding-bottom:6px;margin-bottom:8px}
-.drawer-top h3{margin:0;font-size:14px;color:var(--accent)}
-.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
-.preset-chip{text-align:left;background:#f8fafc;color:#172033;border:1px solid #cbd5e1;border-radius:6px;padding:6px 8px;font-size:11px;font-weight:600}
-.preset-chip:hover{background:var(--soft);border-color:var(--accent)}
+  * {
+    box-sizing: border-box;
+  }
 
-.workspace{padding:18px 10px 55px;perspective:1400px}
-.resume{width:min(210mm,96vw);margin:0 auto;background:var(--paper);color:var(--ink);border:1px solid #cbd5e1;border-top:7px solid var(--accent);border-radius:var(--radius);box-shadow:0 24px 70px #0007;overflow:hidden;font-family:var(--font);animation:enter .7s ease both;transition:transform .35s,box-shadow .35s}
-.resume:hover{transform:translateY(-3px) rotateX(.25deg);box-shadow:0 32px 80px #0009}
-.page{padding:11mm 13mm;position:relative}
-.page+.page{border-top:1px dashed #cbd5e1}
-.resume-header{display:flex;gap:16px;align-items:center;border-bottom:2px solid var(--accent);padding-bottom:11px;margin-bottom:10px}
-.photo-wrap{width:104px;height:118px;flex:0 0 104px;border:3px solid var(--accent);border-radius:var(--radius);overflow:hidden;background:var(--soft);display:grid;place-items:center}
-.photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.photo-placeholder{font-size:11px;color:var(--muted);text-align:center;padding:6px}
-.name{font-size:25px;line-height:1.12;font-weight:800;color:var(--accent);margin:0 0 4px}
-.role{font-size:12.5px;font-weight:700;margin-bottom:5px}
-.contact{font-size:10px;line-height:1.5;color:var(--muted);word-break:break-word}
-.section{margin:10px 0 0;animation:enter .45s ease both}
-.sec-title-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--accent);padding-bottom:3px;margin:0 0 5px}
-.section h2{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin:0}
-.del-sec{background:transparent;color:#b91c1c;padding:0 4px;font-size:12px;box-shadow:none}
-.del-sec:hover{transform:none;box-shadow:none}
-.section .body{font-size:10.3px;line-height:1.42;white-space:pre-line}
-.section .body[contenteditable=true]:focus,.editable:focus,.section h2[contenteditable=true]:focus{outline:2px dashed var(--accent);outline-offset:2px;border-radius:3px;background:#fefce8}
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.page-footer-bar{margin-top:12px;padding-top:6px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#64748b}
-.copy-brand{font-weight:700;color:var(--ink)}
+  body {
+    margin: 0;
+    font-family: var(--font);
+    color: #f8fafc;
+    background: radial-gradient(circle at 18% 18%, #1e3a8a 0%, #0f172a 50%, #2e1065 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
 
-.layout-sidebar .resume-header{background:var(--soft);margin:-11mm -13mm 11px;padding:11mm 13mm}
-.layout-minimal{border-top-width:2px}
-.layout-minimal .resume-header{border-bottom:1px solid var(--line)}
-.layout-bold .section h2{background:var(--accent);color:#fff;padding:4px 7px;border-radius:4px}
-.layout-bold .sec-title-row{border-bottom:0}
-.layout-editorial .name{font-family:Georgia,serif;font-weight:500;font-size:29px}
-.layout-classic .photo-wrap{border-radius:3px}
-.layout-rounded{--radius:16px}
-.layout-compact .page{padding:9.5mm 11.5mm}
-.layout-compact .section{margin-top:8px}
-.layout-compact .section .body{font-size:9.9px;line-height:1.36}
+  /* 100 Pointer / Touch Effects Layer */
+  #fxLayer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 90;
+    overflow: hidden;
+  }
 
-@media(max-width:640px){
- .toolbar{position:relative}
- .resume{width:100%;border-radius:6px}
- .page{padding:16px 14px}
- .resume-header{align-items:flex-start;gap:12px}
- .photo-wrap{width:84px;height:96px;flex-basis:84px}
- .name{font-size:21px}
- .two-col,.preset-grid{grid-template-columns:1fr}
-}
+  .fx-particle {
+    position: fixed;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: fxAnim 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
 
-@page{size:A4 portrait;margin:8mm 9mm}
-@media print{
- body{background:#fff!important;animation:none!important;color:#000!important}
- header,.toolbar,.hint,.sec-drawer,.del-sec{display:none!important}
- .workspace{padding:0!important}
- .resume{width:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;animation:none!important}
- .page{padding:0!important}
- .page+.page{border-top:0!important;break-before:page;page-break-before:always}
- .section,.resume-header,.page-footer-bar{break-inside:avoid;page-break-inside:avoid;animation:none!important}
- body.print-bw,body.print-bw .resume,body.print-bw .resume *{filter:grayscale(100%)!important}
- body.print-bw .resume{--accent:#000!important;--soft:#fff!important;--ink:#000!important;--muted:#222!important;--line:#000!important;background:#fff!important;color:#000!important}
- body.print-bw .section h2{color:#000!important;border-color:#000!important}
- body.print-bw .layout-bold .section h2{background:#eee!important;color:#000!important}
- *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  @keyframes fxAnim {
+    0% {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+    }
+    65% {
+      opacity: 0.95;
+      transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -22px))) scale(1.2) rotate(var(--rot, 140deg));
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(-50% + var(--tx, 0px)), calc(-50% + var(--ty, -38px))) scale(0.15) rotate(var(--rot, 240deg));
+    }
+  }
+
+  /* Header */
+  .hero-top {
+    text-align: center;
+    padding: 16px 12px 8px;
+  }
+
+  .hero-top h1 {
+    margin: 0 0 4px;
+    font-size: clamp(22px, 3.8vw, 34px);
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  .hero-top p {
+    margin: 0;
+    font-size: 12.5px;
+    color: #dbeafe;
+  }
+
+  /* Studio Control Bar */
+  .studio-toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(11, 17, 32, 0.94);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(148, 163, 184, 0.25);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.3);
+    padding: 7px 9px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tool-btn,
+  .tool-upload {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .tool-btn.dark {
+    background: #1e293b;
+    color: #f1f5f9;
+    border: 1px solid #334155;
+  }
+
+  .tool-btn.active {
+    outline: 2px solid #38bdf8;
+  }
+
+  .tool-upload {
+    background: #0f766e;
+  }
+
+  .tool-upload input {
+    display: none;
+  }
+
+  .tool-select,
+  .tool-color {
+    height: 27px;
+    border-radius: 6px;
+    border: 1px solid #475569;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 11px;
+    padding: 0 5px;
+    max-width: 175px;
+  }
+
+  .tool-color {
+    width: 28px;
+    padding: 1px;
+    cursor: pointer;
+  }
+
+  .db-badge {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #14532d;
+    color: #dcfce7;
+  }
+
+  /* Live Box Adjustment Bar when Editing a Box */
+  .box-adjust-bar {
+    display: none;
+    position: fixed;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 75;
+    background: rgba(15, 23, 42, 0.96);
+    color: #f8fafc;
+    border: 2px solid #38bdf8;
+    border-radius: 10px;
+    padding: 6px 10px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+    justify-content: center;
+    max-width: calc(100vw - 20px);
+  }
+
+  .box-adjust-bar.visible {
+    display: flex;
+  }
+
+  .adj-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #7dd3fc;
+    margin-right: 4px;
+  }
+
+  .adj-btn {
+    background: #1e293b;
+    color: #ffffff;
+    border: 1px solid #475569;
+    border-radius: 5px;
+    padding: 3px 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .adj-btn:hover {
+    background: var(--accent);
+    border-color: #38bdf8;
+  }
+
+  .adj-btn.warn {
+    background: #7f1d1d;
+    border-color: #f87171;
+  }
+
+  /* 50 Predefined Sections Drawer */
+  .drawer-50 {
+    display: none;
+    position: fixed;
+    top: 56px;
+    right: 12px;
+    width: min(420px, calc(100vw - 24px));
+    max-height: 74vh;
+    overflow-y: auto;
+    z-index: 60;
+    background: #ffffff;
+    color: #0f172a;
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+  }
+
+  .drawer-50.open {
+    display: block;
+  }
+
+  .drawer-hdr {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #cbd5e1;
+  }
+
+  .drawer-hdr h3 {
+    margin: 0;
+    font-size: 13px;
+    color: var(--accent);
+  }
+
+  .drawer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+
+  .drawer-item {
+    text-align: left;
+    background: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    padding: 5px 7px;
+    font-size: 10.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  /* A4 Stage */
+  .a4-stage {
+    padding: 16px 10px 76px;
+    display: flex;
+    justify-content: center;
+    perspective: 1800px;
+  }
+
+  .a4-card {
+    width: 210mm;
+    max-width: 100%;
+    background: var(--paper);
+    color: var(--ink);
+    border-radius: var(--radius);
+    border: 2px solid var(--accent);
+    padding: var(--page-pad);
+    font-size: calc(9.8pt * var(--page-scale));
+    line-height: 1.38;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, padding 0.2s ease;
+  }
+
+  .a4-card.mode-8d::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+      320px circle at var(--glow-x) var(--glow-y),
+      rgba(56, 189, 248, 0.14),
+      rgba(168, 85, 247, 0.07) 45%,
+      transparent 75%
+    );
+    z-index: 2;
+  }
+
+  .sheet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+    border: 1.5px solid var(--accent);
+    border-radius: 8px;
+    background: var(--soft);
+    position: relative;
+    z-index: 4;
+  }
+
+  .header-copy {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .res-name {
+    margin: 0 0 3px;
+    font-size: calc(22pt * var(--page-scale));
+    font-weight: 800;
+    color: var(--accent);
+    text-shadow: var(--text-3d);
+    line-height: 1.1;
+  }
+
+  .res-role {
+    font-size: calc(10.4pt * var(--page-scale));
+    font-weight: 700;
+    margin-bottom: 3px;
+    color: var(--ink);
+    text-shadow: var(--text-3d);
+  }
+
+  .res-contact {
+    font-size: calc(9pt * var(--page-scale));
+    color: var(--muted);
+    line-height: 1.38;
+  }
+
+  .photo-box {
+    width: 102px;
+    height: 118px;
+    flex: 0 0 102px;
+    border-radius: 8px;
+    border: 2.5px solid var(--accent);
+    background: #ffffff;
+    overflow: hidden;
+  }
+
+  .photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  /* Sections & Neat Line-by-Line Items */
+  .sections-stack {
+    position: relative;
+    z-index: 4;
+  }
+
+  .sec-block {
+    margin-top: 8px;
+    padding: 7px 9px;
+    border-radius: 7px;
+    border: 1.5px solid var(--line);
+    background: #ffffff;
+  }
+
+  .sec-block.dragging {
+    opacity: 0.55;
+    border: 2px dashed var(--accent);
+  }
+
+  .sec-block.drag-over {
+    border-top: 3px solid var(--accent);
+  }
+
+  .sec-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1.5px solid var(--accent);
+    padding-bottom: 3px;
+    margin-bottom: 5px;
+  }
+
+  .sec-title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .drag-handle {
+    cursor: grab;
+    user-select: none;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .drag-handle:active {
+    cursor: grabbing;
+  }
+
+  .sec-symbol {
+    font-size: 12.5px;
+  }
+
+  .sec-heading {
+    margin: 0;
+    font-size: calc(10.8pt * var(--page-scale));
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--accent);
+    text-shadow: var(--text-3d);
+  }
+
+  .sec-controls {
+    display: inline-flex;
+    gap: 3px;
+  }
+
+  .mini-ctrl {
+    background: #e2e8f0;
+    color: #0f172a;
+    border: none;
+    border-radius: 4px;
+    padding: 1px 5px;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mini-ctrl:hover {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .mini-ctrl.del {
+    background: #fee2e2;
+    color: #991b1b;
+  }
+
+  /* Editable Box with Drag-Resize & Rotate Cursors */
+  .editable-box {
+    position: relative;
+    padding: 5px 7px;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    min-height: 28px;
+    max-width: 100%;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+
+  .editable-box.editing-active {
+    border: 1.5px dashed var(--accent);
+    background: #fefce8;
+  }
+
+  .line-row {
+    display: block;
+    margin-bottom: 2.5px;
+    font-size: calc(9.5pt * var(--page-scale));
+    line-height: 1.36;
+  }
+
+  .line-row:last-child {
+    margin-bottom: 0;
+  }
+
+  .resize-grip {
+    position: absolute;
+    right: 2px;
+    bottom: 2px;
+    width: 12px;
+    height: 12px;
+    cursor: nwse-resize;
+    border-right: 2.5px solid var(--accent);
+    border-bottom: 2.5px solid var(--accent);
+    display: none;
+  }
+
+  .rotate-grip {
+    position: absolute;
+    right: 18px;
+    bottom: 2px;
+    width: 12px;
+    height: 12px;
+    cursor: grab;
+    font-size: 10px;
+    line-height: 12px;
+    text-align: center;
+    color: var(--accent);
+    display: none;
+  }
+
+  .rotate-grip:active {
+    cursor: grabbing;
+  }
+
+  .editable-box.editing-active .resize-grip,
+  .editable-box.editing-active .rotate-grip {
+    display: block;
+  }
+
+  /* Signature & Footer */
+  .signature-zone {
+    margin-top: 9px;
+    padding: 7px 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 7px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    position: relative;
+    z-index: 4;
+  }
+
+  .sig-box {
+    text-align: right;
+  }
+
+  .sig-script {
+    font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
+    font-size: 19pt;
+    color: var(--accent);
+    text-shadow: var(--text-3d);
+    line-height: 1.05;
+  }
+
+  .sig-line {
+    border-top: 1.5px solid var(--ink);
+    padding-top: 2px;
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--ink);
+    min-width: 165px;
+  }
+
+  .sheet-footer {
+    margin-top: 7px;
+    padding-top: 5px;
+    border-top: 1.5px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 8.8pt;
+    color: var(--muted);
+    position: relative;
+    z-index: 4;
+  }
+
+  .brand-mark {
+    font-weight: 800;
+    color: var(--ink);
+  }
+
+  /* Save Modal */
+  .save-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(2, 6, 23, 0.78);
+    backdrop-filter: blur(8px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .save-modal.open {
+    display: flex;
+  }
+
+  .save-modal-card {
+    width: min(460px, 100%);
+    background: linear-gradient(145deg, #0f172a, #1e293b);
+    color: #f8fafc;
+    border: 2px solid #38bdf8;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 0 36px rgba(56, 189, 248, 0.45);
+  }
+
+  .pulse-ring {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    border: 4px solid transparent;
+    border-top-color: #38bdf8;
+    border-right-color: #a855f7;
+    animation: spinRing 0.9s linear infinite;
+  }
+
+  @keyframes spinRing {
+    to { transform: rotate(360deg); }
+  }
+
+  .file-name-box {
+    margin: 10px 0;
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: #020617;
+    border: 1px dashed #38bdf8;
+    font-family: "Courier New", monospace;
+    font-size: 12.5px;
+    color: #7dd3fc;
+    word-break: break-all;
+  }
+
+  .folder-hint-box {
+    background: rgba(15, 118, 110, 0.25);
+    border: 1px solid #2dd4bf;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #ccfbf1;
+    margin-bottom: 12px;
+  }
+
+  /* B&W Mode */
+  body.bw-print,
+  body.bw-print .a4-card,
+  body.bw-print .a4-card * {
+    filter: grayscale(100%) !important;
+  }
+
+  body.bw-print .a4-card {
+    --accent: #000000 !important;
+    --soft: #ffffff !important;
+    --ink: #000000 !important;
+    --muted: #222222 !important;
+    --line: #000000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  @media (max-width: 640px) {
+    .studio-toolbar {
+      position: relative;
+    }
+    .a4-stage {
+      display: block;
+      padding: 12px 8px 76px;
+    }
+    .a4-card {
+      width: 100%;
+      padding: 12px 10px;
+    }
+    .sheet-header {
+      flex-direction: column-reverse;
+      text-align: center;
+    }
+    .signature-zone {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .sig-box {
+      text-align: left;
+    }
+    .drawer-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 6.5mm 7.5mm;
+  }
+
+  @media print {
+    body {
+      background: #ffffff !important;
+      color: #000000 !important;
+    }
+    .hero-top,
+    .studio-toolbar,
+    .drawer-50,
+    .save-modal,
+    .box-adjust-bar,
+    .drag-handle,
+    .sec-controls,
+    .resize-grip,
+    .rotate-grip,
+    #fxLayer {
+      display: none !important;
+    }
+    .a4-stage {
+      padding: 0 !important;
+      display: block !important;
+      perspective: none !important;
+    }
+    .a4-card {
+      width: 100% !important;
+      max-width: 100% !important;
+      border: 1.5px solid #0f172a !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      transform: none !important;
+      padding: 6mm 7mm !important;
+      background: #ffffff !important;
+    }
+    .a4-card::before {
+      display: none !important;
+    }
+    .sheet-header,
+    .sec-block,
+    .signature-zone {
+      border: 1.2px solid #334155 !important;
+      background: #ffffff !important;
+      margin-top: 6px !important;
+      padding: 6px 8px !important;
+    }
+    .editable-box {
+      border: none !important;
+      padding: 2px 0 !important;
+      background: transparent !important;
+    }
+    .sec-block,
+    .sheet-header,
+    .signature-zone,
+    .sheet-footer {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    * {
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+  }
 </style>
 </head>
 <body>
-<header>
-<h1>SURESHKUMAR AVULA</h1>
-<p>Professional Resume Studio · 500 Design Combinations · 2-Page ATS Layout · Live DB Sync</p>
+
+<div id="fxLayer"></div>
+
+<header class="hero-top">
+  <h1>SURESHKUMAR AVULA</h1>
+  <p>8D Executive Resume Studio · 100 Effects &amp; 100 Sounds · Text 3D · Live Box Adjuster · A4 Live DB</p>
 </header>
 
-<div class="toolbar">
-  <label class="upload-label">Upload Photo<input id="photoInput" type="file" accept="image/*"></label>
-  <button id="useDefaultPhotoBtn" class="secondary" type="button">Default Photo</button>
-  <select id="templateSelect" aria-label="Choose resume template"></select>
-  <button id="open50Btn" type="button">+ 50 Sections</button>
-  <button id="addSection" class="secondary" type="button">+ Custom Section</button>
-  <input id="accentPicker" type="color" value="#174ea6" title="Accent colour">
-  <span class="db-pill" id="dbStatus">DB Synced</span>
-  <button id="colourPdf" type="button">Colour PDF</button>
-  <button id="bwPdf" class="secondary" type="button">B/W PDF</button>
-  <button id="reset" class="light" type="button">Reset DB</button>
+<div class="studio-toolbar" id="studioToolbar">
+  <label class="tool-upload">Photo<input type="file" id="photoInput" accept="image/*" /></label>
+  <button type="button" class="tool-btn dark" id="defaultPhotoBtn">Default Pic</button>
+  <select id="themeSelect" class="tool-select" title="Themes"></select>
+  <select id="fontSelect" class="tool-select" title="Font Family"></select>
+  <select id="text3dSelect" class="tool-select" title="Text 3D Effect"></select>
+  <select id="effect100Select" class="tool-select" title="100 Pointer Effects"></select>
+  <select id="sound100Select" class="tool-select" title="100 Sound Effects"></select>
+
+  <input type="color" id="accentPicker" class="tool-color" value="#1d4ed8" title="Accent Color" />
+  <input type="color" id="textColorPicker" class="tool-color" value="#0f172a" title="Text Color" />
+
+  <button type="button" class="tool-btn dark" id="fmtBold" title="Bold"><b>B</b></button>
+  <button type="button" class="tool-btn dark" id="fmtItalic" title="Italic"><i>I</i></button>
+  <button type="button" class="tool-btn dark" id="fmtUnderline" title="Underline"><u>U</u></button>
+  <button type="button" class="tool-btn dark" id="fmtMark" title="Highlight">Mark</button>
+
+  <select id="marginSelect" class="tool-select" title="Page Margins">
+    <option value="7mm 9mm">Margin: Compact</option>
+    <option value="9mm 11mm" selected>Margin: Standard A4</option>
+    <option value="12mm 14mm">Margin: Wide A4</option>
+  </select>
+  <select id="scaleSelect" class="tool-select" title="Content Scale">
+    <option value="0.93">Scale: 93% (2-Page Fit)</option>
+    <option value="1" selected>Scale: 100% (Default)</option>
+    <option value="1.05">Scale: 105% (Larger)</option>
+  </select>
+
+  <button type="button" class="tool-btn dark active" id="toggle8dBtn">8D: ON</button>
+  <button type="button" class="tool-btn dark active" id="toggleFxBtn">100 FX: ON</button>
+  <button type="button" class="tool-btn dark active" id="toggleSfxBtn">100 SFX: ON</button>
+
+  <button type="button" class="tool-btn" id="open50Drawer">+ 50 Sections</button>
+  <button type="button" class="tool-btn dark" id="addCustomBtn">+ Custom</button>
+  <span class="db-badge" id="dbBadge">DB Synced</span>
+  <button type="button" class="tool-btn" id="saveColorPdfBtn">Colour PDF</button>
+  <button type="button" class="tool-btn dark" id="saveBwPdfBtn">B/W PDF</button>
+  <button type="button" class="tool-btn dark" id="resetDbBtn">Reset DB</button>
 </div>
 
-<aside class="sec-drawer" id="secDrawer">
-  <div class="drawer-top">
+<!-- Live Floating Box Adjustment Controls when any editable box is selected -->
+<div class="box-adjust-bar" id="boxAdjustBar">
+  <span class="adj-label" id="adjBoxName">Box Adjust:</span>
+  <button type="button" class="adj-btn" id="adjWPlus">W+</button>
+  <button type="button" class="adj-btn" id="adjWMinus">W-</button>
+  <button type="button" class="adj-btn" id="adjHPlus">H+</button>
+  <button type="button" class="adj-btn" id="adjHMinus">H-</button>
+  <button type="button" class="adj-btn" id="adjPadPlus">Pad+</button>
+  <button type="button" class="adj-btn" id="adjPadMinus">Pad-</button>
+  <button type="button" class="adj-btn" id="adjFontPlus">Text+</button>
+  <button type="button" class="adj-btn" id="adjFontMinus">Text-</button>
+  <button type="button" class="adj-btn" id="adjRotPlus">Rot+</button>
+  <button type="button" class="adj-btn" id="adjRotMinus">Rot-</button>
+  <button type="button" class="adj-btn warn" id="adjReset">Reset Box</button>
+  <button type="button" class="adj-btn" id="adjClose">Done</button>
+</div>
+
+<aside class="drawer-50" id="drawer50">
+  <div class="drawer-hdr">
     <h3>50 Predefined Sections (Click to Add)</h3>
-    <button id="close50Btn" class="secondary" type="button">Close</button>
+    <button type="button" class="tool-btn dark" id="closeDrawer50">Close</button>
   </div>
-  <div class="preset-grid" id="presetGrid"></div>
+  <div class="drawer-grid" id="drawer50Grid"></div>
 </aside>
 
-<div class="hint">Click any name, heading or paragraph to edit — all changes auto-save to DB. Use “Colour PDF” or “B/W PDF” to save a 2-page PDF.</div>
+<div class="save-modal" id="saveModal">
+  <div class="save-modal-card">
+    <div class="pulse-ring"></div>
+    <h3 style="margin:0 0 6px;font-size:18px;color:#38bdf8;">Preparing Bordered A4 PDF...</h3>
+    <p style="margin:0;font-size:12px;color:#cbd5e1;">Save PDF using this file name:</p>
+    <div class="file-name-box" id="generatedFileName">Sureshkumar_Avula_06122026:04:03:00</div>
+    <div class="folder-hint-box">
+      Folder: <strong>sureshkumar Avula resume</strong> (create if missing and save inside it).
+    </div>
+    <button type="button" class="tool-btn" id="proceedPrintBtn" style="width:100%;justify-content:center;padding:9px;">
+      Open Print / Save PDF Now
+    </button>
+    <button type="button" class="tool-btn dark" id="cancelModalBtn" style="width:100%;justify-content:center;margin-top:6px;">
+      Cancel
+    </button>
+  </div>
+</div>
 
-<main class="workspace">
-  <article class="resume layout-classic" id="resume">
-    <!-- PAGE 1 -->
-    <section class="page" id="page1">
-      <div class="resume-header">
-        <div class="photo-wrap">
-          <img id="profilePhoto" src="File_000000001dcc8211a3b43cf0c66358a3.png" alt="" hidden>
-          <div class="photo-placeholder" id="photoPlaceholder">SURESHKUMAR<br>AVULA</div>
-        </div>
-        <div>
-          <h1 class="name editable" contenteditable="true" data-key="full_name">Sureshkumar Avula</h1>
-          <div class="role editable" contenteditable="true" data-key="headline">AI In-Charge &amp; Faculty (CBSE 417) | Mathematics &amp; English Educator | IT Coordinator &amp; Lab In-Charge | Former IT Team Lead</div>
-          <div class="contact editable" contenteditable="true" data-key="contact_info">Piduguralla, Palnadu, Andhra Pradesh, India · DOB: 27-07-1994 · Father: Avula Yedukondalu<br>Portfolio: digisuresh1-wq.github.io/sureshkumar-Resume · LinkedIn: linkedin.com/in/sureshkumar-avula</div>
-        </div>
+<main class="a4-stage">
+  <article class="a4-card mode-8d" id="a4Card">
+    <header class="sheet-header">
+      <div class="header-copy">
+        <h1 class="res-name" contenteditable="true" data-key="full_name">Sureshkumar Avula</h1>
+        <div class="res-role" contenteditable="true" data-key="headline">AI In-Charge &amp; Faculty (CBSE 417) | IT Coordinator &amp; Lab In-Charge | Java &amp; Selenium Developer/QA Lead | SQL DB Specialist</div>
+        <div class="res-contact" contenteditable="true" data-key="contact_info">Piduguralla, Palnadu, Andhra Pradesh, India · DOB: 27-07-1994 · Father: Avula Yedukondalu
+Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: https://www.linkedin.com/in/sureshkumar-avula</div>
       </div>
-
-      <div class="section">
-        <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_summary_title">Professional Summary</h2></div>
-        <div class="body" contenteditable="true" data-key="summary_body">Versatile Educator, IT Coordinator, and Automation Builder with multi-year IT industry progression up to Team Lead (including Google Pixel Watch initiatives at Virtusa India Pvt. Ltd. and enterprise work at Trigent Software for Surya Deco Products) combined with school academic and operational leadership across CBSE Artificial Intelligence (Subject Code 417), NCERT &amp; IIT Foundation Mathematics (Classes 6–10), AI/IT lab operations, and automated school systems.</div>
+      <div class="photo-box">
+        <img id="profilePhoto" alt="Sureshkumar Avula Profile" />
       </div>
+    </header>
 
-      <div class="two-col">
-        <div>
-          <div class="section">
-            <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_core_title">Core Strengths</h2></div>
-            <div class="body" contenteditable="true" data-key="core_body">• CBSE AI (417) &amp; NCERT / IIT Foundation Math (Classes 6–10)
-• AI/IT Lab Operations &amp; School IT Coordination
-• Timetable, School Diary &amp; Assessment Automation
-• Team Leadership, Reporting &amp; Quality Execution
-• Student Mentoring &amp; Academic Administration</div>
-          </div>
+    <div class="sections-stack" id="sectionsStack"></div>
 
-          <div class="section">
-            <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_tech_title">Technical &amp; Creative Skills</h2></div>
-            <div class="body" contenteditable="true" data-key="tech_body">• Python (pandas, openpyxl, python-docx, PyMuPDF, Selenium)
-• Excel VBA Macros, Google Apps Script &amp; HTML/CSS/JS
-• Firebase Realtime Database / Firestore &amp; GitHub Pages
-• Generative AI Workflows, Filmora, CapCut &amp; Smart Boards</div>
-          </div>
-
-          <div class="section">
-            <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_cert_title">Certifications &amp; Training</h2></div>
-            <div class="body" contenteditable="true" data-key="cert_body">• Generative AI Certification — IIT Patna
-• Continuous Professional Development (CPD) on AI &amp; Cybersecurity — S Chand Publishing
-• Communication &amp; Excel VBA / Automation Practice</div>
-          </div>
-        </div>
-
-        <div>
-          <div class="section">
-            <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_exp_title">Experience</h2></div>
-            <div class="body" contenteditable="true" data-key="exp_body">AI In-Charge, Faculty, Admin, Lab In-Charge &amp; IT Coordinator | ABC CBSE English Medium High School, Piduguralla (2025 – 2027)
-• Teach AI (CBSE 417) &amp; NCERT / IIT Foundation Math (Classes 6–10); manage lab, smart boards, IT &amp; admin workflows; built AS ACADEMIAFLOW 360, School Diary &amp; progress card automation.
-
-IT Experience — Trigent Software, Bangalore (2023 – 2025)
-• Worked for Surya Deco Products across technical and operational deliverables.
-
-Virtusa India Pvt. Ltd., Hyderabad (2022 – 2023)
-• Worked on Google Pixel Watch related initiatives and team coordination.
-
-Manvision Technologies, Hyderabad — Location: Bangalore (2021 – 2022)
-• Delivered IT &amp; client support operations in Bangalore.
-
-Infocomm IT Services, Bangalore (2019 – 2021)
-• Progressed in IT operations and team responsibilities.
-
-English Faculty &amp; Academic/Computer Support | Bhashyam Educational Institutions (2016 – 2019)
-• Handled English teaching and computer/academic support.</div>
-          </div>
-        </div>
+    <div class="signature-zone">
+      <div class="res-contact" contenteditable="true" data-key="decl_text">
+        I hereby declare that all the information furnished above is true and accurate to the best of my knowledge and belief.
       </div>
-
-      <div class="page-footer-bar">
-        <span class="copy-brand" contenteditable="true" data-key="copy_p1">@ Sureshkumar Avula</span>
-        <span>PAGE 1 OF 2</span>
+      <div class="sig-box">
+        <div class="sig-script" contenteditable="true" data-key="sig_script">Avula Sureshkumar</div>
+        <div class="sig-line" contenteditable="true" data-key="sig_label">Signature — Sureshkumar Avula</div>
       </div>
-    </section>
+    </div>
 
-    <!-- PAGE 2 -->
-    <section class="page" id="page2">
-      <div class="section">
-        <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_edu_title">Education</h2></div>
-        <div class="body" contenteditable="true" data-key="edu_body">• B.Tech (JNTUK) — Eswar College of Engineering, Kesanupalli, Narsaraopeta (2012 – 2016) | 79.3%
-• Intermediate — Vidhyardhi Junior College, Kondamodu (2010 – 2012) | 80.3%
-• Secondary School (Class 10, English Medium) — Vidhyardhi Global School, Piduguralla (Classes 6–10, 2004 – 2010) | 84%
-• Primary Schooling — Vikas Public School, Piduguralla (2001 – 2004)</div>
-      </div>
-
-      <div class="section">
-        <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_proj_title">Projects &amp; Initiatives</h2></div>
-        <div class="body" contenteditable="true" data-key="proj_body">• AS ACADEMIAFLOW 360: Automated school master timetable and conflict-resolution web app for Classes 6–10.
-• ABC CBSE School Diary &amp; Assessment Portal: GitHub Pages + Firebase school diary (BV1–BV3 &amp; Classes 1–10) and Class 10 AI (417) 60-question timed assessment portal.
-• Bright Builders &amp; Auracogency Media: Co-founded Bright Builders (online competitive exam training for RRB &amp; APPSC) and initiated Auracogency Media (digital marketing, branding, web design &amp; brand strategy).</div>
-      </div>
-
-      <div class="two-col">
-        <div class="section">
-          <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_pers_title">Personal Details</h2></div>
-          <div class="body" contenteditable="true" data-key="pers_body">• Full Name: Avula Sureshkumar
-• Date of Birth: 27-07-1994
-• Father's Name: Avula Yedukondalu
-• Location: Piduguralla, Palnadu, AP, India
-• Languages: English, Telugu</div>
-        </div>
-
-        <div class="section">
-          <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_sal_title">Salary &amp; Career Details</h2></div>
-          <div class="body" contenteditable="true" data-key="sal_body">• Current / Expected CTC: Negotiable / As per role
-• Compensation &amp; Benefits: Open to discussion
-• Availability / Notice Period: As mutually agreed
-• Career Focus: Academic Leadership, IT/EdTech &amp; Competitive Exam Prep (APPSC Group 1 / RRB)</div>
-        </div>
-      </div>
-
-      <div class="section">
-        <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_social_title">Social &amp; Professional Links</h2></div>
-        <div class="body" contenteditable="true" data-key="social_body">• LinkedIn: linkedin.com/in/sureshkumar-avula
-• GitHub Pages Resume: digisuresh1-wq.github.io/sureshkumar-Resume
-• Print / PDF Mirror: digisuresh1-wq.github.io/resume_print/</div>
-      </div>
-
-      <div class="section">
-        <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_decl_title">Declaration</h2></div>
-        <div class="body" contenteditable="true" data-key="decl_body">I hereby declare that the information furnished above is true and accurate to the best of my knowledge.</div>
-      </div>
-
-      <div id="customSectionsArea"></div>
-
-      <div class="page-footer-bar">
-        <span class="copy-brand" contenteditable="true" data-key="copy_p2">@ Sureshkumar Avula</span>
-        <span id="dbSaveStamp">PAGE 2 OF 2</span>
-      </div>
-    </section>
+    <footer class="sheet-footer">
+      <span class="brand-mark" contenteditable="true" data-key="copyright_mark">@ Sureshkumar Avula</span>
+      <span id="dbStatusText">A4 · Live DB Ready</span>
+    </footer>
   </article>
 </main>
 
 <script>
-const DEFAULT_PHOTO_URL = "File_000000001dcc8211a3b43cf0c66358a3.png";
-const LOCAL_DB_KEY = "sureshkumar_resume_studio_combined_v1";
-// Optional cross-device Firebase Realtime Database URL:
-// const FIREBASE_DB_URL = "https://YOUR-PROJECT-default-rtdb.firebaseio.com/sureshkumar_resume";
-const FIREBASE_DB_URL = "";
+  const DEFAULT_PHOTO_BASE64 =
+    "data:image/svg+xml;base64," +
+    btoa(unescape(encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="280" viewBox="0 0 240 280">
+        <defs>
+          <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#1e3a8a"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+          </linearGradient>
+        </defs>
+        <rect width="240" height="280" fill="url(#bg)"/>
+        <circle cx="120" cy="96" r="44" fill="#fde68a"/>
+        <path d="M52 248 C56 186, 184 186, 188 248 Z" fill="#2563eb"/>
+        <circle cx="104" cy="92" r="4.5" fill="#0f172a"/>
+        <circle cx="136" cy="92" r="4.5" fill="#0f172a"/>
+        <path d="M104 112 Q120 124 136 112" stroke="#0f172a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <rect x="34" y="252" width="172" height="20" rx="6" fill="#38bdf8"/>
+        <text x="120" y="266" font-family="Arial, sans-serif" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">SURESHKUMAR AVULA</text>
+      </svg>`
+    )));
 
-const $ = id => document.getElementById(id);
-const palettes = [
-  ["Navy","#174ea6","#eaf1ff"],
-  ["Emerald","#087653","#e7f7ef"],
-  ["Burgundy","#8b2344","#fff0f4"],
-  ["Charcoal","#303846","#edf0f3"],
-  ["Teal","#087e8b","#e8f8fa"],
-  ["Purple","#6936a5","#f3edfc"],
-  ["Brown","#87552c","#f8f0e7"],
-  ["Crimson","#b42332","#fff0f0"],
-  ["Forest","#286044","#edf6ef"],
-  ["Indigo","#4338a8","#efefff"]
-];
-const layouts = [
-  "layout-classic","layout-sidebar","layout-minimal","layout-bold",
-  "layout-editorial","layout-rounded","layout-compact"
-];
-const fonts = [
-  "Arial, sans-serif","Georgia, serif",'"Trebuchet MS", sans-serif',
-  "Verdana, sans-serif",'"Times New Roman", serif'
-];
+  const DB_STORAGE_KEY = "sureshkumar_8d_100fx_boxadj_v1";
+  const FIREBASE_DB_URL = "";
 
-const SECTIONS_50 = [
-  "Career Objective","Executive Summary","Core Strengths","Technical Skills",
-  "Teaching Methodology","Curriculum Design","AI & IT Lab Management","Work Experience",
-  "Leadership Experience","Key Achievements","Academic Projects","Automation Tools",
-  "Certifications","Training Programs","Workshops Attended","Seminars & Conferences",
-  "Publications","Research & Innovation","Awards & Honors","Scholarships",
-  "Education","School & College Records","Communication Skills","Soft Skills",
-  "Project Management","Team Coordination","Mentorship & Coaching","Student Assessment",
-  "EdTech & Smart Class","Entrepreneurship","Ventures & Initiatives","Social & Community Work",
-  "Volunteering","Extracurricular Activities","Fitness & Discipline","Languages Known",
-  "Personal Details","Family Background","Salary & CTC Details","Expected Compensation",
-  "Notice Period & Joining","Work Preferences","Social & Portfolio Links","References",
-  "Declaration","Key Highlights","Problem Solving","Analytical Skills",
-  "Digital Content Creation","Administrative Operations"
-];
+  const THEMES = [
+    { name: "Royal Sapphire", accent: "#1d4ed8", soft: "#eff6ff", paper: "#ffffff", font: '"Segoe UI", Arial, sans-serif' },
+    { name: "Emerald Executive", accent: "#047857", soft: "#ecfdf5", paper: "#ffffff", font: 'Georgia, "Times New Roman", serif' },
+    { name: "Crimson Atelier", accent: "#be123c", soft: "#fff1f2", paper: "#ffffff", font: '"Trebuchet MS", Arial, sans-serif' },
+    { name: "Violet Innovator", accent: "#6d28d9", soft: "#f5f3ff", paper: "#ffffff", font: 'Verdana, Geneva, sans-serif' },
+    { name: "Amber Leadership", accent: "#b45309", soft: "#fffbeb", paper: "#ffffff", font: 'Georgia, serif' },
+    { name: "Teal Systems", accent: "#0f766e", soft: "#f0fdfa", paper: "#ffffff", font: '"Segoe UI", Arial, sans-serif' }
+  ];
 
-const select = $("templateSelect");
-for (let i = 1; i <= 500; i++) {
-  const p = palettes[(i - 1) % palettes.length];
-  const o = document.createElement("option");
-  o.value = String(i);
-  o.textContent = `Template ${String(i).padStart(3, "0")} · ${p[0]} · ${layouts[(i - 1) % layouts.length].replace("layout-", "")}`;
-  select.appendChild(o);
-}
+  const FONTS = [
+    '"Segoe UI", Arial, sans-serif',
+    'Georgia, "Times New Roman", serif',
+    '"Trebuchet MS", "Lucida Sans", sans-serif',
+    'Verdana, Geneva, sans-serif',
+    '"Times New Roman", Times, serif',
+    '"Courier New", Courier, monospace'
+  ];
 
-const editables = Array.from(document.querySelectorAll("[contenteditable='true']"));
-const defaultFields = {};
-editables.forEach(el => {
-  defaultFields[el.dataset.key] = el.innerHTML;
-});
+  const TEXT_3D_STYLES = [
+    { label: "Text 3D: Clean Flat", css: "none" },
+    { label: "Text 3D: Extrude Blue", css: "1px 1px 0 #93c5fd, 2px 2px 0 #60a5fa, 3px 3px 6px rgba(15,23,42,0.25)" },
+    { label: "Text 3D: Deep Shadow", css: "0 2px 0 #cbd5e1, 0 4px 8px rgba(15,23,42,0.35)" },
+    { label: "Text 3D: Neon Glow", css: "0 0 6px rgba(56,189,248,0.85), 2px 2px 4px rgba(15,23,42,0.4)" },
+    { label: "Text 3D: Gold Bevel", css: "1px 1px 0 #fef08a, 2px 2px 0 #d97706, 3px 3px 6px rgba(0,0,0,0.28)" }
+  ];
 
-function createDefaultState() {
-  return {
-    templateNum: 1,
-    accent: "#174ea6",
-    photo: DEFAULT_PHOTO_URL,
-    fields: { ...defaultFields },
-    extraSections: [],
-    updatedAt: ""
-  };
-}
-
-let state = createDefaultState();
-
-function renderPhoto(src) {
-  const img = $("profilePhoto");
-  const ph = $("photoPlaceholder");
-  const targetSrc = src || DEFAULT_PHOTO_URL;
-  img.onload = () => {
-    img.hidden = false;
-    ph.hidden = true;
-  };
-  img.onerror = () => {
-    if (img.getAttribute("src") !== DEFAULT_PHOTO_URL) {
-      img.src = DEFAULT_PHOTO_URL;
-    } else {
-      img.hidden = true;
-      ph.hidden = false;
-    }
-  };
-  img.src = targetSrc;
-}
-
-function renderExtraSections() {
-  const area = $("customSectionsArea");
-  area.innerHTML = "";
-  (state.extraSections || []).forEach(sec => {
-    const box = document.createElement("div");
-    box.className = "section";
-
-    const row = document.createElement("div");
-    row.className = "sec-title-row";
-
-    const h2 = document.createElement("h2");
-    h2.contentEditable = "true";
-    h2.textContent = sec.title;
-    h2.addEventListener("input", () => {
-      sec.title = h2.textContent;
-      saveDb();
-    });
-
-    const del = document.createElement("button");
-    del.type = "button";
-    del.className = "del-sec";
-    del.title = "Remove section";
-    del.textContent = "×";
-    del.addEventListener("click", () => {
-      state.extraSections = state.extraSections.filter(x => x.id !== sec.id);
-      renderExtraSections();
-      saveDb();
-    });
-
-    row.append(h2, del);
-
-    const body = document.createElement("div");
-    body.className = "body";
-    body.contentEditable = "true";
-    body.innerHTML = sec.html;
-    body.addEventListener("input", () => {
-      sec.html = body.innerHTML;
-      saveDb();
-    });
-
-    box.append(row, body);
-    area.appendChild(box);
-  });
-}
-
-function addSectionToState(title, html = "Click here and enter your details.") {
-  const id = "sec_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
-  state.extraSections.push({ id, title, html });
-  renderExtraSections();
-  saveDb();
-}
-
-SECTIONS_50.forEach(title => {
-  const btn = document.createElement("button");
-  btn.type = "button";
-  btn.className = "preset-chip";
-  btn.textContent = "+ " + title;
-  btn.addEventListener("click", () => {
-    addSectionToState(title, `Add ${title} details here...`);
-    $("secDrawer").classList.remove("open");
-  });
-  $("presetGrid").appendChild(btn);
-});
-
-function applyTemplate(n, customAccent = null) {
-  const num = Number(n) || 1;
-  const i = num - 1;
-  const p = palettes[i % palettes.length];
-  const layout = layouts[i % layouts.length];
-  const chosenAccent = customAccent || p[1];
-
-  state.templateNum = num;
-  state.accent = chosenAccent;
-  select.value = String(num);
-
-  document.documentElement.style.setProperty("--accent", chosenAccent);
-  document.documentElement.style.setProperty("--soft", p[2]);
-  document.documentElement.style.setProperty("--font", fonts[Math.floor(i / fonts.length) % fonts.length]);
-  $("resume").className = "resume " + layout;
-  $("accentPicker").value = chosenAccent.startsWith("#") ? chosenAccent : "#174ea6";
-}
-
-function applyState(next) {
-  state = {
-    ...createDefaultState(),
-    ...next,
-    fields: { ...defaultFields, ...(next && next.fields ? next.fields : {}) },
-    extraSections: Array.isArray(next && next.extraSections) ? next.extraSections : []
-  };
-
-  applyTemplate(state.templateNum, state.accent);
-  renderPhoto(state.photo);
-
-  editables.forEach(el => {
-    const k = el.dataset.key;
-    if (Object.prototype.hasOwnProperty.call(state.fields, k)) {
-      el.innerHTML = state.fields[k];
-    }
+  const EFFECTS_100 = Array.from({ length: 100 }, (_, i) => {
+    const idx = i + 1;
+    const kinds = ["spark", "star", "ring", "diamond", "bolt"];
+    const colors = ["#38bdf8", "#a855f7", "#22c55e", "#f59e0b", "#f43f5e", "#ffffff"];
+    return {
+      id: idx,
+      label: `FX ${idx}: ${kinds[i % kinds.length].toUpperCase()}`,
+      kind: kinds[i % kinds.length],
+      color: colors[i % colors.length],
+      size: 8 + (i % 9),
+      spread: 20 + (i % 34)
+    };
   });
 
-  renderExtraSections();
-
-  if (state.updatedAt) {
-    $("dbSaveStamp").textContent = "PAGE 2 OF 2 · Saved: " + state.updatedAt;
-  }
-}
-
-async function saveDb() {
-  state.updatedAt = new Date().toLocaleString();
-  editables.forEach(el => {
-    state.fields[el.dataset.key] = el.innerHTML;
+  const SOUNDS_100 = Array.from({ length: 100 }, (_, i) => {
+    const idx = i + 1;
+    const waves = ["sine", "triangle", "square", "sawtooth"];
+    return {
+      id: idx,
+      label: `SFX ${idx}: ${260 + idx * 9}Hz`,
+      freq: 260 + idx * 9,
+      wave: waves[i % waves.length],
+      dur: 0.045 + (i % 6) * 0.012
+    };
   });
 
-  try {
-    localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(state));
-    $("dbStatus").textContent = "DB Synced";
-    $("dbSaveStamp").textContent = "PAGE 2 OF 2 · Saved: " + state.updatedAt;
-  } catch (e) {
-    $("dbStatus").textContent = "Local Limit";
+  const SECTIONS_50 = [
+    "Career Objective","Executive Summary","Core Strengths","Technical Skills",
+    "Teaching Methodology","Curriculum Design","AI & IT Lab Management","Work Experience",
+    "Leadership Experience","Key Achievements","Academic Projects","Automation Tools",
+    "Certifications","Training Programs","Workshops Attended","Seminars & Conferences",
+    "Publications","Research & Innovation","Awards & Honors","Scholarships",
+    "Education","School & College Records","Communication Skills","Soft Skills",
+    "Project Management","Team Coordination","Mentorship & Coaching","Student Assessment",
+    "EdTech & Smart Class","Entrepreneurship","Ventures & Initiatives","Social & Community Work",
+    "Volunteering","Extracurricular Activities","Fitness & Discipline","Languages Known",
+    "Personal Details","Family Background","Notice Period & Joining","Work Preferences",
+    "Social Media & App Links","References","Declaration","Key Highlights",
+    "Problem Solving","Analytical Skills","Digital Content Creation","Administrative Operations",
+    "Career Milestones","Additional Qualifications"
+  ];
+
+  function getSymbolForTitle(title = "") {
+    const t = title.toLowerCase();
+    if (t.includes("summary") || t.includes("objective")) return "🎯";
+    if (t.includes("experience") || t.includes("work") || t.includes("leadership")) return "💼";
+    if (t.includes("skill") || t.includes("technical") || t.includes("automation")) return "⚙️";
+    if (t.includes("certif") || t.includes("training") || t.includes("workshop")) return "🏅";
+    if (t.includes("project") || t.includes("flash") || t.includes("initiative")) return "🚀";
+    if (t.includes("educat") || t.includes("school") || t.includes("college")) return "🎓";
+    if (t.includes("social") || t.includes("link") || t.includes("app")) return "🌐";
+    if (t.includes("personal") || t.includes("family")) return "🪪";
+    if (t.includes("declarat")) return "✍️";
+    return "📌";
   }
 
-  if (FIREBASE_DB_URL) {
-    try {
-      await fetch(FIREBASE_DB_URL + ".json", {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(state)
-      });
-      $("dbStatus").textContent = "Cloud DB Synced";
-    } catch (e) {
-      $("dbStatus").textContent = "Local DB Saved";
-    }
-  }
-}
-
-select.addEventListener("change", () => {
-  applyTemplate(select.value);
-  saveDb();
-});
-
-$("accentPicker").addEventListener("input", e => {
-  state.accent = e.target.value;
-  document.documentElement.style.setProperty("--accent", state.accent);
-  saveDb();
-});
-
-$("photoInput").addEventListener("change", e => {
-  const file = e.target.files && e.target.files[0];
-  if (!file) return;
-  if (!file.type.startsWith("image/")) {
-    alert("Please select an image file.");
-    return;
-  }
-  const reader = new FileReader();
-  reader.onload = () => {
-    state.photo = reader.result;
-    renderPhoto(state.photo);
-    saveDb();
-  };
-  reader.readAsDataURL(file);
-});
-
-$("useDefaultPhotoBtn").addEventListener("click", () => {
-  state.photo = DEFAULT_PHOTO_URL;
-  $("photoInput").value = "";
-  renderPhoto(DEFAULT_PHOTO_URL);
-  saveDb();
-});
-
-$("open50Btn").addEventListener("click", () => {
-  $("secDrawer").classList.toggle("open");
-});
-
-$("close50Btn").addEventListener("click", () => {
-  $("secDrawer").classList.remove("open");
-});
-
-$("addSection").addEventListener("click", () => {
-  const title = prompt("Enter section heading:");
-  if (!title || !title.trim()) return;
-  addSectionToState(title.trim(), "Click here and enter your details.");
-});
-
-editables.forEach(el => {
-  el.addEventListener("input", () => {
-    saveDb();
-  });
-});
-
-function runPrint(mode) {
-  document.body.classList.toggle("print-bw", mode === "bw");
-  window.print();
-  setTimeout(() => document.body.classList.remove("print-bw"), 1000);
-}
-
-$("colourPdf").addEventListener("click", () => runPrint("colour"));
-$("bwPdf").addEventListener("click", () => runPrint("bw"));
-
-$("reset").addEventListener("click", () => {
-  if (confirm("Reset all edited content and DB data to default?")) {
-    localStorage.removeItem(LOCAL_DB_KEY);
-    applyState(createDefaultState());
-    $("dbSaveStamp").textContent = "PAGE 2 OF 2 · Reset";
-  }
-});
-
-window.addEventListener("afterprint", () => document.body.classList.remove("print-bw"));
-
-(async function initApp() {
-  let loaded = null;
-  try {
-    const raw = localStorage.getItem(LOCAL_DB_KEY);
-    if (raw) loaded = JSON.parse(raw);
-  } catch (e) {}
-
-  if (FIREBASE_DB_URL) {
-    try {
-      const res = await fetch(FIREBASE_DB_URL + ".json");
-      if (res.ok) {
-        const cloud = await res.json();
-        if (cloud && cloud.fields) loaded = cloud;
+  function defaultSectionsList() {
+    return [
+      {
+        id: "s_summary",
+        symbol: "🎯",
+        title: "Professional Summary",
+        scale: 1,
+        rotateDeg: 0,
+        padPx: 6,
+        body:
+          "Educator, IT Coordinator, Software Developer/QA Tester, and Automation Builder with 6+ years of IT industry progression up to Team Lead.\n" +
+          "Enterprise IT experience across SQL database maintenance for Trust Bank, Java & Selenium automation/testing for Google Pixel Watch and National Australia Bank (NAB), Visa Cards payment workflows, and enterprise work for Surya Deco Products.\n" +
+          "School leadership across CBSE Artificial Intelligence (Subject Code 417), NCERT & IIT Foundation Mathematics (Classes 6–10), AI/IT lab operations, and automated school web tools."
+      },
+      {
+        id: "s_exp",
+        symbol: "💼",
+        title: "Professional Experience",
+        scale: 1,
+        rotateDeg: 0,
+        padPx: 6,
+        body:
+          "AI In-Charge, Faculty, Admin, Lab In-Charge & IT Coordinator | ABC CBSE English Medium High School, Piduguralla (2025 – 2027)\n" +
+          "• Teach Artificial Intelligence (CBSE Code 417) and NCERT & IIT Foundation Mathematics for Classes 6–10.\n" +
+          "• Manage school IT systems, smart boards, printers, digital assessments, timetables, and automated progress card generation.\n" +
+          "IT Consultant / Lead | Trigent Software, Bangalore (2023 – 2025)\n" +
+          "• Worked on Visa Cards payment workflows and enterprise deliverables for Surya Deco Products.\n" +
+          "Developer & QA Tester (Team Lead) | Virtusa India Pvt. Ltd., Hyderabad (2022 – 2023)\n" +
+          "• Built and executed Java & Selenium automation and testing across Google Pixel Watch initiatives and National Australia Bank (NAB).\n" +
+          "SQL Database Specialist | Manvision Technologies, Hyderabad — Location: Bangalore (2021 – 2022)\n" +
+          "• Handled SQL database maintenance, query optimization, data integrity checks, and backend support for Trust Bank.\n" +
+          "Software / IT Executive | Infocomm IT Services, Bangalore (2019 – 2021)\n" +
+          "• Supported enterprise IT operations, application testing, and technical documentation.\n" +
+          "English Faculty & Academic/Computer Support | Bhashyam Educational Institutions (2016 – 2019)\n" +
+          "• Delivered English teaching and assisted computer faculty and academic/administrative operations."
+      },
+      {
+        id: "s_skills",
+        symbol: "⚙️",
+        title: "Technical Skills & Certifications",
+        scale: 1,
+        rotateDeg: 0,
+        padPx: 6,
+        body:
+          "• Programming & Automation: Java, Selenium WebDriver, Python (pandas, openpyxl, python-docx, PyMuPDF, Selenium), HTML5, CSS3, JavaScript, Flutter\n" +
+          "• Databases & Scripting: SQL (Database Maintenance, Queries & Validation), Firebase Realtime DB/Firestore, Excel VBA Macros, Google Apps Script, GitHub Pages\n" +
+          "• Domain & Teaching: Banking & Payments (Trust Bank, NAB Bank of Australia, Visa Cards), Google Pixel Watch QA/Dev, CBSE AI (417), NCERT/IIT Foundation Math (Classes 6–10), Filmora, CapCut, Smart Boards\n" +
+          "• Certifications & Training: Generative AI Certification (IIT Patna), Continuous Professional Development (CPD) on AI & Cybersecurity (S Chand Publishing), Professional Communication & VBA Automation"
+      },
+      {
+        id: "s_projects",
+        symbol: "🚀",
+        title: "Projects, Flash Cards & Initiatives",
+        scale: 1,
+        rotateDeg: 0,
+        padPx: 6,
+        body:
+          "• Google Pixel Watch & National Australia Bank (NAB) — Virtusa: Developed and maintained Java + Selenium automated test suites and validated UI/API flows.\n" +
+          "• Visa Cards & Surya Deco Products — Trigent Software: Validated Visa card transaction workflows and enterprise deliverables for Surya Deco Products.\n" +
+          "• Trust Bank SQL DB — Manvision Technologies: Performed SQL database maintenance, table/data checks, and query reliability support.\n" +
+          "• AS ACADEMIAFLOW 360: Automated school master timetable generator and conflict-resolution web app for Classes 6–10.\n" +
+          "• School Flash Cards (GitHub Pages + JSON DB): Landscape A4 flash-card studio for opposite words, 'a/an' phonics, and 1–10 number stars with 50 outline pictures, 52 hollow/banner fonts, drag/resize/rotate controls, multi-pic upload, and database sync.\n" +
+          "• ABC CBSE School Diary, Class 10 AI (417) Portal, Progress Card Pipeline & Photo Studio: GitHub Pages + Firebase school diary (BV1–BV3 & Classes 1–10 with PDF/JPEG export), 60-question timed AI assessment portal, Python + VBA batch progress report generator, and 3D tilt photo border studio.\n" +
+          "• Bright Builders & Auracogency Media: Co-founded Bright Builders (online competitive exam prep for RRB & APPSC) and initiated Auracogency Media (digital marketing, branding, web design & brand strategy)."
+      },
+      {
+        id: "s_edu",
+        symbol: "🎓",
+        title: "Education",
+        scale: 1,
+        rotateDeg: 0,
+        padPx: 6,
+        body:
+          "• B.Tech (JNTUK) — Eswar College of Engineering, Kesanupalli, Narsaraopeta (2012 – 2016) | 79.3%\n" +
+          "• Intermediate — Vidhyardhi Junior College, Kondamodu (2010 – 2012) | 80.3%\n" +
+          "• Secondary School (Class 10, English Medium) — Vidhyardhi Global School, Piduguralla (Classes 6–10, 2004 – 2010) | 84%\n" +
+          "• Primary Schooling — Vikas Public School, Piduguralla (2001 – 2004)"
+      },
+      {
+        id: "s_links",
+        symbol: "🌐",
+        title: "Social Media, Mobile Apps & Web Links",
+        scale: 1,
+        rotateDeg: 0,
+        padPx: 6,
+        body:
+          "• LinkedIn: https://www.linkedin.com/in/sureshkumar-avula\n" +
+          "• X (Twitter): https://x.com/sureshkumar_avula\n" +
+          "• Facebook: https://www.facebook.com/sureshkumar.avula\n" +
+          "• Instagram: https://www.instagram.com/sureshkumar.avula\n" +
+          "• GitHub & Portals: https://github.com/digisuresh1-wq · https://digisuresh1-wq.github.io/sureshkumar-Resume/ · https://digisuresh1-wq.github.io/resume_print/ · https://digisuresh1-wq.github.io/School-flash-cards-db/\n" +
+          "• Mobile & Desktop Apps Used: WhatsApp · YouTube · Google Drive / Docs / Sheets / Forms · Firebase Console · Strava · Upstox · VS Code · Wondershare Filmora · CapCut · AI Studio"
+      },
+      {
+        id: "s_personal",
+        symbol: "🪪",
+        title: "Personal Details",
+        scale: 1,
+        rotateDeg: 0,
+        padPx: 6,
+        body:
+          "• Full Name: Avula Sureshkumar\n" +
+          "• Date of Birth: 27-07-1994\n" +
+          "• Father's Name: Avula Yedukondalu\n" +
+          "• Location: Piduguralla, Palnadu District, Andhra Pradesh, India\n" +
+          "• Languages Known: English, Telugu"
       }
+    ];
+  }
+
+  const $ = id => document.getElementById(id);
+  const themeSelect = $("themeSelect");
+  const fontSelect = $("fontSelect");
+  const text3dSelect = $("text3dSelect");
+  const effect100Select = $("effect100Select");
+  const sound100Select = $("sound100Select");
+  const sectionsStack = $("sectionsStack");
+  const boxAdjustBar = $("boxAdjustBar");
+
+  THEMES.forEach((t, i) => {
+    const o = document.createElement("option");
+    o.value = String(i);
+    o.textContent = t.name;
+    themeSelect.appendChild(o);
+  });
+
+  FONTS.forEach((f, i) => {
+    const o = document.createElement("option");
+    o.value = f;
+    o.textContent = `Font ${i + 1}: ${f.split(",")[0].replace(/"/g, "")}`;
+    fontSelect.appendChild(o);
+  });
+
+  TEXT_3D_STYLES.forEach((st, i) => {
+    const o = document.createElement("option");
+    o.value = String(i);
+    o.textContent = st.label;
+    text3dSelect.appendChild(o);
+  });
+
+  EFFECTS_100.forEach(fx => {
+    const o = document.createElement("option");
+    o.value = String(fx.id);
+    o.textContent = fx.label;
+    effect100Select.appendChild(o);
+  });
+
+  SOUNDS_100.forEach(sfx => {
+    const o = document.createElement("option");
+    o.value = String(sfx.id);
+    o.textContent = sfx.label;
+    sound100Select.appendChild(o);
+  });
+
+  const staticEditables = Array.from(document.querySelectorAll("[contenteditable='true']:not(.sec-heading):not(.editable-box)"));
+  const defaultStatic = {};
+  staticEditables.forEach(el => {
+    defaultStatic[el.dataset.key] = el.innerHTML;
+  });
+
+  function createInitialState() {
+    return {
+      photo: DEFAULT_PHOTO_BASE64,
+      themeIdx: 0,
+      font: FONTS[0],
+      text3dIdx: 0,
+      effectIdx: 1,
+      soundIdx: 1,
+      accent: THEMES[0].accent,
+      ink: "#0f172a",
+      marginPad: "9mm 11mm",
+      pageScale: 1,
+      mode8d: true,
+      fxOn: true,
+      sfxOn: true,
+      staticFields: { ...defaultStatic },
+      sections: defaultSectionsList(),
+      savedAt: ""
+    };
+  }
+
+  let state = createInitialState();
+  let audioCtx = null;
+  let pendingPrintMode = "colour";
+  let draggedSecId = null;
+  let activeBoxEl = null;
+  let activeSecObj = null;
+
+  function play100Sound() {
+    if (!state.sfxOn) return;
+    const sfx = SOUNDS_100[(Number(state.soundIdx) || 1) - 1] || SOUNDS_100[0];
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = sfx.wave;
+      osc.frequency.value = sfx.freq;
+      gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + sfx.dur);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + sfx.dur + 0.01);
     } catch (e) {}
   }
 
-  applyState(loaded || createDefaultState());
-})();
+  function spawn100Effect(x, y) {
+    if (!state.fxOn) return;
+    const fx = EFFECTS_100[(Number(state.effectIdx) || 1) - 1] || EFFECTS_100[0];
+    const count = 8;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("span");
+      p.className = "fx-particle";
+      const ang = (Math.PI * 2 * i) / count;
+      const dist = fx.spread * (0.65 + Math.random() * 0.65);
+      p.style.left = x + "px";
+      p.style.top = y + "px";
+      p.style.setProperty("--tx", (Math.cos(ang) * dist).toFixed(1) + "px");
+      p.style.setProperty("--ty", (Math.sin(ang) * dist - 14).toFixed(1) + "px");
+      p.style.setProperty("--rot", ((i % 2 === 0 ? 1 : -1) * (120 + i * 25)) + "deg");
+
+      if (fx.kind === "ring") {
+        p.style.width = fx.size + "px";
+        p.style.height = fx.size + "px";
+        p.style.borderRadius = "50%";
+        p.style.border = `2.5px solid ${fx.color}`;
+      } else if (fx.kind === "diamond") {
+        p.style.width = fx.size + "px";
+        p.style.height = fx.size + "px";
+        p.style.background = fx.color;
+        p.style.transform = "translate(-50%,-50%) rotate(45deg)";
+      } else {
+        p.style.width = fx.size + "px";
+        p.style.height = fx.size + "px";
+        p.style.borderRadius = "50%";
+        p.style.background = fx.color;
+        p.style.boxShadow = `0 0 12px ${fx.color}`;
+      }
+
+      $("fxLayer").appendChild(p);
+      setTimeout(() => p.remove(), 750);
+    }
+  }
+
+  document.addEventListener("pointerdown", e => {
+    spawn100Effect(e.clientX, e.clientY);
+    if (e.target.closest("button, label, select, [contenteditable='true']")) {
+      play100Sound();
+    }
+  });
+
+  function renderPhoto(src) {
+    const img = $("profilePhoto");
+    img.onerror = () => {
+      if (img.src !== DEFAULT_PHOTO_BASE64) {
+        img.src = DEFAULT_PHOTO_BASE64;
+      }
+    };
+    img.src = src || DEFAULT_PHOTO_BASE64;
+  }
+
+  function renderLinesHtml(rawText) {
+    const clean = String(rawText || "")
+      .replace(/<br\s*\/?>/gi, "\n")
+      .replace(/<\/(div|p|li|h[1-6])>/gi, "\n")
+      .replace(/<[^>]+>/g, "");
+    const lines = clean.split("\n").map(l => l.trim()).filter(Boolean);
+    if (!lines.length) return `<span class="line-row">Click to type line...</span>`;
+    return lines.map(l => `<span class="line-row">${l.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")}</span>`).join("");
+  }
+
+  function selectEditableBox(boxEl, secObj, label) {
+    document.querySelectorAll(".editable-box.editing-active").forEach(b => b.classList.remove("editing-active"));
+    activeBoxEl = boxEl;
+    activeSecObj = secObj || null;
+    if (boxEl) {
+      boxEl.classList.add("editing-active");
+      $("adjBoxName").textContent = "Box: " + (label || "Selected");
+      boxAdjustBar.classList.add("visible");
+    }
+  }
+
+  function bindBoxResizeAndRotate(box, sec) {
+    const resizeGrip = box.querySelector(".resize-grip");
+    const rotateGrip = box.querySelector(".rotate-grip");
+
+    box.addEventListener("focusin", () => {
+      selectEditableBox(box, sec, sec.title);
+    });
+
+    resizeGrip.addEventListener("mousedown", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      selectEditableBox(box, sec, sec.title);
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const startW = box.offsetWidth;
+      const startH = box.offsetHeight;
+
+      function onMove(ev) {
+        const nextW = Math.max(180, Math.min(760, startW + (ev.clientX - startX)));
+        const nextH = Math.max(28, startH + (ev.clientY - startY));
+        box.style.width = nextW + "px";
+        box.style.minHeight = nextH + "px";
+      }
+      function onUp() {
+        document.removeEventListener("mousemove", onMove);
+        document.removeEventListener("mouseup", onUp);
+        saveDb();
+      }
+      document.addEventListener("mousemove", onMove);
+      document.addEventListener("mouseup", onUp);
+    });
+
+    rotateGrip.addEventListener("mousedown", e => {
+      e.preventDefault();
+      e.stopPropagation();
+      selectEditableBox(box, sec, sec.title);
+      const startX = e.clientX;
+      const baseDeg = Number(sec.rotateDeg) || 0;
+
+      function onMove(ev) {
+        const deg = Math.max(-15, Math.min(15, baseDeg + Math.round((ev.clientX - startX) / 4)));
+        sec.rotateDeg = deg;
+        box.style.transform = `rotate(${deg}deg)`;
+      }
+      function onUp() {
+        document.removeEventListener("mousemove", onMove);
+        document.removeEventListener("mouseup", onUp);
+        saveDb();
+      }
+      document.addEventListener("mousemove", onMove);
+      document.addEventListener("mouseup", onUp);
+    });
+  }
+
+  // Floating Adjustment Bar Actions
+  $("adjWPlus").addEventListener("click", () => {
+    if (!activeBoxEl) return;
+    const cur = activeBoxEl.offsetWidth || 680;
+    activeBoxEl.style.width = Math.min(760, cur + 30) + "px";
+    saveDb();
+  });
+
+  $("adjWMinus").addEventListener("click", () => {
+    if (!activeBoxEl) return;
+    const cur = activeBoxEl.offsetWidth || 680;
+    activeBoxEl.style.width = Math.max(220, cur - 30) + "px";
+    saveDb();
+  });
+
+  $("adjHPlus").addEventListener("click", () => {
+    if (!activeBoxEl) return;
+    const cur = activeBoxEl.offsetHeight || 36;
+    activeBoxEl.style.minHeight = (cur + 16) + "px";
+    saveDb();
+  });
+
+  $("adjHMinus").addEventListener("click", () => {
+    if (!activeBoxEl) return;
+    const cur = activeBoxEl.offsetHeight || 36;
+    activeBoxEl.style.minHeight = Math.max(26, cur - 16) + "px";
+    saveDb();
+  });
+
+  $("adjPadPlus").addEventListener("click", () => {
+    if (!activeBoxEl) return;
+    const nextPad = activeSecObj ? Math.min(20, (activeSecObj.padPx || 6) + 2) : 10;
+    if (activeSecObj) activeSecObj.padPx = nextPad;
+    activeBoxEl.style.padding = nextPad + "px " + (nextPad + 2) + "px";
+    saveDb();
+  });
+
+  $("adjPadMinus").addEventListener("click", () => {
+    if (!activeBoxEl) return;
+    const nextPad = activeSecObj ? Math.max(2, (activeSecObj.padPx || 6) - 2) : 3;
+    if (activeSecObj) activeSecObj.padPx = nextPad;
+    activeBoxEl.style.padding = nextPad + "px " + (nextPad + 2) + "px";
+    saveDb();
+  });
+
+  $("adjFontPlus").addEventListener("click", () => {
+    if (!activeBoxEl) return;
+    if (activeSecObj) {
+      activeSecObj.scale = Math.min(1.3, Number(((activeSecObj.scale || 1) + 0.05).toFixed(2)));
+      activeBoxEl.style.fontSize = activeSecObj.scale + "em";
+    } else {
+      const curSize = parseFloat(getComputedStyle(activeBoxEl).fontSize) || 13;
+      activeBoxEl.style.fontSize = (curSize + 1) + "px";
+    }
+    saveDb();
+  });
+
+  $("adjFontMinus").addEventListener("click", () => {
+    if (!activeBoxEl) return;
+    if (activeSecObj) {
+      activeSecObj.scale = Math.max(0.8, Number(((activeSecObj.scale || 1) - 0.05).toFixed(2)));
+      activeBoxEl.style.fontSize = activeSecObj.scale + "em";
+    } else {
+      const curSize = parseFloat(getComputedStyle(activeBoxEl).fontSize) || 13;
+      activeBoxEl.style.fontSize = Math.max(10, curSize - 1) + "px";
+    }
+    saveDb();
+  });
+
+  $("adjRotPlus").addEventListener("click", () => {
+    if (!activeBoxEl) return;
+    const deg = activeSecObj ? Math.min(15, (activeSecObj.rotateDeg || 0) + 2) : 2;
+    if (activeSecObj) activeSecObj.rotateDeg = deg;
+    activeBoxEl.style.transform = `rotate(${deg}deg)`;
+    saveDb();
+  });
+
+  $("adjRotMinus").addEventListener("click", () => {
+    if (!activeBoxEl) return;
+    const deg = activeSecObj ? Math.max(-15, (activeSecObj.rotateDeg || 0) - 2) : -2;
+    if (activeSecObj) activeSecObj.rotateDeg = deg;
+    activeBoxEl.style.transform = `rotate(${deg}deg)`;
+    saveDb();
+  });
+
+  $("adjReset").addEventListener("click", () => {
+    if (!activeBoxEl) return;
+    activeBoxEl.style.width = "";
+    activeBoxEl.style.minHeight = "";
+    activeBoxEl.style.padding = "";
+    activeBoxEl.style.fontSize = "";
+    activeBoxEl.style.transform = "";
+    if (activeSecObj) {
+      activeSecObj.scale = 1;
+      activeSecObj.rotateDeg = 0;
+      activeSecObj.padPx = 6;
+    }
+    saveDb();
+  });
+
+  $("adjClose").addEventListener("click", () => {
+    boxAdjustBar.classList.remove("visible");
+    if (activeBoxEl) activeBoxEl.classList.remove("editing-active");
+  });
+
+  function renderSections() {
+    sectionsStack.innerHTML = "";
+    (state.sections || []).forEach(sec => {
+      const card = document.createElement("section");
+      card.className = "sec-block";
+      card.draggable = true;
+      card.dataset.id = sec.id;
+
+      card.addEventListener("dragstart", () => {
+        draggedSecId = sec.id;
+        card.classList.add("dragging");
+      });
+
+      card.addEventListener("dragend", () => {
+        draggedSecId = null;
+        card.classList.remove("dragging");
+        document.querySelectorAll(".sec-block").forEach(el => el.classList.remove("drag-over"));
+      });
+
+      card.addEventListener("dragover", e => {
+        e.preventDefault();
+        if (draggedSecId && draggedSecId !== sec.id) {
+          card.classList.add("drag-over");
+        }
+      });
+
+      card.addEventListener("dragleave", () => {
+        card.classList.remove("drag-over");
+      });
+
+      card.addEventListener("drop", e => {
+        e.preventDefault();
+        card.classList.remove("drag-over");
+        if (!draggedSecId || draggedSecId === sec.id) return;
+        const fromIdx = state.sections.findIndex(item => item.id === draggedSecId);
+        const toIdx = state.sections.findIndex(item => item.id === sec.id);
+        if (fromIdx > -1 && toIdx > -1) {
+          const [moved] = state.sections.splice(fromIdx, 1);
+          state.sections.splice(toIdx, 0, moved);
+          renderSections();
+          saveDb();
+        }
+      });
+
+      const top = document.createElement("div");
+      top.className = "sec-top";
+
+      const titleWrap = document.createElement("div");
+      titleWrap.className = "sec-title-wrap";
+
+      const handle = document.createElement("span");
+      handle.className = "drag-handle";
+      handle.title = "Drag section up/down";
+      handle.textContent = "⋮⋮";
+
+      const sym = document.createElement("span");
+      sym.className = "sec-symbol";
+      sym.textContent = sec.symbol || getSymbolForTitle(sec.title);
+
+      const h2 = document.createElement("h2");
+      h2.className = "sec-heading";
+      h2.contentEditable = "true";
+      h2.textContent = sec.title;
+      h2.addEventListener("input", () => {
+        sec.title = h2.textContent;
+        sec.symbol = getSymbolForTitle(sec.title);
+        sym.textContent = sec.symbol;
+        saveDb();
+      });
+
+      titleWrap.append(handle, sym, h2);
+
+      const ctrls = document.createElement("div");
+      ctrls.className = "sec-controls";
+
+      const growBtn = document.createElement("button");
+      growBtn.type = "button";
+      growBtn.className = "mini-ctrl";
+      growBtn.title = "Larger section";
+      growBtn.textContent = "A+";
+      growBtn.addEventListener("click", () => {
+        sec.scale = Math.min(1.3, Number(((sec.scale || 1) + 0.05).toFixed(2)));
+        box.style.fontSize = sec.scale + "em";
+        saveDb();
+      });
+
+      const shrinkBtn = document.createElement("button");
+      shrinkBtn.type = "button";
+      shrinkBtn.className = "mini-ctrl";
+      shrinkBtn.title = "Smaller section";
+      shrinkBtn.textContent = "A-";
+      shrinkBtn.addEventListener("click", () => {
+        sec.scale = Math.max(0.8, Number(((sec.scale || 1) - 0.05).toFixed(2)));
+        box.style.fontSize = sec.scale + "em";
+        saveDb();
+      });
+
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "mini-ctrl del";
+      delBtn.title = "Delete section";
+      delBtn.textContent = "×";
+      delBtn.addEventListener("click", () => {
+        state.sections = state.sections.filter(item => item.id !== sec.id);
+        renderSections();
+        saveDb();
+      });
+
+      ctrls.append(growBtn, shrinkBtn, delBtn);
+      top.append(titleWrap, ctrls);
+
+      const box = document.createElement("div");
+      box.className = "editable-box";
+      box.contentEditable = "true";
+      const padVal = Number(sec.padPx) || 6;
+      box.style.padding = padVal + "px " + (padVal + 2) + "px";
+      box.style.fontSize = (sec.scale || 1) + "em";
+      box.style.transform = `rotate(${Number(sec.rotateDeg) || 0}deg)`;
+      box.innerHTML = renderLinesHtml(sec.body);
+
+      const rotGrip = document.createElement("span");
+      rotGrip.className = "rotate-grip";
+      rotGrip.contentEditable = "false";
+      rotGrip.title = "Drag horizontally to rotate box";
+      rotGrip.textContent = "↻";
+
+      const resGrip = document.createElement("span");
+      resGrip.className = "resize-grip";
+      resGrip.contentEditable = "false";
+      resGrip.title = "Drag corner to resize box";
+
+      box.append(rotGrip, resGrip);
+      bindBoxResizeAndRotate(box, sec);
+
+      box.addEventListener("input", () => {
+        sec.body = box.innerText;
+        saveDb();
+      });
+
+      card.append(top, box);
+      sectionsStack.appendChild(card);
+    });
+  }
+
+  function addSection(title, body = "• Add line 1 details here\n• Add line 2 details here") {
+    const id = "sec_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+    state.sections.push({
+      id,
+      symbol: getSymbolForTitle(title),
+      title,
+      scale: 1,
+      rotateDeg: 0,
+      padPx: 6,
+      body
+    });
+    renderSections();
+    saveDb();
+  }
+
+  SECTIONS_50.forEach(title => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "drawer-item";
+    b.textContent = `${getSymbolForTitle(title)} + ${title}`;
+    b.addEventListener("click", () => {
+      addSection(title, `• ${title} point 1\n• ${title} point 2`);
+      $("drawer50").classList.remove("open");
+    });
+    $("drawer50Grid").appendChild(b);
+  });
+
+  function applyState(next) {
+    state = {
+      ...createInitialState(),
+      ...next,
+      staticFields: { ...defaultStatic, ...(next && next.staticFields ? next.staticFields : {}) },
+      sections: Array.isArray(next && next.sections) ? next.sections : defaultSectionsList()
+    };
+
+    const t = THEMES[state.themeIdx] || THEMES[0];
+    const t3d = TEXT_3D_STYLES[state.text3dIdx] || TEXT_3D_STYLES[0];
+    const acc = state.accent || t.accent;
+    const ink = state.ink || "#0f172a";
+
+    document.documentElement.style.setProperty("--accent", acc);
+    document.documentElement.style.setProperty("--soft", t.soft);
+    document.documentElement.style.setProperty("--paper", t.paper);
+    document.documentElement.style.setProperty("--ink", ink);
+    document.documentElement.style.setProperty("--font", state.font || t.font);
+    document.documentElement.style.setProperty("--page-pad", state.marginPad || "9mm 11mm");
+    document.documentElement.style.setProperty("--page-scale", String(state.pageScale || 1));
+    document.documentElement.style.setProperty("--text-3d", t3d.css);
+
+    themeSelect.value = String(state.themeIdx || 0);
+    fontSelect.value = state.font || FONTS[0];
+    text3dSelect.value = String(state.text3dIdx || 0);
+    effect100Select.value = String(state.effectIdx || 1);
+    sound100Select.value = String(state.soundIdx || 1);
+    $("marginSelect").value = state.marginPad || "9mm 11mm";
+    $("scaleSelect").value = String(state.pageScale || 1);
+    $("accentPicker").value = acc.startsWith("#") ? acc : "#1d4ed8";
+    $("textColorPicker").value = ink.startsWith("#") ? ink : "#0f172a";
+
+    $("a4Card").classList.toggle("mode-8d", Boolean(state.mode8d));
+    $("toggle8dBtn").textContent = "8D: " + (state.mode8d ? "ON" : "OFF");
+    $("toggle8dBtn").classList.toggle("active", Boolean(state.mode8d));
+
+    $("toggleFxBtn").textContent = "100 FX: " + (state.fxOn ? "ON" : "OFF");
+    $("toggleFxBtn").classList.toggle("active", Boolean(state.fxOn));
+
+    $("toggleSfxBtn").textContent = "100 SFX: " + (state.sfxOn ? "ON" : "OFF");
+    $("toggleSfxBtn").classList.toggle("active", Boolean(state.sfxOn));
+
+    renderPhoto(state.photo);
+
+    staticEditables.forEach(el => {
+      const k = el.dataset.key;
+      if (Object.prototype.hasOwnProperty.call(state.staticFields, k)) {
+        el.innerHTML = state.staticFields[k];
+      }
+      el.addEventListener("focusin", () => {
+        selectEditableBox(el, null, el.dataset.key || "Header/Footer");
+      });
+    });
+
+    renderSections();
+
+    if (state.savedAt) {
+      $("dbStatusText").textContent = "A4 · Saved: " + state.savedAt;
+    }
+  }
+
+  async function saveDb() {
+    state.savedAt = new Date().toLocaleString();
+    staticEditables.forEach(el => {
+      state.staticFields[el.dataset.key] = el.innerHTML;
+    });
+
+    try {
+      localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(state));
+      $("dbBadge").textContent = "DB Synced";
+      $("dbStatusText").textContent = "A4 · Saved: " + state.savedAt;
+    } catch (e) {
+      $("dbBadge").textContent = "Local Limit";
+    }
+
+    if (FIREBASE_DB_URL) {
+      try {
+        await fetch(FIREBASE_DB_URL + ".json", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
+        });
+        $("dbBadge").textContent = "Cloud DB Synced";
+      } catch (e) {
+        $("dbBadge").textContent = "Local DB Saved";
+      }
+    }
+  }
+
+  function formatTimestampName() {
+    const now = new Date();
+    const pad = n => String(n).padStart(2, "0");
+    const dd = pad(now.getDate());
+    const mm = pad(now.getMonth() + 1);
+    const yyyy = now.getFullYear();
+    const hh = pad(now.getHours());
+    const min = pad(now.getMinutes());
+    const ss = pad(now.getSeconds());
+    return `Sureshkumar_Avula_${dd}${mm}${yyyy}:${hh}:${min}:${ss}`;
+  }
+
+  function openSaveModal(mode) {
+    pendingPrintMode = mode;
+    const baseName = formatTimestampName();
+    $("generatedFileName").textContent = baseName;
+    document.title = baseName;
+    $("saveModal").classList.add("open");
+    play100Sound();
+  }
+
+  $("proceedPrintBtn").addEventListener("click", () => {
+    $("saveModal").classList.remove("open");
+    document.body.classList.toggle("bw-print", pendingPrintMode === "bw");
+    window.print();
+    setTimeout(() => document.body.classList.remove("bw-print"), 1000);
+  });
+
+  $("cancelModalBtn").addEventListener("click", () => {
+    $("saveModal").classList.remove("open");
+  });
+
+  $("a4Card").addEventListener("mousemove", e => {
+    if (!state.mode8d || window.innerWidth <= 768) return;
+    const r = $("a4Card").getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width;
+    const py = (e.clientY - r.top) / r.height;
+    document.documentElement.style.setProperty("--glow-x", (px * 100).toFixed(1) + "%");
+    document.documentElement.style.setProperty("--glow-y", (py * 100).toFixed(1) + "%");
+    $("a4Card").style.transform = `rotateX(${((0.5 - py) * 5).toFixed(2)}deg) rotateY(${((px - 0.5) * 5).toFixed(2)}deg)`;
+  });
+
+  $("a4Card").addEventListener("mouseleave", () => {
+    $("a4Card").style.transform = "";
+  });
+
+  themeSelect.addEventListener("change", () => {
+    state.themeIdx = Number(themeSelect.value) || 0;
+    const t = THEMES[state.themeIdx];
+    state.accent = t.accent;
+    state.font = t.font;
+    applyState(state);
+    saveDb();
+  });
+
+  fontSelect.addEventListener("change", () => {
+    state.font = fontSelect.value;
+    document.documentElement.style.setProperty("--font", state.font);
+    saveDb();
+  });
+
+  text3dSelect.addEventListener("change", () => {
+    state.text3dIdx = Number(text3dSelect.value) || 0;
+    const st = TEXT_3D_STYLES[state.text3dIdx] || TEXT_3D_STYLES[0];
+    document.documentElement.style.setProperty("--text-3d", st.css);
+    saveDb();
+  });
+
+  effect100Select.addEventListener("change", () => {
+    state.effectIdx = Number(effect100Select.value) || 1;
+    saveDb();
+  });
+
+  sound100Select.addEventListener("change", () => {
+    state.soundIdx = Number(sound100Select.value) || 1;
+    play100Sound();
+    saveDb();
+  });
+
+  $("accentPicker").addEventListener("input", e => {
+    state.accent = e.target.value;
+    document.documentElement.style.setProperty("--accent", state.accent);
+    saveDb();
+  });
+
+  $("textColorPicker").addEventListener("input", e => {
+    state.ink = e.target.value;
+    document.documentElement.style.setProperty("--ink", state.ink);
+    saveDb();
+  });
+
+  $("marginSelect").addEventListener("change", e => {
+    state.marginPad = e.target.value;
+    document.documentElement.style.setProperty("--page-pad", state.marginPad);
+    saveDb();
+  });
+
+  $("scaleSelect").addEventListener("change", e => {
+    state.pageScale = Number(e.target.value) || 1;
+    document.documentElement.style.setProperty("--page-scale", String(state.pageScale));
+    saveDb();
+  });
+
+  $("fmtBold").addEventListener("click", () => { document.execCommand("bold", false, null); saveDb(); });
+  $("fmtItalic").addEventListener("click", () => { document.execCommand("italic", false, null); saveDb(); });
+  $("fmtUnderline").addEventListener("click", () => { document.execCommand("underline", false, null); saveDb(); });
+  $("fmtMark").addEventListener("click", () => { document.execCommand("hiliteColor", false, "#fef08a"); saveDb(); });
+
+  $("toggle8dBtn").addEventListener("click", () => {
+    state.mode8d = !state.mode8d;
+    applyState(state);
+    saveDb();
+  });
+
+  $("toggleFxBtn").addEventListener("click", () => {
+    state.fxOn = !state.fxOn;
+    applyState(state);
+    saveDb();
+  });
+
+  $("toggleSfxBtn").addEventListener("click", () => {
+    state.sfxOn = !state.sfxOn;
+    applyState(state);
+    saveDb();
+  });
+
+  $("photoInput").addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file || !file.type.startsWith("image/")) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.photo = reader.result;
+      renderPhoto(state.photo);
+      saveDb();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  $("defaultPhotoBtn").addEventListener("click", () => {
+    state.photo = DEFAULT_PHOTO_BASE64;
+    $("photoInput").value = "";
+    renderPhoto(DEFAULT_PHOTO_BASE64);
+    saveDb();
+  });
+
+  $("open50Drawer").addEventListener("click", () => $("drawer50").classList.toggle("open"));
+  $("closeDrawer50").addEventListener("click", () => $("drawer50").classList.remove("open"));
+
+  $("addCustomBtn").addEventListener("click", () => {
+    const title = prompt("Enter new section heading:");
+    if (title && title.trim()) {
+      addSection(title.trim(), "• Add custom line 1\n• Add custom line 2");
+    }
+  });
+
+  staticEditables.forEach(el => {
+    el.addEventListener("input", () => saveDb());
+  });
+
+  $("saveColorPdfBtn").addEventListener("click", () => openSaveModal("colour"));
+  $("saveBwPdfBtn").addEventListener("click", () => openSaveModal("bw"));
+
+  $("resetDbBtn").addEventListener("click", () => {
+    if (confirm("Reset resume data and DB back to default?")) {
+      localStorage.removeItem(DB_STORAGE_KEY);
+      applyState(createInitialState());
+      $("dbStatusText").textContent = "A4 · Reset to Default";
+    }
+  });
+
+  (async function boot() {
+    let loaded = null;
+    try {
+      const raw = localStorage.getItem(DB_STORAGE_KEY);
+      if (raw) loaded = JSON.parse(raw);
+    } catch (e) {}
+
+    if (FIREBASE_DB_URL) {
+      try {
+        const res = await fetch(FIREBASE_DB_URL + ".json");
+        if (res.ok) {
+          const cloud = await res.json();
+          if (cloud && Array.isArray(cloud.sections)) loaded = cloud;
+        }
+      } catch (e) {}
+    }
+
+    applyState(loaded || createInitialState());
+  })();
 </script>
 </body>
 </html>
