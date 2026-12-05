@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avula Sureshkumar | AI Faculty, IT Coordinator & Technical Team Lead</title>
+    <meta name="description" content="ATS-Optimized Resume & Professional Portfolio of Avula Sureshkumar - AI Faculty, IT Coordinator, Ex-Virtusa Google Pixel Watch Technical Team Lead, and Automation Developer.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for UI Icons (Hidden automatically in ATS Mode & Print) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1e3a8a',
+                            900: '#0f172a',
+                            950: '#090d16',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+
+        /* ATS Mode Overrides: Strict single-column, standard semantic look, zero graphics */
+        body.ats-mode {
+            background-color: #ffffff !important;
+            color: #000000 !important;
+        }
+        body.ats-mode .no-ats {
+            display: none !important;
+        }
+        body.ats-mode .ats-container {
+            max-width: 850px !important;
+            margin: 0 auto !important;
+            padding: 24px 32px !important;
+            box-shadow: none !important;
+            border: none !important;
+            background: #ffffff !important;
+        }
+        body.ats-mode .ats-grid-reset {
+            display: block !important;
+        }
+        body.ats-mode .ats-card-reset {
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            margin-bottom: 14px !important;
+        }
+        body.ats-mode .ats-section-title {
+            font-size: 14px !important;
+            font-weight: 700 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.05em !important;
+            color: #000000 !important;
+            border-bottom: 1.5px solid #000000 !important;
+            padding-bottom: 3px !important;
+            margin-top: 16px !important;
+            margin-bottom: 8px !important;
+        }
+        body.ats-mode .ats-badge-reset {
+            display: inline !important;
+            background: transparent !important;
+            border: none !important;
+            padding: 0 !important;
+            color: #000000 !important;
+            font-weight: 400 !important;
+            font-size: 13px !important;
+        }
+        body.ats-mode .ats-badge-reset::after {
+            content: ", ";
+        }
+        body.ats-mode .ats-badge-reset:last-child::after {
+            content: "";
+        }
+
+        /* Print Media Query for Clean 1-2 Page ATS PDF Generation */
+        @media print {
+            @page {
+                size: A4 portrait;
+                margin: 12mm 14mm;
+            }
+            body {
+                background-color: #ffffff !important;
+                color: #000000 !important;
+                font-size: 10.5pt !important;
+                line-height: 1.4 !important;
+            }
+            .no-print, .no-ats, #top-toolbar, #toast-notification, #github-modal {
+                display: none !important;
+            }
+            .ats-container {
+                max-width: 100% !important;
+                width: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                border: none !important;
+            }
+            .ats-grid-reset {
+                display: block !important;
+            }
+            .ats-card-reset {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin-bottom: 10px !important;
+                break-inside: avoid;
+            }
+            .ats-section-title {
+                font-size: 11.5pt !important;
+                font-weight: 700 !important;
+                text-transform: uppercase !important;
+                color: #000000 !important;
+                border-bottom: 1.2px solid #000000 !important;
+                padding-bottom: 2px !important;
+                margin-top: 12px !important;
+                margin-bottom: 6px !important;
+                break-after: avoid;
+            }
+            .ats-badge-reset {
+                display: inline !important;
+                background: transparent !important;
+                border: none !important;
+                padding: 0 !important;
+                color: #000000 !important;
+                font-weight: 400 !important;
+                font-size: 10pt !important;
+            }
+            .ats-badge-reset::after {
+                content: ", ";
+            }
+            .ats-badge-reset:last-child::after {
+                content: "";
+            }
+            a {
+                text-decoration: none !important;
+                color: #000000 !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blue-900 selection:text-white">
+
+    <!-- Sticky Control Toolbar (Hidden on Print) -->
+    <header id="top-toolbar" class="no-print sticky top-0 z-40 bg-slate-900/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand / Status -->
+            <div class="flex items-center gap-3">
+                <div class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
+                <span class="font-semibold text-sm tracking-wide">AVULA SURESHKUMAR</span>
+                <span id="mode-indicator" class="hidden sm:inline-block text-xs px-2.5 py-0.5 rounded-full bg-blue-900/80 text-blue-200 border border-blue-700/60">
+                    Executive Web View
+                </span>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Toggle ATS Mode -->
+                <button id="toggle-ats-btn" onclick="toggleATSMode()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-file-lines text-blue-400"></i>
+                    <span id="toggle-ats-text">Switch to ATS View</span>
+                </button>
+
+                <!-- Print / Save PDF -->
+                <button onclick="printATSPDF()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-print"></i>
+                    <span>ATS PDF / Print</span>
+                </button>
+
+                <!-- Copy Plain Text ATS -->
+                <button onclick="copyPlainTextATS()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-regular fa-copy text-emerald-400"></i>
+                    <span class="hidden md:inline">Copy ATS Text</span>
+                </button>
+
+                <!-- Export for GitHub Pages -->
+                <button onclick="openGitHubModal()" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white shadow-sm transition flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-brands fa-github"></i>
+                    <span>Host Live Link</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Section Jump Links (Web View Only) -->
+        <nav class="no-ats bg-slate-800/70 border-t border-slate-700/60 px-4 py-1.5 overflow-x-auto">
+            <div class="max-w-6xl mx-auto flex items-center gap-5 text-xs text-slate-300 whitespace-nowrap">
+                <a href="#summary" class="hover:text-white transition">Summary</a>
+                <a href="#experience" class="hover:text-white transition">Experience</a>
+                <a href="#skills" class="hover:text-white transition">Technical Skills</a>
+                <a href="#projects" class="hover:text-white transition">Projects & Ventures</a>
+                <a href="#education" class="hover:text-white transition">Education (English Medium)</a>
+                <a href="#certifications" class="hover:text-white transition">Certifications</a>
+                <a href="#personal" class="hover:text-white transition">Personal Details</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Resume Container -->
+    <main class="ats-container max-w-5xl mx-auto my-6 sm:my-10 bg-white rounded-2xl shadow-xl border border-slate-200/80 overflow-hidden">
+        
+        <!-- HERO / HEADER SECTION -->
+        <section class="p-6 sm:p-10 bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 text-white ats-card-reset">
+            <div class="flex flex-col md:flex-row items-center md:items-start gap-6 sm:gap-8">
+                
+                <!-- Portrait Frame (Hidden in ATS Mode & Print for 100% ATS Parser Safety) -->
+                <div class="no-ats relative group shrink-0">
+                    <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-2xl overflow-hidden border-4 border-blue-400/30 shadow-2xl bg-gradient-to-b from-sky-100 to-blue-200 flex items-center justify-center relative">
+                        <!-- Embedded Crisp Portrait SVG Avatar matching user's blue-shirt, glasses, curly hair & beard portrait + Photo Upload Support -->
+                        <img id="profile-photo" src="" alt="Avula Sureshkumar" class="w-full h-full object-cover hidden">
+                        <svg id="default-portrait-svg" viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Soft Studio Classroom Backdrop -->
+                            <defs>
+                                <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#dbeafe"/>
+                                    <stop offset="100%" stop-color="#bfdbfe"/>
+                                </linearGradient>
+                                <linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stop-color="#1e3a8a"/>
+                                    <stop offset="100%" stop-color="#172554"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="240" height="240" fill="url(#bgGrad)"/>
+                            <!-- Subtle Tech Lab Accent -->
+                            <rect x="14" y="75" width="44" height="30" rx="3" fill="#94a3b8" opacity="0.35"/>
+                            <rect x="30" y="105" width="12" height="10" fill="#64748b" opacity="0.35"/>
+                            <!-- Navy Denim Button-Down Shirt -->
+                            <path d="M32 240 C38 188, 72 172, 120 172 C168 172, 202 188, 208 240 Z" fill="url(#shirtGrad)"/>
+                            <!-- Shirt Collar & Placket -->
+                            <path d="M92 172 L120 205 L148 172 L136 164 L120 184 L104 164 Z" fill="#1d4ed8"/>
+                            <line x1="120" y1="202" x2="120" y2="240" stroke="#0f172a" stroke-width="2"/>
+                            <circle cx="120" cy="216" r="2.5" fill="#93c5fd"/>
+                            <!-- Neck -->
+                            <rect x="103" y="142" width="34" height="36" rx="12" fill="#c6865c"/>
+                            <!-- Face Shape -->
+                            <path d="M78 96 C78 62, 162 62, 162 96 C162 135, 146 156, 120 156 C94 156, 78 135, 78 96 Z" fill="#d4956a"/>
+                            <!-- Curly Dark Hair -->
+                            <path d="M72 95 C66 64, 86 38, 120 38 C154 38, 174 64, 168 95 C166 76, 152 64, 120 64 C88 64, 74 76, 72 95 Z" fill="#18181b"/>
+                            <circle cx="84" cy="56" r="12" fill="#18181b"/>
+                            <circle cx="102" cy="46" r="14" fill="#18181b"/>
+                            <circle cx="122" cy="44" r="15" fill="#18181b"/>
+                            <circle cx="142" cy="48" r="14" fill="#18181b"/>
+                            <circle cx="158" cy="60" r="12" fill="#18181b"/>
+                            <!-- Full Beard & Mustache -->
+                            <path d="M80 108 C80 140, 96 158, 120 158 C144 158, 160 140, 160 108 L153 108 C151 130, 139 144, 120 144 C101 144, 89 130, 87 108 Z" fill="#1f2937"/>
+                            <path d="M102 128 Q120 121 138 128 Q120 133 102 128 Z" fill="#1f2937"/>
+                            <!-- Warm Confident Smile -->
+                            <path d="M109 135 Q120 141 131 135" stroke="#884a39" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                            <!-- Eyebrows & Eyes -->
+                            <path d="M90 88 Q101 84 111 88" stroke="#18181b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <path d="M129 88 Q139 84 150 88" stroke="#18181b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                            <circle cx="101" cy="96" r="3.5" fill="#18181b"/>
+                            <circle cx="139" cy="96" r="3.5" fill="#18181b"/>
+                            <!-- Modern Rim Glasses -->
+                            <rect x="85" y="88" width="30" height="20" rx="6" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                            <rect x="125" y="88" width="30" height="20" rx="6" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+                            <line x1="115" y1="96" x2="125" y2="96" stroke="#94a3b8" stroke-width="2"/>
+                        </svg>
+                    </div>
+                    <!-- Upload Own Photo Overlay Button -->
+                    <label for="photo-upload-input" title="Upload your photo file (stored locally in browser)" class="absolute -bottom-2 -right-2 bg-blue-600 hover:bg-blue-500 text-white text-xs px-2.5 py-1.5 rounded-lg shadow-md cursor-pointer flex items-center gap-1 border border-blue-400/40 transition">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>Set Photo</span>
+                    </label>
+                    <input type="file" id="photo-upload-input" accept="image/*" class="hidden" onchange="handlePhotoUpload(event)">
+                </div>
+
+                <!-- Header Text & Contact Information (ATS Semantic Standard) -->
+                <div class="flex-1 text-center md:text-left">
+                    <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight uppercase">
+                        AVULA SURESHKUMAR
+                    </h1>
+                    <p class="mt-1.5 text-base sm:text-lg font-medium text-blue-200">
+                        AI Faculty &amp; IT Coordinator | Technical Team Lead (Ex-Virtusa / Google Pixel Watch) | Full-Stack &amp; Automation Developer
+                    </p>
+                    
+                    <!-- Contact Strip -->
+                    <div class="mt-4 flex flex-wrap justify-center md:justify-start gap-x-5 gap-y-2 text-xs sm:text-sm text-slate-200">
+                        <span>
+                            <i class="fa-solid fa-location-dot text-blue-400 mr-1.5 no-ats"></i>
+                            Piduguralla, Palnadu District, Andhra Pradesh, India
+                        </span>
+                        <span>
+                            <i class="fa-solid fa-phone text-blue-400 mr-1.5 no-ats"></i>
+                            <a href="tel:+919381998230" class="hover:underline">+91 9381998230</a>
+                        </span>
+                        <span>
+                            <i class="fa-solid fa-envelope text-blue-400 mr-1.5 no-ats"></i>
+                            <a href="mailto:digisuresh1@gmail.com" class="hover:underline">digisuresh1@gmail.com</a>
+                        </span>
+                        <span>
+                            <i class="fa-brands fa-github text-blue-400 mr-1.5 no-ats"></i>
+                            <a href="https://github.com/digisuresh1-wq" target="_blank" rel="noopener" class="hover:underline">github.com/digisuresh1-wq</a>
+                        </span>
+                    </div>
+
+                    <!-- Highlight Badges (Web View) -->
+                    <div class="no-ats mt-5 flex flex-wrap justify-center md:justify-start gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-blue-500/20 text-blue-200 border border-blue-400/30">
+                            7+ Years Experience
+                        </span>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/20 text-emerald-200 border border-emerald-400/30">
+                            Ex-Virtusa (Google Pixel Watch)
+                        </span>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-purple-500/20 text-purple-200 border border-purple-400/30">
+                            IIT Patna GenAI Certified
+                        </span>
+                        <span class="px-3 py-1 rounded-full text-xs font-medium bg-amber-500/20 text-amber-200 border border-amber-400/30">
+                            100% English Medium Education
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BODY CONTENT -->
+        <div class="p-6 sm:p-10 space-y-8">
+
+            <!-- 1. PROFESSIONAL SUMMARY -->
+            <section id="summary" class="ats-card-reset">
+                <h2 class="ats-section-title text-lg font-bold text-slate-900 border-b-2 border-blue-900 pb-1.5 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-user-tie text-blue-800 no-ats"></i>
+                    <span>PROFESSIONAL SUMMARY</span>
+                </h2>
+                <p class="text-sm sm:text-base text-slate-700 leading-relaxed">
+                    Results-driven <strong>IT Coordinator, AI Educator, and Technical Operations Team Lead</strong> with <strong>7+ years of cross-functional experience</strong> spanning enterprise technical support at <strong>Virtusa India Pvt. Ltd.</strong> (supporting the <strong>Google Pixel Watch</strong> ecosystem), academic IT administration, CBSE Artificial Intelligence instruction, and full-stack/Python workflow automation. Proven track record of leading high-performing technical teams, driving SLA compliance, architecting automated academic portals, and delivering engaging STEM &amp; AI education in English-medium institutions.
+                </p>
+            </section>
+
+            <!-- 2. WORK EXPERIENCE -->
+            <section id="experience" class="ats-card-reset">
+                <h2 class="ats-section-title text-lg font-bold text-slate-900 border-b-2 border-blue-900 pb-1.5 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-briefcase text-blue-800 no-ats"></i>
+                    <span>WORK EXPERIENCE</span>
+                </h2>
+
+                <div class="space-y-6">
+                    <!-- Role 1 -->
+                    <article class="ats-card-reset bg-slate-50/80 p-5 rounded-xl border border-slate-200/80">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                            <h3 class="text-base font-bold text-slate-900">
+                                AI Faculty, IT Coordinator &amp; Computer Lab Incharge
+                            </h3>
+                            <span class="text-xs sm:text-sm font-semibold text-blue-800">
+                                2025 – 2026
+                            </span>
+                        </div>
+                        <div class="text-sm font-medium text-slate-600 mb-2.5">
+                            ABC English Medium High School (ABC CBSE School) — Piduguralla, Andhra Pradesh
+                        </div>
+                        <ul class="list-disc list-outside ml-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                            <li>Spearhead <strong>CBSE Artificial Intelligence (Subject Code 417)</strong> curriculum delivery for Classes 8–10, Coding (Classes 7–8), and NCERT/IIT Foundation Mathematics (Class 6) in an English-medium environment.</li>
+                            <li>Manage end-to-end school IT infrastructure, AI &amp; Computer Labs, interactive digital touch panels, campus networking, and academic software deployments.</li>
+                            <li>Engineered custom school web applications including <strong>AS ACADEMIAFLOW 360</strong> (automated timetable &amp; teacher workload manager) and a <strong>Firebase-synced Digital School Diary Portal</strong>.</li>
+                            <li>Built automated student progress report pipelines using <strong>Python (pandas, openpyxl, PyMuPDF)</strong> and <strong>Excel VBA</strong>, eliminating manual grading bottlenecks across Grades 1–10.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Role 2 -->
+                    <article class="ats-card-reset bg-slate-50/80 p-5 rounded-xl border border-slate-200/80">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                            <h3 class="text-base font-bold text-slate-900">
+                                Technical Team Lead (Progressed from Junior Executive)
+                            </h3>
+                            <span class="text-xs sm:text-sm font-semibold text-blue-800">
+                                2019 – 2024
+                            </span>
+                        </div>
+                        <div class="text-sm font-medium text-slate-600 mb-2.5">
+                            Virtusa India Pvt. Ltd. — Enterprise Technical Operations (Client: Google / Google Pixel Watch)
+                        </div>
+                        <ul class="list-disc list-outside ml-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                            <li>Led technical operations and product support workflows for <strong>Google</strong>, primarily supporting the <strong>Google Pixel Watch</strong> hardware and Wear OS ecosystem.</li>
+                            <li>Progressed steadily from <strong>Junior Executive to Team Lead</strong> based on consistent operational excellence, root-cause diagnostics, and technical leadership.</li>
+                            <li>Managed team performance, SLA adherence, complex escalation resolution, quality audits, and cross-functional stakeholder reporting.</li>
+                            <li>Mentored junior specialists on troubleshooting methodologies, documentation accuracy, and customer experience KPIs.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Role 3 -->
+                    <article class="ats-card-reset bg-slate-50/80 p-5 rounded-xl border border-slate-200/80">
+                        <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                            <h3 class="text-base font-bold text-slate-900">
+                                English Faculty &amp; Computer / Admin IT Support
+                            </h3>
+                            <span class="text-xs sm:text-sm font-semibold text-blue-800">
+                                2017 – 2019
+                            </span>
+                        </div>
+                        <div class="text-sm font-medium text-slate-600 mb-2.5">
+                            Bhasyam Educational Institutions — Piduguralla, Andhra Pradesh
+                        </div>
+                        <ul class="list-disc list-outside ml-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                            <li>Delivered English language instruction while supervising computer faculty operations, laboratory maintenance, and digital record administration.</li>
+                            <li>Streamlined institutional administrative workflows, exam data compilation, and faculty IT support across campus operations.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 3. CORE TECHNICAL SKILLS -->
+            <section id="skills" class="ats-card-reset">
+                <h2 class="ats-section-title text-lg font-bold text-slate-900 border-b-2 border-blue-900 pb-1.5 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-code text-blue-800 no-ats"></i>
+                    <span>CORE TECHNICAL SKILLS</span>
+                </h2>
+
+                <div class="ats-grid-reset grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Category 1 -->
+                    <div class="ats-card-reset bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                        <h3 class="text-sm font-bold text-slate-900 mb-2">AI, Data &amp; Python Automation</h3>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="ats-badge-reset px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Generative AI</span>
+                            <span class="ats-badge-reset px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">CBSE AI (Code 417)</span>
+                            <span class="ats-badge-reset px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Prompt Engineering</span>
+                            <span class="ats-badge-reset px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Python (pandas, openpyxl, PyMuPDF, python-docx, Pillow, selenium, flet)</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 2 -->
+                    <div class="ats-card-reset bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                        <h3 class="text-sm font-bold text-slate-900 mb-2">Web Development &amp; Cloud</h3>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="ats-badge-reset px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">HTML5 &amp; CSS3</span>
+                            <span class="ats-badge-reset px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">JavaScript (ES6+)</span>
+                            <span class="ats-badge-reset px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Firebase (Realtime DB &amp; Firestore)</span>
+                            <span class="ats-badge-reset px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Google Apps Script</span>
+                            <span class="ats-badge-reset px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">GitHub Pages</span>
+                        </div>
+                    </div>
+
+                    <!-- Category 3 -->
+                    <div class="ats-card-reset bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                        <h3 class="text-sm font-bold text-slate-900 mb-2">Enterprise IT Ops &amp; Leadership</h3>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="ats-badge-reset px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Technical Team Leadership</span>
+                            <span class="ats-badge-reset px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Google Pixel Watch Support</span>
+                            <span class="ats-badge-reset px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">SLA &amp; Escalation Management</span>
+                            <span class="ats-badge-reset px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Excel VBA Macros</span>
+                            <span class="ats-badge-reset px-2.5 py-1 bg-white border border-slate-200 rounded-md text-xs font-medium text-slate-700">Windows 10/11 &amp; Network Admin</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. KEY PROJECTS & VENTURES -->
+            <section id="projects" class="ats-card-reset">
+                <h2 class="ats-section-title text-lg font-bold text-slate-900 border-b-2 border-blue-900 pb-1.5 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-diagram-project text-blue-800 no-ats"></i>
+                    <span>KEY PROJECTS &amp; INITIATIVES</span>
+                </h2>
+
+                <div class="ats-grid-reset grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="ats-card-reset p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+                        <h3 class="text-sm font-bold text-slate-900">AS ACADEMIAFLOW 360</h3>
+                        <p class="text-xs text-blue-800 font-medium mb-1">Academic ERP &amp; Timetable Automation Web App</p>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Interactive school timetable and faculty workload management platform designed to eliminate scheduling clashes and balance teaching periods dynamically.
+                        </p>
+                    </div>
+
+                    <div class="ats-card-reset p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+                        <h3 class="text-sm font-bold text-slate-900">Firebase Digital School Diary Portal</h3>
+                        <p class="text-xs text-blue-800 font-medium mb-1">Cloud-Synced Parent-Teacher Communication System</p>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Real-time synced daily homework and academic notice portal built with HTML/JS and Firebase Realtime Database, deployed via GitHub.
+                        </p>
+                    </div>
+
+                    <div class="ats-card-reset p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+                        <h3 class="text-sm font-bold text-slate-900">Automated Student Progress Report Engine</h3>
+                        <p class="text-xs text-blue-800 font-medium mb-1">Python &amp; Excel VBA Batch Processing Pipeline</p>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            End-to-end automated exam marks processing and formatted PDF report card generator using Python (pandas, openpyxl, PyMuPDF) and Excel VBA for Grades 1–10.
+                        </p>
+                    </div>
+
+                    <div class="ats-card-reset p-4 rounded-xl border border-slate-200 bg-white shadow-sm">
+                        <h3 class="text-sm font-bold text-slate-900">Auracogency Media (ACM) &amp; Bright Builders</h3>
+                        <p class="text-xs text-blue-800 font-medium mb-1">Founder (ACM) &amp; Co-Founder (Bright Builders)</p>
+                        <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            Founded digital branding &amp; web solutions agency (ACM) and co-founded an online competitive exam training platform (Bright Builders) empowering student learners.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5. EDUCATION (ALL IN ENGLISH MEDIUM) -->
+            <section id="education" class="ats-card-reset">
+                <h2 class="ats-section-title text-lg font-bold text-slate-900 border-b-2 border-blue-900 pb-1.5 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-graduation-cap text-blue-800 no-ats"></i>
+                    <span>EDUCATION (100% ENGLISH MEDIUM)</span>
+                </h2>
+
+                <div class="space-y-3">
+                    <!-- Degree 1 -->
+                    <div class="ats-card-reset flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900">B.Sc. in Mathematics, Physics &amp; Computers (Distance)</h3>
+                            <p class="text-xs sm:text-sm text-slate-600">Andhra University (Vidyakendram Degree &amp; PG College, Sattenapalli) — English Medium</p>
+                        </div>
+                        <div class="text-xs sm:text-sm font-semibold text-blue-900 mt-1 sm:mt-0 sm:text-right">
+                            2025 – 2028 (Pursuing)
+                        </div>
+                    </div>
+
+                    <!-- Degree 2 -->
+                    <div class="ats-card-reset flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900">Bachelor of Technology (B.Tech)</h3>
+                            <p class="text-xs sm:text-sm text-slate-600">Eswar College of Engineering, Kesanupalli, Narasaraopet (JNTUK) — English Medium</p>
+                        </div>
+                        <div class="text-xs sm:text-sm font-semibold text-blue-900 mt-1 sm:mt-0 sm:text-right">
+                            2012 – 2016 | Aggregate: 79.3%
+                        </div>
+                    </div>
+
+                    <!-- Intermediate -->
+                    <div class="ats-card-reset flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900">Intermediate (10+2)</h3>
+                            <p class="text-xs sm:text-sm text-slate-600">Vidhyardhi Junior College, Piduguralla — English Medium</p>
+                        </div>
+                        <div class="text-xs sm:text-sm font-semibold text-blue-900 mt-1 sm:mt-0 sm:text-right">
+                            Completed 2012 | Score: 80.3%
+                        </div>
+                    </div>
+
+                    <!-- 10th SSC -->
+                    <div class="ats-card-reset flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900">Secondary School Certificate (10th Class / SSC, Classes 5–10)</h3>
+                            <p class="text-xs sm:text-sm text-slate-600">Vidhyardhi Global School, Piduguralla — English Medium</p>
+                        </div>
+                        <div class="text-xs sm:text-sm font-semibold text-blue-900 mt-1 sm:mt-0 sm:text-right">
+                            Completed 2010 | Score: 85.0%
+                        </div>
+                    </div>
+
+                    <!-- Primary Schooling -->
+                    <div class="ats-card-reset flex flex-col sm:flex-row sm:items-center justify-between p-3.5 rounded-xl bg-slate-50 border border-slate-200/80">
+                        <div>
+                            <h3 class="text-sm font-bold text-slate-900">Primary Schooling (Classes 1–4)</h3>
+                            <p class="text-xs sm:text-sm text-slate-600">Vikas Public High School, Piduguralla — English Medium</p>
+                        </div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-700 mt-1 sm:mt-0 sm:text-right">
+                            Foundation Education
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 6. CERTIFICATIONS & CREDENTIALS -->
+            <section id="certifications" class="ats-card-reset">
+                <h2 class="ats-section-title text-lg font-bold text-slate-900 border-b-2 border-blue-900 pb-1.5 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-certificate text-blue-800 no-ats"></i>
+                    <span>CERTIFICATIONS &amp; PROFESSIONAL CREDENTIALS</span>
+                </h2>
+                <ul class="list-disc list-outside ml-5 space-y-1.5 text-sm text-slate-700">
+                    <li><strong>Generative AI Certification</strong> — Indian Institute of Technology (IIT) Patna</li>
+                    <li><strong>Certified English Proficiency (CEFR Assessment)</strong> — International English Test</li>
+                    <li><strong>Continuous Professional Development (CPD) in AI &amp; Cybersecurity</strong> — S Chand Publishing</li>
+                </ul>
+            </section>
+
+            <!-- 7. PERSONAL & FAMILY DETAILS -->
+            <section id="personal" class="ats-card-reset">
+                <h2 class="ats-section-title text-lg font-bold text-slate-900 border-b-2 border-blue-900 pb-1.5 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-id-card text-blue-800 no-ats"></i>
+                    <span>PERSONAL &amp; FAMILY DETAILS</span>
+                </h2>
+
+                <div class="ats-grid-reset grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200/80">
+                    <div><strong class="text-slate-900">Full Name:</strong> Avula Sureshkumar</div>
+                    <div><strong class="text-slate-900">Father's Name:</strong> Avula Yedukondalu</div>
+                    <div><strong class="text-slate-900">Date of Birth:</strong> July 29, 1992 (Official records also reflect July 27, 1994)</div>
+                    <div><strong class="text-slate-900">Marital Status:</strong> Married (Spouse: Avula Swathi)</div>
+                    <div><strong class="text-slate-900">Medium of Education:</strong> English Medium (Primary to Graduation)</div>
+                    <div><strong class="text-slate-900">Languages Known:</strong> English (Fluent / CEFR Certified), Telugu (Native)</div>
+                    <div class="sm:col-span-2"><strong class="text-slate-900">Permanent Address:</strong> Piduguralla, Palnadu District, Andhra Pradesh, India</div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="no-ats bg-slate-100 border-t border-slate-200 px-6 py-4 text-center text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span>© 2026 Avula Sureshkumar. ATS-Compliant Digital Resume &amp; Portfolio.</span>
+            <span>Ready for GitHub Pages Deployment • <a href="https://github.com/digisuresh1-wq" target="_blank" class="text-blue-700 hover:underline">github.com/digisuresh1-wq</a></span>
+        </footer>
+    </main>
+
+    <!-- GitHub Pages Live Link Hosting Modal -->
+    <div id="github-modal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <i class="fa-brands fa-github text-slate-900"></i>
+                    <span>Publish Your Live Resume Link</span>
+                </h3>
+                <button onclick="closeGitHubModal()" class="text-slate-400 hover:text-slate-700 text-lg cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+                Get a permanent, shareable website URL (e.g., <code class="bg-slate-100 px-1.5 py-0.5 rounded text-blue-800 font-mono text-xs">https://digisuresh1-wq.github.io/resume/</code>) in 3 quick steps:
+            </p>
+            <ol class="list-decimal list-outside ml-5 space-y-2.5 text-sm text-slate-700 mb-6">
+                <li>Click <strong>Download index.html</strong> below to save this complete website file to your device.</li>
+                <li>Open your GitHub account (<a href="https://github.com/digisuresh1-wq" target="_blank" class="text-blue-600 underline">github.com/digisuresh1-wq</a>), create a new public repository named <strong>resume</strong>, and upload <code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">index.html</code>.</li>
+                <li>Go to <strong>Settings → Pages</strong> in that repository, select the <strong>main</strong> branch, and click <strong>Save</strong>. Your live resume link will be active within 60 seconds!</li>
+            </ol>
+            <div class="flex flex-wrap justify-end gap-3">
+                <button onclick="closeGitHubModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100 transition cursor-pointer">
+                    Close
+                </button>
+                <button onclick="downloadStandaloneHTML()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md transition flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-download"></i>
+                    <span>Download index.html</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast-notification" class="no-print fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-slate-900 text-white text-xs sm:text-sm px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-2.5">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-message">Action completed!</span>
+    </div>
+
+    <script>
+        // Restore saved custom photo from localStorage if user previously uploaded it
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const savedPhoto = localStorage.getItem('avula_resume_photo');
+                if (savedPhoto) {
+                    applyPhotoToFrame(savedPhoto);
+                }
+            } catch (e) {
+                console.warn('Local storage access unavailable:', e);
+            }
+        });
+
+        // Handle user uploading their exact photo file into the frame
+        function handlePhotoUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const dataUrl = e.target.result;
+                applyPhotoToFrame(dataUrl);
+                try {
+                    localStorage.setItem('avula_resume_photo', dataUrl);
+                } catch (err) {
+                    // Ignore quota errors on large images
+                }
+                showToast('Profile photo updated! (Automatically hidden in ATS PDF mode)');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function applyPhotoToFrame(src) {
+            const img = document.getElementById('profile-photo');
+            const svg = document.getElementById('default-portrait-svg');
+            img.src = src;
+            img.classList.remove('hidden');
+            svg.classList.add('hidden');
+        }
+
+        // Toggle between Executive Web View and Strict Single-Column ATS View
+        let isATSMode = false;
+        function toggleATSMode() {
+            isATSMode = !isATSMode;
+            const body = document.body;
+            const btnText = document.getElementById('toggle-ats-text');
+            const indicator = document.getElementById('mode-indicator');
+
+            if (isATSMode) {
+                body.classList.add('ats-mode');
+                btnText.textContent = 'Switch to Web View';
+                indicator.textContent = 'Strict ATS Mode Active';
+                indicator.className = 'hidden sm:inline-block text-xs px-2.5 py-0.5 rounded-full bg-emerald-900/80 text-emerald-200 border border-emerald-700/60';
+                showToast('Switched to Strict Single-Column ATS Mode');
+            } else {
+                body.classList.remove('ats-mode');
+                btnText.textContent = 'Switch to ATS View';
+                indicator.textContent = 'Executive Web View';
+                indicator.className = 'hidden sm:inline-block text-xs px-2.5 py-0.5 rounded-full bg-blue-900/80 text-blue-200 border border-blue-700/60';
+                showToast('Switched to Executive Web Portfolio View');
+            }
+        }
+
+        // Trigger Print / Save as ATS PDF
+        function printATSPDF() {
+            showToast('Preparing clean ATS-formatted PDF print view...');
+            setTimeout(() => {
+                window.print();
+            }, 250);
+        }
+
+        // Copy Clean Unformatted Plain-Text Resume for Job Portals (Naukri, LinkedIn, Workday)
+        function copyPlainTextATS() {
+            const plainTextResume = `AVULA SURESHKUMAR
+AI Faculty & IT Coordinator | Technical Team Lead (Ex-Virtusa / Google Pixel Watch) | Full-Stack & Automation Developer
+Location: Piduguralla, Palnadu District, Andhra Pradesh, India
+Phone: +91 9381998230 | Email: digisuresh1@gmail.com | GitHub: github.com/digisuresh1-wq
+
+PROFESSIONAL SUMMARY
+Results-driven IT Coordinator, AI Educator, and Technical Operations Team Lead with 7+ years of cross-functional experience spanning enterprise technical support at Virtusa India Pvt. Ltd. (supporting Google Pixel Watch), academic IT administration, CBSE Artificial Intelligence instruction, and full-stack/Python workflow automation.
+
+WORK EXPERIENCE
+AI Faculty, IT Coordinator & Computer Lab Incharge | ABC English Medium High School (ABC CBSE School), Piduguralla (2025 - 2026)
+- Spearhead CBSE Artificial Intelligence (Subject Code 417) curriculum delivery for Classes 8-10, Coding (Classes 7-8), and NCERT/IIT Foundation Mathematics (Class 6).
+- Manage complete school IT infrastructure, computer labs, interactive touch panels, networking, and automated student progress report generation (Python & Excel VBA).
+- Engineered custom school web applications including AS ACADEMIAFLOW 360 (timetable & workload manager) and a Firebase-synced Digital School Diary Portal.
+
+Technical Team Lead (Progressed from Junior Executive) | Virtusa India Pvt. Ltd. (2019 - 2024)
+- Led technical operations and product support workflows for Google, primarily supporting the Google Pixel Watch ecosystem.
+- Managed team performance, SLA adherence, issue escalation resolution, quality audits, and cross-functional stakeholder reporting.
+- Promoted from Junior Executive to Team Lead based on consistent operational excellence and technical troubleshooting leadership.
+
+English Faculty & IT/Admin Support | Bhasyam Educational Institutions, Piduguralla (2017 - 2019)
+- Delivered English language instruction while overseeing computer faculty coordination, lab operations, and administrative IT workflows.
+
+CORE TECHNICAL SKILLS
+- AI & Data: Generative AI, CBSE AI (Code 417), Prompt Engineering, Python (pandas, openpyxl, PyMuPDF, python-docx, Pillow, selenium, flet)
+- Web & Cloud: HTML5, CSS3, JavaScript, Firebase (Realtime Database & Firestore), Google Apps Script, GitHub
+- Enterprise & IT Ops: Technical Team Leadership, Google Pixel Watch Support Workflows, SLA Management, Excel VBA Macros, Windows 10/11 Administration, Hardware & Network Troubleshooting
+
+KEY PROJECTS & INITIATIVES
+- AS ACADEMIAFLOW 360: Interactive school timetable and teacher workload management web application.
+- Firebase Digital School Diary Portal: Real-time synced daily academic diary system deployed via GitHub.
+- Automated Student Progress Report Engine: Python (pandas, openpyxl, PyMuPDF) and Excel VBA batch automation pipeline for Grades 1-10 exam reports.
+- Auracogency Media (ACM) & Bright Builders: Founder of digital branding/web agency (ACM) and Co-Founder of online competitive exam training platform (Bright Builders).
+
+EDUCATION (ALL IN ENGLISH MEDIUM)
+- B.Sc. in Mathematics, Physics & Computers (Distance) | Andhra University (Vidyakendram Degree & PG College, Sattenapalli) | 2025 - 2028 (Pursuing)
+- B.Tech | Eswar College of Engineering, Kesanupalli, Narasaraopet (JNTUK) | 2012 - 2016 | 79.3% (English Medium)
+- Intermediate (10+2) | Vidhyardhi Junior College, Piduguralla | Completed 2012 | 80.3% (English Medium)
+- Secondary School (10th / SSC, Classes 5-10) | Vidhyardhi Global School, Piduguralla | Completed 2010 | 85.0% (English Medium)
+- Primary Schooling (Classes 1-4) | Vikas Public High School, Piduguralla (English Medium)
+
+CERTIFICATIONS & CREDENTIALS
+- Generative AI Certification - IIT Patna
+- Certified English Proficiency (CEFR Assessment) - International English Test
+- Continuous Professional Development (CPD) in AI & Cybersecurity - S Chand Publishing
+
+PERSONAL & FAMILY DETAILS
+- Father's Name: Avula Yedukondalu
+- Date of Birth: July 29, 1992 (Official records also reflect July 27, 1994)
+- Marital Status: Married (Spouse: Avula Swathi)
+- Languages Known: English (Fluent/Certified), Telugu (Native)
+- Address: Piduguralla, Palnadu District, Andhra Pradesh, India`;
+
+            const textArea = document.createElement('textarea');
+            textArea.value = plainTextResume;
+            textArea.style.position = 'fixed';
+            textArea.style.left = '-9999px';
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Clean ATS Plain-Text Resume copied to clipboard!');
+            } catch (err) {
+                showToast('Unable to copy automatically. Please use ATS PDF / Print.');
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // GitHub Pages Modal & Standalone HTML Export
+        function openGitHubModal() {
+            document.getElementById('github-modal').classList.remove('hidden');
+        }
+
+        function closeGitHubModal() {
+            document.getElementById('github-modal').classList.add('hidden');
+        }
+
+        function downloadStandaloneHTML() {
+            const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            closeGitHubModal();
+            showToast('index.html downloaded! Upload it to GitHub Pages for your live link.');
+        }
+
+        // Toast Helper
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3500);
+        }
+    </script>
+</body>
+</html>
