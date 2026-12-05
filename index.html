@@ -1,1011 +1,589 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Sureshkumar Avula — 2-Page ATS Resume Studio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<title>Sureshkumar Avula | Resume Studio</title>
 <style>
-  :root {
-    --accent: #1e3a8a;
-    --accent-soft: #eff6ff;
-    --ink: #0f172a;
-    --muted: #475569;
-    --border: #cbd5e1;
-    --paper: #ffffff;
-    --bg: #e2e8f0;
-    --font-main: "Segoe UI", Calibri, Roboto, Arial, sans-serif;
-    --radius: 8px;
-    --card-border: 1.5px solid var(--border);
-    --sec-border: 3px solid var(--accent);
-  }
+:root{--accent:#174ea6;--soft:#eaf1ff;--ink:#172033;--muted:#536176;--paper:#fff;--line:#d9e0ea;--font:Arial,sans-serif;--radius:10px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:#f8fafc;background:linear-gradient(125deg,#101827,#243b70,#3b2674,#075e62);background-size:300% 300%;animation:bgMove 18s ease infinite;min-height:100vh}
+@keyframes bgMove{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+header{text-align:center;padding:20px 12px 10px;animation:enter .6s ease both}
+header h1{font-size:clamp(24px,4vw,38px);margin:0 0 6px;letter-spacing:.3px}
+header p{margin:0;color:#dbeafe;font-size:13.5px}
+.toolbar{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;padding:10px 12px;background:#101827eb;backdrop-filter:blur(14px);box-shadow:0 8px 25px #0003}
+button,select,input{font:inherit}
+button,.toolbar select,.toolbar input[type=color],.upload-label{border:0;border-radius:8px;padding:8px 11px;font-size:12.5px;font-weight:600;cursor:pointer}
+button{background:#2563eb;color:#fff;transition:transform .2s,box-shadow .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 7px 18px #0004}
+button.secondary{background:#334155;color:#f8fafc}
+button.light{background:#e2e8f0;color:#172033}
+.toolbar select{background:#fff;color:#172033;max-width:225px}
+.toolbar input[type=color]{width:38px;height:34px;padding:2px;background:#fff}
+.upload-label{background:#0f766e;color:#fff;display:inline-flex;align-items:center}
+.toolbar input[type=file]{display:none}
+.db-pill{font-size:11.5px;padding:5px 10px;border-radius:999px;background:#14532d;color:#dcfce7;font-weight:700}
+.hint{text-align:center;font-size:12px;color:#dbeafe;padding:6px 12px 0}
 
-  * {
-    box-sizing: border-box;
-  }
+/* 50 Predefined Sections Drawer */
+.sec-drawer{display:none;position:fixed;top:58px;right:12px;width:min(420px,calc(100vw - 24px));max-height:74vh;overflow-y:auto;z-index:50;background:#fff;color:#172033;border:2px solid var(--accent);border-radius:10px;padding:12px;box-shadow:0 20px 45px #0008}
+.sec-drawer.open{display:block}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #cbd5e1;padding-bottom:6px;margin-bottom:8px}
+.drawer-top h3{margin:0;font-size:14px;color:var(--accent)}
+.preset-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.preset-chip{text-align:left;background:#f8fafc;color:#172033;border:1px solid #cbd5e1;border-radius:6px;padding:6px 8px;font-size:11px;font-weight:600}
+.preset-chip:hover{background:var(--soft);border-color:var(--accent)}
 
-  body {
-    margin: 0;
-    font-family: var(--font-main);
-    background: var(--bg);
-    color: var(--ink);
-    font-size: 10pt;
-    line-height: 1.42;
-  }
+.workspace{padding:18px 10px 55px;perspective:1400px}
+.resume{width:min(210mm,96vw);margin:0 auto;background:var(--paper);color:var(--ink);border:1px solid #cbd5e1;border-top:7px solid var(--accent);border-radius:var(--radius);box-shadow:0 24px 70px #0007;overflow:hidden;font-family:var(--font);animation:enter .7s ease both;transition:transform .35s,box-shadow .35s}
+.resume:hover{transform:translateY(-3px) rotateX(.25deg);box-shadow:0 32px 80px #0009}
+.page{padding:11mm 13mm;position:relative}
+.page+.page{border-top:1px dashed #cbd5e1}
+.resume-header{display:flex;gap:16px;align-items:center;border-bottom:2px solid var(--accent);padding-bottom:11px;margin-bottom:10px}
+.photo-wrap{width:104px;height:118px;flex:0 0 104px;border:3px solid var(--accent);border-radius:var(--radius);overflow:hidden;background:var(--soft);display:grid;place-items:center}
+.photo-wrap img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.photo-placeholder{font-size:11px;color:var(--muted);text-align:center;padding:6px}
+.name{font-size:25px;line-height:1.12;font-weight:800;color:var(--accent);margin:0 0 4px}
+.role{font-size:12.5px;font-weight:700;margin-bottom:5px}
+.contact{font-size:10px;line-height:1.5;color:var(--muted);word-break:break-word}
+.section{margin:10px 0 0;animation:enter .45s ease both}
+.sec-title-row{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--accent);padding-bottom:3px;margin:0 0 5px}
+.section h2{font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin:0}
+.del-sec{background:transparent;color:#b91c1c;padding:0 4px;font-size:12px;box-shadow:none}
+.del-sec:hover{transform:none;box-shadow:none}
+.section .body{font-size:10.3px;line-height:1.42;white-space:pre-line}
+.section .body[contenteditable=true]:focus,.editable:focus,.section h2[contenteditable=true]:focus{outline:2px dashed var(--accent);outline-offset:2px;border-radius:3px;background:#fefce8}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.page-footer-bar{margin-top:12px;padding-top:6px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:9px;color:#64748b}
+.copy-brand{font-weight:700;color:var(--ink)}
 
-  /* Studio Toolbar */
-  .studio-bar {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: #0f172a;
-    color: #ffffff;
-    padding: 8px 12px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    align-items: center;
-    justify-content: space-between;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
-  }
+.layout-sidebar .resume-header{background:var(--soft);margin:-11mm -13mm 11px;padding:11mm 13mm}
+.layout-minimal{border-top-width:2px}
+.layout-minimal .resume-header{border-bottom:1px solid var(--line)}
+.layout-bold .section h2{background:var(--accent);color:#fff;padding:4px 7px;border-radius:4px}
+.layout-bold .sec-title-row{border-bottom:0}
+.layout-editorial .name{font-family:Georgia,serif;font-weight:500;font-size:29px}
+.layout-classic .photo-wrap{border-radius:3px}
+.layout-rounded{--radius:16px}
+.layout-compact .page{padding:9.5mm 11.5mm}
+.layout-compact .section{margin-top:8px}
+.layout-compact .section .body{font-size:9.9px;line-height:1.36}
 
-  .bar-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    align-items: center;
-  }
+@media(max-width:640px){
+ .toolbar{position:relative}
+ .resume{width:100%;border-radius:6px}
+ .page{padding:16px 14px}
+ .resume-header{align-items:flex-start;gap:12px}
+ .photo-wrap{width:84px;height:96px;flex-basis:84px}
+ .name{font-size:21px}
+ .two-col,.preset-grid{grid-template-columns:1fr}
+}
 
-  .s-btn,
-  .s-upload {
-    background: var(--accent);
-    color: #ffffff;
-    border: none;
-    border-radius: 5px;
-    padding: 5px 8px;
-    font-size: 11.5px;
-    font-weight: 600;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-  }
-
-  .s-btn.ghost {
-    background: #1e293b;
-    color: #f1f5f9;
-    border: 1px solid #334155;
-  }
-
-  .s-btn.on {
-    outline: 2px solid #38bdf8;
-  }
-
-  .s-select,
-  .s-color {
-    height: 27px;
-    border-radius: 5px;
-    border: 1px solid #475569;
-    background: #1e293b;
-    color: #ffffff;
-    font-size: 11.5px;
-    padding: 0 6px;
-    max-width: 195px;
-  }
-
-  .s-color {
-    width: 28px;
-    padding: 1px;
-    cursor: pointer;
-  }
-
-  .db-tag {
-    font-size: 11px;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: #14532d;
-    color: #dcfce7;
-    font-weight: 700;
-  }
-
-  /* 50 Predefined Sections Drawer */
-  .preset-drawer {
-    display: none;
-    position: fixed;
-    top: 46px;
-    right: 12px;
-    width: min(420px, calc(100vw - 24px));
-    max-height: 75vh;
-    overflow-y: auto;
-    z-index: 60;
-    background: #ffffff;
-    color: #0f172a;
-    border: 2px solid var(--accent);
-    border-radius: 10px;
-    padding: 12px;
-    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
-  }
-
-  .preset-drawer.open {
-    display: block;
-  }
-
-  .drawer-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid #cbd5e1;
-  }
-
-  .drawer-head h3 {
-    margin: 0;
-    font-size: 14px;
-    color: var(--accent);
-  }
-
-  .preset-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5px;
-  }
-
-  .preset-item-btn {
-    text-align: left;
-    background: #f8fafc;
-    color: #0f172a;
-    border: 1px solid #cbd5e1;
-    border-radius: 5px;
-    padding: 5px 7px;
-    font-size: 11px;
-    font-weight: 600;
-    cursor: pointer;
-  }
-
-  .preset-item-btn:hover {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-  }
-
-  /* Preview & Natural 2-Page Flow */
-  .preview-wrap {
-    padding: 14px 10px 40px;
-    display: flex;
-    justify-content: center;
-  }
-
-  .resume-doc {
-    width: 100%;
-    max-width: 210mm;
-    background: var(--paper);
-    color: var(--ink);
-    border: var(--card-border);
-    border-radius: var(--radius);
-    padding: 12mm 14mm;
-    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
-    transition: transform 0.2s ease, border-color 0.2s ease;
-  }
-
-  .resume-doc.motion-3d:hover {
-    transform: translateY(-2px);
-  }
-
-  .resume-doc.layout-split-banner .doc-header {
-    background: var(--accent-soft);
-    padding: 9px 11px;
-    border-radius: 6px;
-    border: 1px solid var(--accent);
-  }
-
-  .resume-doc.layout-minimal-top .doc-header {
-    border-bottom: 1.5px solid var(--ink);
-  }
-
-  .doc-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    padding-bottom: 8px;
-    margin-bottom: 10px;
-    border-bottom: 2px solid var(--accent);
-  }
-
-  .header-left {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .doc-name {
-    margin: 0 0 2px;
-    font-size: 18pt;
-    font-weight: 700;
-    color: var(--accent);
-  }
-
-  .doc-role {
-    font-size: 10pt;
-    font-weight: 600;
-    color: var(--ink);
-    margin-bottom: 3px;
-  }
-
-  .doc-contact {
-    font-size: 8.8pt;
-    color: var(--muted);
-    word-break: break-word;
-  }
-
-  .photo-frame {
-    flex: 0 0 78px;
-    width: 78px;
-    height: 92px;
-    border-radius: 6px;
-    overflow: hidden;
-    border: 2px solid var(--accent);
-    background: var(--accent-soft);
-  }
-
-  .photo-frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-  }
-
-  .doc-sec {
-    margin-bottom: 10px;
-  }
-
-  .sec-head-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 4px;
-    padding-bottom: 2px;
-  }
-
-  .sec-heading {
-    margin: 0;
-    font-size: 10.2pt;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--accent);
-  }
-
-  .remove-sec-btn {
-    background: transparent;
-    color: #b91c1c;
-    border: none;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    padding: 0 3px;
-  }
-
-  .doc-sec p {
-    margin: 0;
-    font-size: 9.4pt;
-    text-align: justify;
-  }
-
-  .doc-sec ul {
-    margin: 2px 0 0 15px;
-    padding: 0;
-  }
-
-  .doc-sec li {
-    margin-bottom: 3px;
-    font-size: 9.3pt;
-  }
-
-  .info-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px 16px;
-    font-size: 9.2pt;
-  }
-
-  .info-cell {
-    padding: 1px 0;
-  }
-
-  .role-row {
-    margin-bottom: 7px;
-    padding-left: 7px;
-    border-left: var(--sec-border);
-  }
-
-  .role-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
-    font-size: 9.5pt;
-    font-weight: 700;
-  }
-
-  .doc-footer {
-    margin-top: 10px;
-    padding-top: 5px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    font-size: 8.5pt;
-    color: var(--muted);
-  }
-
-  .doc-footer .owner-copy {
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  [contenteditable="true"]:focus {
-    outline: 1.5px dashed var(--accent);
-    outline-offset: 1px;
-    background: #fefce8;
-  }
-
-  /* B&W PDF Print Mode */
-  body.print-bw,
-  body.print-bw .resume-doc,
-  body.print-bw .resume-doc * {
-    filter: grayscale(100%) !important;
-  }
-
-  body.print-bw .resume-doc {
-    --accent: #000000 !important;
-    --accent-soft: #ffffff !important;
-    --paper: #ffffff !important;
-    --ink: #000000 !important;
-    --muted: #222222 !important;
-    --border: #000000 !important;
-    background: #ffffff !important;
-    color: #000000 !important;
-  }
-
-  @media (max-width: 640px) {
-    .info-grid,
-    .preset-list {
-      grid-template-columns: 1fr;
-    }
-    .resume-doc {
-      padding: 12px;
-    }
-    .doc-header {
-      flex-direction: column-reverse;
-      text-align: center;
-    }
-  }
-
-  @page {
-    size: A4 portrait;
-    margin: 9mm 10mm;
-  }
-
-  @media print {
-    .studio-bar,
-    .preset-drawer,
-    .remove-sec-btn {
-      display: none !important;
-    }
-    html, body {
-      width: 100%;
-      margin: 0 !important;
-      padding: 0 !important;
-      background: #ffffff !important;
-      font-size: 9.6pt;
-      line-height: 1.38;
-    }
-    .preview-wrap {
-      padding: 0 !important;
-      display: block !important;
-    }
-    .resume-doc {
-      max-width: 100% !important;
-      width: 100% !important;
-      border: none !important;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-      transform: none !important;
-      padding: 0 !important;
-      background: #ffffff !important;
-    }
-    .role-row,
-    .doc-header,
-    .doc-footer {
-      break-inside: avoid;
-      page-break-inside: avoid;
-    }
-  }
+@page{size:A4 portrait;margin:8mm 9mm}
+@media print{
+ body{background:#fff!important;animation:none!important;color:#000!important}
+ header,.toolbar,.hint,.sec-drawer,.del-sec{display:none!important}
+ .workspace{padding:0!important}
+ .resume{width:100%!important;max-width:none!important;margin:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;transform:none!important;animation:none!important}
+ .page{padding:0!important}
+ .page+.page{border-top:0!important;break-before:page;page-break-before:always}
+ .section,.resume-header,.page-footer-bar{break-inside:avoid;page-break-inside:avoid;animation:none!important}
+ body.print-bw,body.print-bw .resume,body.print-bw .resume *{filter:grayscale(100%)!important}
+ body.print-bw .resume{--accent:#000!important;--soft:#fff!important;--ink:#000!important;--muted:#222!important;--line:#000!important;background:#fff!important;color:#000!important}
+ body.print-bw .section h2{color:#000!important;border-color:#000!important}
+ body.print-bw .layout-bold .section h2{background:#eee!important;color:#000!important}
+ *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
+<header>
+<h1>SURESHKUMAR AVULA</h1>
+<p>Professional Resume Studio · 500 Design Combinations · 2-Page ATS Layout · Live DB Sync</p>
+</header>
 
-<div class="studio-bar" id="studioBar">
-  <div class="bar-group">
-    <label class="s-upload">
-      Change Photo
-      <input type="file" id="photoInput" accept="image/*" hidden />
-    </label>
-    <button type="button" class="s-btn ghost" id="defaultPhotoBtn">Default Photo</button>
-    <select id="templateSelect" class="s-select" title="200 Resume Templates"></select>
-    <button type="button" class="s-btn" id="open50SectionsBtn">+ 50 Sections</button>
-    <button type="button" class="s-btn ghost" id="addCustomSecBtn">+ Custom Section</button>
-    <input type="color" id="accentPicker" class="s-color" value="#1e3a8a" title="Accent Color" />
-    <input type="color" id="inkPicker" class="s-color" value="#0f172a" title="Text Color" />
-  </div>
-
-  <div class="bar-group">
-    <button type="button" class="s-btn ghost" id="boldBtn"><b>B</b></button>
-    <button type="button" class="s-btn ghost" id="italicBtn"><i>I</i></button>
-    <button type="button" class="s-btn ghost on" id="motionBtn">3D: ON</button>
-    <button type="button" class="s-btn ghost on" id="soundBtn">Sound: ON</button>
-    <span class="db-tag" id="dbStatus">DB Synced</span>
-    <button type="button" class="s-btn" id="colourPdfBtn">Colour PDF</button>
-    <button type="button" class="s-btn ghost" id="bwPdfBtn">B/W PDF</button>
-    <button type="button" class="s-btn ghost" id="resetBtn">Reset DB</button>
-  </div>
+<div class="toolbar">
+  <label class="upload-label">Upload Photo<input id="photoInput" type="file" accept="image/*"></label>
+  <button id="useDefaultPhotoBtn" class="secondary" type="button">Default Photo</button>
+  <select id="templateSelect" aria-label="Choose resume template"></select>
+  <button id="open50Btn" type="button">+ 50 Sections</button>
+  <button id="addSection" class="secondary" type="button">+ Custom Section</button>
+  <input id="accentPicker" type="color" value="#174ea6" title="Accent colour">
+  <span class="db-pill" id="dbStatus">DB Synced</span>
+  <button id="colourPdf" type="button">Colour PDF</button>
+  <button id="bwPdf" class="secondary" type="button">B/W PDF</button>
+  <button id="reset" class="light" type="button">Reset DB</button>
 </div>
 
-<aside class="preset-drawer" id="presetDrawer">
-  <div class="drawer-head">
+<aside class="sec-drawer" id="secDrawer">
+  <div class="drawer-top">
     <h3>50 Predefined Sections (Click to Add)</h3>
-    <button type="button" class="s-btn ghost" id="closeDrawerBtn">Close</button>
+    <button id="close50Btn" class="secondary" type="button">Close</button>
   </div>
-  <div class="preset-list" id="presetList"></div>
+  <div class="preset-grid" id="presetGrid"></div>
 </aside>
 
-<div class="preview-wrap">
-  <article class="resume-doc motion-3d" id="resumeDoc">
-    <header class="doc-header">
-      <div class="header-left">
-        <h1 class="doc-name" contenteditable="true" data-key="name">Sureshkumar Avula</h1>
-        <div class="doc-role" contenteditable="true" data-key="role">
-          AI Faculty (CBSE 417) • Mathematics Educator • IT Coordinator &amp; Lab In-Charge • Former IT Team Lead
+<div class="hint">Click any name, heading or paragraph to edit — all changes auto-save to DB. Use “Colour PDF” or “B/W PDF” to save a 2-page PDF.</div>
+
+<main class="workspace">
+  <article class="resume layout-classic" id="resume">
+    <!-- PAGE 1 -->
+    <section class="page" id="page1">
+      <div class="resume-header">
+        <div class="photo-wrap">
+          <img id="profilePhoto" src="File_000000001dcc8211a3b43cf0c66358a3.png" alt="" hidden>
+          <div class="photo-placeholder" id="photoPlaceholder">SURESHKUMAR<br>AVULA</div>
         </div>
-        <div class="doc-contact" contenteditable="true" data-key="contact">
-          Piduguralla, Palnadu, Andhra Pradesh, India | Portfolio: digisuresh1-wq.github.io/sureshkumar-Resume
+        <div>
+          <h1 class="name editable" contenteditable="true" data-key="full_name">Sureshkumar Avula</h1>
+          <div class="role editable" contenteditable="true" data-key="headline">AI In-Charge &amp; Faculty (CBSE 417) | Mathematics &amp; English Educator | IT Coordinator &amp; Lab In-Charge | Former IT Team Lead</div>
+          <div class="contact editable" contenteditable="true" data-key="contact_info">Piduguralla, Palnadu, Andhra Pradesh, India · DOB: 27-07-1994 · Father: Avula Yedukondalu<br>Portfolio: digisuresh1-wq.github.io/sureshkumar-Resume · LinkedIn: linkedin.com/in/sureshkumar-avula</div>
         </div>
       </div>
-      <div class="photo-frame">
-        <img id="profileImg" src="File_000000001dcc8211a3b43cf0c66358a3.png" alt="" />
+
+      <div class="section">
+        <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_summary_title">Professional Summary</h2></div>
+        <div class="body" contenteditable="true" data-key="summary_body">Versatile Educator, IT Coordinator, and Automation Builder with multi-year IT industry progression up to Team Lead (including Google Pixel Watch initiatives at Virtusa India Pvt. Ltd. and enterprise work at Trigent Software for Surya Deco Products) combined with school academic and operational leadership across CBSE Artificial Intelligence (Subject Code 417), NCERT &amp; IIT Foundation Mathematics (Classes 6–10), AI/IT lab operations, and automated school systems.</div>
       </div>
-    </header>
 
-    <section class="doc-sec">
-      <div class="sec-head-row"><h2 class="sec-heading">Career Objective &amp; Summary</h2></div>
-      <p contenteditable="true" data-key="summary">
-        Dedicated Educator, IT Coordinator, and Automation Builder with IT industry progression up to Team Lead (including Google Pixel Watch related initiatives) and school leadership in CBSE Artificial Intelligence (Subject Code 417), NCERT &amp; IIT Foundation Mathematics (Classes 6–10), academic web/automation tools, and AI/IT lab management.
-      </p>
-    </section>
+      <div class="two-col">
+        <div>
+          <div class="section">
+            <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_core_title">Core Strengths</h2></div>
+            <div class="body" contenteditable="true" data-key="core_body">• CBSE AI (417) &amp; NCERT / IIT Foundation Math (Classes 6–10)
+• AI/IT Lab Operations &amp; School IT Coordination
+• Timetable, School Diary &amp; Assessment Automation
+• Team Leadership, Reporting &amp; Quality Execution
+• Student Mentoring &amp; Academic Administration</div>
+          </div>
 
-    <section class="doc-sec">
-      <div class="sec-head-row"><h2 class="sec-heading">Professional Experience</h2></div>
+          <div class="section">
+            <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_tech_title">Technical &amp; Creative Skills</h2></div>
+            <div class="body" contenteditable="true" data-key="tech_body">• Python (pandas, openpyxl, python-docx, PyMuPDF, Selenium)
+• Excel VBA Macros, Google Apps Script &amp; HTML/CSS/JS
+• Firebase Realtime Database / Firestore &amp; GitHub Pages
+• Generative AI Workflows, Filmora, CapCut &amp; Smart Boards</div>
+          </div>
 
-      <div class="role-row">
-        <div class="role-top">
-          <span contenteditable="true" data-key="exp1_title">AI Faculty, IT Coordinator &amp; AI/IT Lab In-Charge — ABC English Medium High School (ABC CBSE School), Piduguralla</span>
-          <span contenteditable="true" data-key="exp1_period">2025 – Present</span>
+          <div class="section">
+            <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_cert_title">Certifications &amp; Training</h2></div>
+            <div class="body" contenteditable="true" data-key="cert_body">• Generative AI Certification — IIT Patna
+• Continuous Professional Development (CPD) on AI &amp; Cybersecurity — S Chand Publishing
+• Communication &amp; Excel VBA / Automation Practice</div>
+          </div>
         </div>
-        <ul contenteditable="true" data-key="exp1_points">
-          <li>Teach Artificial Intelligence (CBSE Code 417) and NCERT &amp; IIT Foundation Mathematics for Classes 6–10.</li>
-          <li>Manage school IT systems, smart board workflows, printers, online assessment portals, timetables, and automated progress card generation.</li>
-        </ul>
-      </div>
 
-      <div class="role-row">
-        <div class="role-top">
-          <span contenteditable="true" data-key="exp2_title">IT Industry — Junior Executive to Team Lead (Virtusa India Pvt. Limited &amp; IT Sector)</span>
-          <span contenteditable="true" data-key="exp2_period">2019 – 2024</span>
+        <div>
+          <div class="section">
+            <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_exp_title">Experience</h2></div>
+            <div class="body" contenteditable="true" data-key="exp_body">AI In-Charge, Faculty, Admin, Lab In-Charge &amp; IT Coordinator | ABC CBSE English Medium High School, Piduguralla (2025 – 2027)
+• Teach AI (CBSE 417) &amp; NCERT / IIT Foundation Math (Classes 6–10); manage lab, smart boards, IT &amp; admin workflows; built AS ACADEMIAFLOW 360, School Diary &amp; progress card automation.
+
+IT Experience — Trigent Software, Bangalore (2023 – 2025)
+• Worked for Surya Deco Products across technical and operational deliverables.
+
+Virtusa India Pvt. Ltd., Hyderabad (2022 – 2023)
+• Worked on Google Pixel Watch related initiatives and team coordination.
+
+Manvision Technologies, Hyderabad — Location: Bangalore (2021 – 2022)
+• Delivered IT &amp; client support operations in Bangalore.
+
+Infocomm IT Services, Bangalore (2019 – 2021)
+• Progressed in IT operations and team responsibilities.
+
+English Faculty &amp; Academic/Computer Support | Bhashyam Educational Institutions (2016 – 2019)
+• Handled English teaching and computer/academic support.</div>
+          </div>
         </div>
-        <ul contenteditable="true" data-key="exp2_points">
-          <li>Advanced from Junior Executive to Team Lead, coordinating technical delivery, reporting, and quality standards.</li>
-          <li>Contributed to technical deliverables including Google Pixel Watch related initiatives in 2024.</li>
-        </ul>
       </div>
 
-      <div class="role-row">
-        <div class="role-top">
-          <span contenteditable="true" data-key="exp3_title">English Faculty &amp; Academic/Computer Operations Support — Bhashyam Educational Institutions, Piduguralla</span>
-          <span contenteditable="true" data-key="exp3_period">2017 – 2019</span>
+      <div class="page-footer-bar">
+        <span class="copy-brand" contenteditable="true" data-key="copy_p1">@ Sureshkumar Avula</span>
+        <span>PAGE 1 OF 2</span>
+      </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page" id="page2">
+      <div class="section">
+        <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_edu_title">Education</h2></div>
+        <div class="body" contenteditable="true" data-key="edu_body">• B.Tech (JNTUK) — Eswar College of Engineering, Kesanupalli, Narsaraopeta (2012 – 2016) | 79.3%
+• Intermediate — Vidhyardhi Junior College, Kondamodu (2010 – 2012) | 80.3%
+• Secondary School (Class 10, English Medium) — Vidhyardhi Global School, Piduguralla (Classes 6–10, 2004 – 2010) | 84%
+• Primary Schooling — Vikas Public School, Piduguralla (2001 – 2004)</div>
+      </div>
+
+      <div class="section">
+        <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_proj_title">Projects &amp; Initiatives</h2></div>
+        <div class="body" contenteditable="true" data-key="proj_body">• AS ACADEMIAFLOW 360: Automated school master timetable and conflict-resolution web app for Classes 6–10.
+• ABC CBSE School Diary &amp; Assessment Portal: GitHub Pages + Firebase school diary (BV1–BV3 &amp; Classes 1–10) and Class 10 AI (417) 60-question timed assessment portal.
+• Bright Builders &amp; Auracogency Media: Co-founded Bright Builders (online competitive exam training for RRB &amp; APPSC) and initiated Auracogency Media (digital marketing, branding, web design &amp; brand strategy).</div>
+      </div>
+
+      <div class="two-col">
+        <div class="section">
+          <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_pers_title">Personal Details</h2></div>
+          <div class="body" contenteditable="true" data-key="pers_body">• Full Name: Avula Sureshkumar
+• Date of Birth: 27-07-1994
+• Father's Name: Avula Yedukondalu
+• Location: Piduguralla, Palnadu, AP, India
+• Languages: English, Telugu</div>
         </div>
-        <ul contenteditable="true" data-key="exp3_points">
-          <li>Taught English and assisted computer faculty and academic/administrative operations.</li>
-        </ul>
+
+        <div class="section">
+          <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_sal_title">Salary &amp; Career Details</h2></div>
+          <div class="body" contenteditable="true" data-key="sal_body">• Current / Expected CTC: Negotiable / As per role
+• Compensation &amp; Benefits: Open to discussion
+• Availability / Notice Period: As mutually agreed
+• Career Focus: Academic Leadership, IT/EdTech &amp; Competitive Exam Prep (APPSC Group 1 / RRB)</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_social_title">Social &amp; Professional Links</h2></div>
+        <div class="body" contenteditable="true" data-key="social_body">• LinkedIn: linkedin.com/in/sureshkumar-avula
+• GitHub Pages Resume: digisuresh1-wq.github.io/sureshkumar-Resume
+• Print / PDF Mirror: digisuresh1-wq.github.io/resume_print/</div>
+      </div>
+
+      <div class="section">
+        <div class="sec-title-row"><h2 contenteditable="true" data-key="sec_decl_title">Declaration</h2></div>
+        <div class="body" contenteditable="true" data-key="decl_body">I hereby declare that the information furnished above is true and accurate to the best of my knowledge.</div>
+      </div>
+
+      <div id="customSectionsArea"></div>
+
+      <div class="page-footer-bar">
+        <span class="copy-brand" contenteditable="true" data-key="copy_p2">@ Sureshkumar Avula</span>
+        <span id="dbSaveStamp">PAGE 2 OF 2</span>
       </div>
     </section>
-
-    <section class="doc-sec">
-      <div class="sec-head-row"><h2 class="sec-heading">Skills &amp; Technical Capabilities</h2></div>
-      <ul contenteditable="true" data-key="skills">
-        <li><strong>Teaching &amp; Academics:</strong> CBSE AI (417), NCERT &amp; IIT Foundation Math (Classes 6–10), digital assessments, academic coordination</li>
-        <li><strong>Software &amp; Automation:</strong> Python, HTML5, CSS3, JavaScript, Excel VBA, Google Apps Script, Firebase, GitHub Pages, Flutter</li>
-      </ul>
-    </section>
-
-    <section class="doc-sec">
-      <div class="sec-head-row"><h2 class="sec-heading">Projects, Initiatives &amp; Certifications</h2></div>
-      <ul contenteditable="true" data-key="projects">
-        <li><strong>School Automation Suite:</strong> Built AS ACADEMIAFLOW 360 timetable/conflict resolver, ABC CBSE School Diary (GitHub Pages + Firebase), Class 10 AI (417) portal, and batch progress report pipelines.</li>
-        <li><strong>Entrepreneurial &amp; Training Initiatives:</strong> Co-founded Bright Builders (online competitive exam training for RRB and APPSC) and initiated Auracogency Media (digital marketing, branding, web design, and brand strategy).</li>
-        <li><strong>Certifications &amp; Exam Prep:</strong> Generative AI certification from IIT Patna; S Chand CPD on AI &amp; cybersecurity; preparing for APPSC Group 1 and RRB recruitment cycles.</li>
-      </ul>
-    </section>
-
-    <section class="doc-sec">
-      <div class="sec-head-row"><h2 class="sec-heading">Education</h2></div>
-      <ul contenteditable="true" data-key="education">
-        <li><strong>B.Tech (JNTUK):</strong> Eswar College of Engineering, Kesanupalli, Narsaraopeta (2012 – 2016)</li>
-        <li><strong>Intermediate (2012):</strong> Vidhyardhi Junior College, Piduguralla (80.3%)</li>
-        <li><strong>Class 10 (2010):</strong> Vidhyardhi Global School, Piduguralla (85%) | <strong>Classes 1–4:</strong> Vikas Public High School, Piduguralla</li>
-      </ul>
-    </section>
-
-    <section class="doc-sec">
-      <div class="sec-head-row"><h2 class="sec-heading">Personal Details</h2></div>
-      <div class="info-grid" contenteditable="true" data-key="personal_details">
-        <div class="info-cell"><strong>Full Name:</strong> Avula Sureshkumar</div>
-        <div class="info-cell"><strong>Father's Name:</strong> Avula Yedukondalu</div>
-        <div class="info-cell"><strong>Location:</strong> Piduguralla, Palnadu Dist., Andhra Pradesh</div>
-        <div class="info-cell"><strong>Languages Known:</strong> English, Telugu</div>
-      </div>
-    </section>
-
-    <section class="doc-sec">
-      <div class="sec-head-row"><h2 class="sec-heading">Salary &amp; Compensation Details</h2></div>
-      <div class="info-grid" contenteditable="true" data-key="salary_details">
-        <div class="info-cell"><strong>Current / Expected CTC:</strong> As per role &amp; organization standards</div>
-        <div class="info-cell"><strong>Compensation Type:</strong> Negotiable / Open to discussion</div>
-        <div class="info-cell"><strong>Notice Period / Availability:</strong> As mutually agreed</div>
-        <div class="info-cell"><strong>Work Mode Preference:</strong> On-site / Hybrid / Academic &amp; Tech</div>
-      </div>
-    </section>
-
-    <div id="customSectionsContainer"></div>
-
-    <footer class="doc-footer">
-      <span class="owner-copy" contenteditable="true" data-key="copyright">@ Sureshkumar Avula</span>
-      <span id="dbTimestamp">Live DB Ready</span>
-    </footer>
   </article>
-</div>
+</main>
 
 <script>
-  const DEFAULT_PHOTO = "File_000000001dcc8211a3b43cf0c66358a3.png";
-  const LOCAL_DB_KEY = "sureshkumar_2page_resume_v4";
-  const FIREBASE_DB_URL = "";
+const DEFAULT_PHOTO_URL = "File_000000001dcc8211a3b43cf0c66358a3.png";
+const LOCAL_DB_KEY = "sureshkumar_resume_studio_combined_v1";
+// Optional cross-device Firebase Realtime Database URL:
+// const FIREBASE_DB_URL = "https://YOUR-PROJECT-default-rtdb.firebaseio.com/sureshkumar_resume";
+const FIREBASE_DB_URL = "";
 
-  const TEMPLATES_200 = (() => {
-    const bases = [
-      ["Executive Navy", "#1e3a8a", "#eff6ff", "#ffffff", "#e2e8f0", "layout-classic"],
-      ["Emerald Academic", "#065f46", "#ecfdf5", "#ffffff", "#e2e8f0", "layout-split-banner"],
-      ["Slate Tech Lead", "#1e293b", "#f1f5f9", "#ffffff", "#cbd5e1", "layout-minimal-top"],
-      ["Indigo Modern", "#3730a3", "#eef2ff", "#ffffff", "#e2e8f0", "layout-split-banner"],
-      ["Burgundy Editorial", "#881337", "#fff1f2", "#ffffff", "#e5e7eb", "layout-classic"],
-      ["Teal Systems", "#115e59", "#f0fdfa", "#ffffff", "#e2e8f0", "layout-minimal-top"],
-      ["Amber Studio", "#92400e", "#fffbeb", "#ffffff", "#e7e5e4", "layout-split-banner"],
-      ["Royal Plum", "#6b21a8", "#faf5ff", "#ffffff", "#e9d5ff", "layout-classic"]
-    ];
-    const fonts = [
-      '"Segoe UI", Calibri, Roboto, Arial, sans-serif',
-      'Georgia, "Times New Roman", serif',
-      'Arial, Helvetica, sans-serif',
-      '"Trebuchet MS", "Lucida Sans", sans-serif',
-      'Verdana, Geneva, sans-serif',
-      'Garamond, Baskerville, "Times New Roman", serif'
-    ];
-    const borders = [
-      ["3px solid var(--accent)", "1.5px solid var(--border)", "8px"],
-      ["4px double var(--accent)", "2px solid var(--accent)", "6px"],
-      ["3px dashed var(--accent)", "1.5px dashed var(--border)", "10px"],
-      ["3px solid var(--accent)", "1.5px solid var(--ink)", "0px"],
-      ["3px solid var(--accent)", "1.5px solid var(--border)", "14px"]
-    ];
-    const out = [];
-    for (let i = 1; i <= 200; i++) {
-      const b = bases[(i - 1) % bases.length];
-      const fn = fonts[(i - 1) % fonts.length];
-      const bd = borders[(i - 1) % borders.length];
-      const hue = (i * 19) % 360;
-      const accent = i <= 8 ? b[1] : `hsl(${hue}, 68%, 34%)`;
-      const soft = i <= 8 ? b[2] : `hsla(${hue}, 78%, 95%, 0.8)`;
-      out.push({
-        label: `Template ${i}: ${i <= 8 ? b[0] : "Style " + i + " (H" + hue + "°)"}`,
-        accent,
-        soft,
-        paper: "#ffffff",
-        bg: i <= 8 ? b[4] : `hsl(${hue}, 22%, 92%)`,
-        layoutClass: i <= 8 ? b[5] : (i % 3 === 0 ? "layout-split-banner" : (i % 2 === 0 ? "layout-minimal-top" : "layout-classic")),
-        font: fn,
-        secBorder: bd[0],
-        cardBorder: bd[1],
-        radius: bd[2]
-      });
+const $ = id => document.getElementById(id);
+const palettes = [
+  ["Navy","#174ea6","#eaf1ff"],
+  ["Emerald","#087653","#e7f7ef"],
+  ["Burgundy","#8b2344","#fff0f4"],
+  ["Charcoal","#303846","#edf0f3"],
+  ["Teal","#087e8b","#e8f8fa"],
+  ["Purple","#6936a5","#f3edfc"],
+  ["Brown","#87552c","#f8f0e7"],
+  ["Crimson","#b42332","#fff0f0"],
+  ["Forest","#286044","#edf6ef"],
+  ["Indigo","#4338a8","#efefff"]
+];
+const layouts = [
+  "layout-classic","layout-sidebar","layout-minimal","layout-bold",
+  "layout-editorial","layout-rounded","layout-compact"
+];
+const fonts = [
+  "Arial, sans-serif","Georgia, serif",'"Trebuchet MS", sans-serif',
+  "Verdana, sans-serif",'"Times New Roman", serif'
+];
+
+const SECTIONS_50 = [
+  "Career Objective","Executive Summary","Core Strengths","Technical Skills",
+  "Teaching Methodology","Curriculum Design","AI & IT Lab Management","Work Experience",
+  "Leadership Experience","Key Achievements","Academic Projects","Automation Tools",
+  "Certifications","Training Programs","Workshops Attended","Seminars & Conferences",
+  "Publications","Research & Innovation","Awards & Honors","Scholarships",
+  "Education","School & College Records","Communication Skills","Soft Skills",
+  "Project Management","Team Coordination","Mentorship & Coaching","Student Assessment",
+  "EdTech & Smart Class","Entrepreneurship","Ventures & Initiatives","Social & Community Work",
+  "Volunteering","Extracurricular Activities","Fitness & Discipline","Languages Known",
+  "Personal Details","Family Background","Salary & CTC Details","Expected Compensation",
+  "Notice Period & Joining","Work Preferences","Social & Portfolio Links","References",
+  "Declaration","Key Highlights","Problem Solving","Analytical Skills",
+  "Digital Content Creation","Administrative Operations"
+];
+
+const select = $("templateSelect");
+for (let i = 1; i <= 500; i++) {
+  const p = palettes[(i - 1) % palettes.length];
+  const o = document.createElement("option");
+  o.value = String(i);
+  o.textContent = `Template ${String(i).padStart(3, "0")} · ${p[0]} · ${layouts[(i - 1) % layouts.length].replace("layout-", "")}`;
+  select.appendChild(o);
+}
+
+const editables = Array.from(document.querySelectorAll("[contenteditable='true']"));
+const defaultFields = {};
+editables.forEach(el => {
+  defaultFields[el.dataset.key] = el.innerHTML;
+});
+
+function createDefaultState() {
+  return {
+    templateNum: 1,
+    accent: "#174ea6",
+    photo: DEFAULT_PHOTO_URL,
+    fields: { ...defaultFields },
+    extraSections: [],
+    updatedAt: ""
+  };
+}
+
+let state = createDefaultState();
+
+function renderPhoto(src) {
+  const img = $("profilePhoto");
+  const ph = $("photoPlaceholder");
+  const targetSrc = src || DEFAULT_PHOTO_URL;
+  img.onload = () => {
+    img.hidden = false;
+    ph.hidden = true;
+  };
+  img.onerror = () => {
+    if (img.getAttribute("src") !== DEFAULT_PHOTO_URL) {
+      img.src = DEFAULT_PHOTO_URL;
+    } else {
+      img.hidden = true;
+      ph.hidden = false;
     }
-    return out;
-  })();
+  };
+  img.src = targetSrc;
+}
 
-  const SECTIONS_50 = [
-    "Career Objective", "Executive Summary", "Core Competencies", "Technical Skills",
-    "Teaching & Academic Expertise", "Curriculum & Lesson Planning", "Lab & Infrastructure Management",
-    "Work Experience", "Leadership Experience", "Project Highlights", "Key Achievements",
-    "Academic Projects", "Automation & Tools Built", "Certifications & Training", "Workshops Attended",
-    "Conferences & Seminars", "Publications & Articles", "Research & Innovation", "Awards & Recognition",
-    "Scholarships & Honors", "Education Qualifications", "School & College Records", "Professional Development",
-    "Tools & Technologies", "Programming Languages", "Databases & Cloud", "EdTech & Smart Class Tools",
-    "Assessment & Evaluation", "Student Mentorship", "Coaching & Training", "Entrepreneurship & Ventures",
-    "Community & Social Work", "Volunteering", "Extracurricular Activities", "Sports & Fitness Discipline",
-    "Languages Known", "Personal Details", "Family Details", "Salary & CTC Details",
-    "Expected Remuneration", "Availability & Notice Period", "Relocation & Travel", "Work Authorization",
-    "References", "Declaration", "Portfolio & Links", "Soft Skills",
-    "Communication & Presentation", "Problem Solving & Analytics", "Time & Project Management"
-  ];
+function renderExtraSections() {
+  const area = $("customSectionsArea");
+  area.innerHTML = "";
+  (state.extraSections || []).forEach(sec => {
+    const box = document.createElement("div");
+    box.className = "section";
 
-  const profileImg = document.getElementById("profileImg");
-  const photoInput = document.getElementById("photoInput");
-  const defaultPhotoBtn = document.getElementById("defaultPhotoBtn");
-  const templateSelect = document.getElementById("templateSelect");
-  const open50SectionsBtn = document.getElementById("open50SectionsBtn");
-  const closeDrawerBtn = document.getElementById("closeDrawerBtn");
-  const presetDrawer = document.getElementById("presetDrawer");
-  const presetList = document.getElementById("presetList");
-  const addCustomSecBtn = document.getElementById("addCustomSecBtn");
-  const accentPicker = document.getElementById("accentPicker");
-  const inkPicker = document.getElementById("inkPicker");
-  const boldBtn = document.getElementById("boldBtn");
-  const italicBtn = document.getElementById("italicBtn");
-  const motionBtn = document.getElementById("motionBtn");
-  const soundBtn = document.getElementById("soundBtn");
-  const colourPdfBtn = document.getElementById("colourPdfBtn");
-  const bwPdfBtn = document.getElementById("bwPdfBtn");
-  const resetBtn = document.getElementById("resetBtn");
-  const dbStatus = document.getElementById("dbStatus");
-  const dbTimestamp = document.getElementById("dbTimestamp");
-  const resumeDoc = document.getElementById("resumeDoc");
-  const customSectionsContainer = document.getElementById("customSectionsContainer");
+    const row = document.createElement("div");
+    row.className = "sec-title-row";
 
-  TEMPLATES_200.forEach((tpl, idx) => {
-    const opt = document.createElement("option");
-    opt.value = String(idx);
-    opt.textContent = tpl.label;
-    templateSelect.appendChild(opt);
-  });
-
-  const baseEditables = Array.from(document.querySelectorAll("[contenteditable='true']"));
-  const defaultMap = {};
-  baseEditables.forEach(el => {
-    defaultMap[el.dataset.key] = el.innerHTML;
-  });
-
-  function makeInitialState() {
-    return {
-      photo: DEFAULT_PHOTO,
-      templateIdx: 0,
-      accent: TEMPLATES_200[0].accent,
-      ink: "#0f172a",
-      motion3d: true,
-      soundOn: true,
-      fields: { ...defaultMap },
-      extraSections: [],
-      savedAt: ""
-    };
-  }
-
-  let state = makeInitialState();
-  let audioCtx = null;
-
-  function playTone(freq = 580) {
-    if (!state.soundOn) return;
-    try {
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.frequency.value = freq;
-      gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.06);
-      osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      osc.start();
-      osc.stop(audioCtx.currentTime + 0.065);
-    } catch (e) {}
-  }
-
-  function addExtraSection(title, bodyHtml = "Add section details here...") {
-    const id = "sec_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
-    state.extraSections.push({ id, title, html: bodyHtml });
-    renderExtraSections();
-    playTone(640);
-    syncDb();
-  }
-
-  function renderExtraSections() {
-    customSectionsContainer.innerHTML = "";
-    (state.extraSections || []).forEach(sec => {
-      const secEl = document.createElement("section");
-      secEl.className = "doc-sec";
-      secEl.dataset.secId = sec.id;
-
-      const headRow = document.createElement("div");
-      headRow.className = "sec-head-row";
-
-      const h2 = document.createElement("h2");
-      h2.className = "sec-heading";
-      h2.contentEditable = "true";
-      h2.textContent = sec.title;
-      h2.addEventListener("input", () => {
-        sec.title = h2.textContent;
-        syncDb();
-      });
-
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className = "remove-sec-btn";
-      delBtn.title = "Remove Section";
-      delBtn.textContent = "×";
-      delBtn.addEventListener("click", () => {
-        state.extraSections = state.extraSections.filter(item => item.id !== sec.id);
-        renderExtraSections();
-        playTone(420);
-        syncDb();
-      });
-
-      headRow.appendChild(h2);
-      headRow.appendChild(delBtn);
-
-      const p = document.createElement("p");
-      p.contentEditable = "true";
-      p.innerHTML = sec.html;
-      p.addEventListener("input", () => {
-        sec.html = p.innerHTML;
-        syncDb();
-      });
-
-      secEl.appendChild(headRow);
-      secEl.appendChild(p);
-      customSectionsContainer.appendChild(secEl);
-    });
-  }
-
-  SECTIONS_50.forEach(secTitle => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "preset-item-btn";
-    btn.textContent = "+ " + secTitle;
-    btn.addEventListener("click", () => {
-      addExtraSection(secTitle, `Details for ${secTitle}...`);
-      presetDrawer.classList.remove("open");
-    });
-    presetList.appendChild(btn);
-  });
-
-  function applyAll(next) {
-    state = {
-      ...makeInitialState(),
-      ...next,
-      fields: { ...defaultMap, ...(next && next.fields ? next.fields : {}) },
-      extraSections: Array.isArray(next && next.extraSections) ? next.extraSections : []
-    };
-
-    const tpl = TEMPLATES_200[state.templateIdx] || TEMPLATES_200[0];
-    const acc = state.accent || tpl.accent;
-    const ink = state.ink || "#0f172a";
-
-    document.documentElement.style.setProperty("--accent", acc);
-    document.documentElement.style.setProperty("--accent-soft", tpl.soft);
-    document.documentElement.style.setProperty("--paper", tpl.paper);
-    document.documentElement.style.setProperty("--bg", tpl.bg);
-    document.documentElement.style.setProperty("--ink", ink);
-    document.documentElement.style.setProperty("--font-main", tpl.font);
-    document.documentElement.style.setProperty("--sec-border", tpl.secBorder);
-    document.documentElement.style.setProperty("--card-border", tpl.cardBorder);
-    document.documentElement.style.setProperty("--radius", tpl.radius);
-
-    resumeDoc.className = "resume-doc " + tpl.layoutClass + (state.motion3d ? " motion-3d" : "");
-    templateSelect.value = String(state.templateIdx || 0);
-    accentPicker.value = acc.startsWith("#") ? acc : "#1e3a8a";
-    inkPicker.value = ink.startsWith("#") ? ink : "#0f172a";
-    profileImg.src = state.photo || DEFAULT_PHOTO;
-
-    motionBtn.textContent = "3D: " + (state.motion3d ? "ON" : "OFF");
-    motionBtn.classList.toggle("on", Boolean(state.motion3d));
-    soundBtn.textContent = "Sound: " + (state.soundOn ? "ON" : "OFF");
-    soundBtn.classList.toggle("on", Boolean(state.soundOn));
-
-    baseEditables.forEach(el => {
-      const k = el.dataset.key;
-      if (Object.prototype.hasOwnProperty.call(state.fields, k)) {
-        el.innerHTML = state.fields[k];
-      }
+    const h2 = document.createElement("h2");
+    h2.contentEditable = "true";
+    h2.textContent = sec.title;
+    h2.addEventListener("input", () => {
+      sec.title = h2.textContent;
+      saveDb();
     });
 
-    renderExtraSections();
+    const del = document.createElement("button");
+    del.type = "button";
+    del.className = "del-sec";
+    del.title = "Remove section";
+    del.textContent = "×";
+    del.addEventListener("click", () => {
+      state.extraSections = state.extraSections.filter(x => x.id !== sec.id);
+      renderExtraSections();
+      saveDb();
+    });
 
-    if (state.savedAt) {
-      dbTimestamp.textContent = "Saved: " + state.savedAt;
+    row.append(h2, del);
+
+    const body = document.createElement("div");
+    body.className = "body";
+    body.contentEditable = "true";
+    body.innerHTML = sec.html;
+    body.addEventListener("input", () => {
+      sec.html = body.innerHTML;
+      saveDb();
+    });
+
+    box.append(row, body);
+    area.appendChild(box);
+  });
+}
+
+function addSectionToState(title, html = "Click here and enter your details.") {
+  const id = "sec_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+  state.extraSections.push({ id, title, html });
+  renderExtraSections();
+  saveDb();
+}
+
+SECTIONS_50.forEach(title => {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "preset-chip";
+  btn.textContent = "+ " + title;
+  btn.addEventListener("click", () => {
+    addSectionToState(title, `Add ${title} details here...`);
+    $("secDrawer").classList.remove("open");
+  });
+  $("presetGrid").appendChild(btn);
+});
+
+function applyTemplate(n, customAccent = null) {
+  const num = Number(n) || 1;
+  const i = num - 1;
+  const p = palettes[i % palettes.length];
+  const layout = layouts[i % layouts.length];
+  const chosenAccent = customAccent || p[1];
+
+  state.templateNum = num;
+  state.accent = chosenAccent;
+  select.value = String(num);
+
+  document.documentElement.style.setProperty("--accent", chosenAccent);
+  document.documentElement.style.setProperty("--soft", p[2]);
+  document.documentElement.style.setProperty("--font", fonts[Math.floor(i / fonts.length) % fonts.length]);
+  $("resume").className = "resume " + layout;
+  $("accentPicker").value = chosenAccent.startsWith("#") ? chosenAccent : "#174ea6";
+}
+
+function applyState(next) {
+  state = {
+    ...createDefaultState(),
+    ...next,
+    fields: { ...defaultFields, ...(next && next.fields ? next.fields : {}) },
+    extraSections: Array.isArray(next && next.extraSections) ? next.extraSections : []
+  };
+
+  applyTemplate(state.templateNum, state.accent);
+  renderPhoto(state.photo);
+
+  editables.forEach(el => {
+    const k = el.dataset.key;
+    if (Object.prototype.hasOwnProperty.call(state.fields, k)) {
+      el.innerHTML = state.fields[k];
     }
+  });
+
+  renderExtraSections();
+
+  if (state.updatedAt) {
+    $("dbSaveStamp").textContent = "PAGE 2 OF 2 · Saved: " + state.updatedAt;
+  }
+}
+
+async function saveDb() {
+  state.updatedAt = new Date().toLocaleString();
+  editables.forEach(el => {
+    state.fields[el.dataset.key] = el.innerHTML;
+  });
+
+  try {
+    localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(state));
+    $("dbStatus").textContent = "DB Synced";
+    $("dbSaveStamp").textContent = "PAGE 2 OF 2 · Saved: " + state.updatedAt;
+  } catch (e) {
+    $("dbStatus").textContent = "Local Limit";
   }
 
-  async function syncDb() {
-    state.savedAt = new Date().toLocaleString();
-    baseEditables.forEach(el => {
-      state.fields[el.dataset.key] = el.innerHTML;
-    });
-
+  if (FIREBASE_DB_URL) {
     try {
-      localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(state));
-      dbStatus.textContent = "DB Synced";
-      dbTimestamp.textContent = "Saved: " + state.savedAt;
+      await fetch(FIREBASE_DB_URL + ".json", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(state)
+      });
+      $("dbStatus").textContent = "Cloud DB Synced";
     } catch (e) {
-      dbStatus.textContent = "Storage Full";
-    }
-
-    if (FIREBASE_DB_URL) {
-      try {
-        await fetch(FIREBASE_DB_URL + ".json", {
-          method: "PUT",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(state)
-        });
-        dbStatus.textContent = "Cloud DB Synced";
-      } catch (e) {
-        dbStatus.textContent = "Local DB Saved";
-      }
+      $("dbStatus").textContent = "Local DB Saved";
     }
   }
+}
 
-  profileImg.addEventListener("error", () => {
-    if (profileImg.getAttribute("src") !== DEFAULT_PHOTO) {
-      profileImg.src = DEFAULT_PHOTO;
-    }
+select.addEventListener("change", () => {
+  applyTemplate(select.value);
+  saveDb();
+});
+
+$("accentPicker").addEventListener("input", e => {
+  state.accent = e.target.value;
+  document.documentElement.style.setProperty("--accent", state.accent);
+  saveDb();
+});
+
+$("photoInput").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image file.");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onload = () => {
+    state.photo = reader.result;
+    renderPhoto(state.photo);
+    saveDb();
+  };
+  reader.readAsDataURL(file);
+});
+
+$("useDefaultPhotoBtn").addEventListener("click", () => {
+  state.photo = DEFAULT_PHOTO_URL;
+  $("photoInput").value = "";
+  renderPhoto(DEFAULT_PHOTO_URL);
+  saveDb();
+});
+
+$("open50Btn").addEventListener("click", () => {
+  $("secDrawer").classList.toggle("open");
+});
+
+$("close50Btn").addEventListener("click", () => {
+  $("secDrawer").classList.remove("open");
+});
+
+$("addSection").addEventListener("click", () => {
+  const title = prompt("Enter section heading:");
+  if (!title || !title.trim()) return;
+  addSectionToState(title.trim(), "Click here and enter your details.");
+});
+
+editables.forEach(el => {
+  el.addEventListener("input", () => {
+    saveDb();
   });
+});
 
-  photoInput.addEventListener("change", e => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      state.photo = reader.result;
-      profileImg.src = state.photo;
-      playTone(660);
-      syncDb();
-    };
-    reader.readAsDataURL(file);
-  });
+function runPrint(mode) {
+  document.body.classList.toggle("print-bw", mode === "bw");
+  window.print();
+  setTimeout(() => document.body.classList.remove("print-bw"), 1000);
+}
 
-  defaultPhotoBtn.addEventListener("click", () => {
-    state.photo = DEFAULT_PHOTO;
-    profileImg.src = DEFAULT_PHOTO;
-    photoInput.value = "";
-    playTone(520);
-    syncDb();
-  });
+$("colourPdf").addEventListener("click", () => runPrint("colour"));
+$("bwPdf").addEventListener("click", () => runPrint("bw"));
 
-  templateSelect.addEventListener("change", e => {
-    state.templateIdx = Number(e.target.value) || 0;
-    state.accent = TEMPLATES_200[state.templateIdx].accent;
-    playTone(620);
-    applyAll(state);
-    syncDb();
-  });
-
-  open50SectionsBtn.addEventListener("click", () => {
-    presetDrawer.classList.toggle("open");
-    playTone(590);
-  });
-
-  closeDrawerBtn.addEventListener("click", () => {
-    presetDrawer.classList.remove("open");
-  });
-
-  addCustomSecBtn.addEventListener("click", () => {
-    const title = prompt("Enter new section title:", "Additional Highlights");
-    if (title && title.trim()) {
-      addExtraSection(title.trim(), "Add custom details here...");
-    }
-  });
-
-  accentPicker.addEventListener("input", e => {
-    state.accent = e.target.value;
-    document.documentElement.style.setProperty("--accent", state.accent);
-    syncDb();
-  });
-
-  inkPicker.addEventListener("input", e => {
-    state.ink = e.target.value;
-    document.documentElement.style.setProperty("--ink", state.ink);
-    syncDb();
-  });
-
-  boldBtn.addEventListener("click", () => {
-    document.execCommand("bold", false, null);
-    playTone(680);
-    syncDb();
-  });
-
-  italicBtn.addEventListener("click", () => {
-    document.execCommand("italic", false, null);
-    playTone(640);
-    syncDb();
-  });
-
-  motionBtn.addEventListener("click", () => {
-    state.motion3d = !state.motion3d;
-    playTone(state.motion3d ? 700 : 420);
-    applyAll(state);
-    syncDb();
-  });
-
-  soundBtn.addEventListener("click", () => {
-    const prev = state.soundOn;
-    state.soundOn = !state.soundOn;
-    if (prev) playTone(380);
-    applyAll(state);
-    syncDb();
-  });
-
-  resumeDoc.addEventListener("mousemove", e => {
-    if (!state.motion3d || window.innerWidth <= 768) return;
-    const r = resumeDoc.getBoundingClientRect();
-    const dx = (e.clientX - r.left) / r.width - 0.5;
-    const dy = (e.clientY - r.top) / r.height - 0.5;
-    resumeDoc.style.transform = `rotateY(${dx * 3}deg) rotateX(${-dy * 3}deg)`;
-  });
-
-  resumeDoc.addEventListener("mouseleave", () => {
-    resumeDoc.style.transform = "";
-  });
-
-  baseEditables.forEach(el => {
-    el.addEventListener("input", () => {
-      syncDb();
-    });
-  });
-
-  colourPdfBtn.addEventListener("click", () => {
-    document.body.classList.remove("print-bw");
-    playTone(720);
-    window.print();
-  });
-
-  bwPdfBtn.addEventListener("click", () => {
-    document.body.classList.add("print-bw");
-    playTone(490);
-    window.print();
-    setTimeout(() => document.body.classList.remove("print-bw"), 700);
-  });
-
-  resetBtn.addEventListener("click", () => {
+$("reset").addEventListener("click", () => {
+  if (confirm("Reset all edited content and DB data to default?")) {
     localStorage.removeItem(LOCAL_DB_KEY);
-    playTone(360);
-    applyAll(makeInitialState());
-    dbTimestamp.textContent = "Reset to defaults";
-  });
+    applyState(createDefaultState());
+    $("dbSaveStamp").textContent = "PAGE 2 OF 2 · Reset";
+  }
+});
 
-  (async function init() {
-    let loaded = null;
+window.addEventListener("afterprint", () => document.body.classList.remove("print-bw"));
+
+(async function initApp() {
+  let loaded = null;
+  try {
+    const raw = localStorage.getItem(LOCAL_DB_KEY);
+    if (raw) loaded = JSON.parse(raw);
+  } catch (e) {}
+
+  if (FIREBASE_DB_URL) {
     try {
-      const raw = localStorage.getItem(LOCAL_DB_KEY);
-      if (raw) loaded = JSON.parse(raw);
+      const res = await fetch(FIREBASE_DB_URL + ".json");
+      if (res.ok) {
+        const cloud = await res.json();
+        if (cloud && cloud.fields) loaded = cloud;
+      }
     } catch (e) {}
+  }
 
-    if (FIREBASE_DB_URL) {
-      try {
-        const res = await fetch(FIREBASE_DB_URL + ".json");
-        if (res.ok) {
-          const cloud = await res.json();
-          if (cloud && cloud.fields) loaded = cloud;
-        }
-      } catch (e) {}
-    }
-
-    applyAll(loaded || makeInitialState());
-  })();
+  applyState(loaded || createDefaultState());
+})();
 </script>
 </body>
 </html>
