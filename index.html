@@ -1,1343 +1,1011 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Avula Sureshkumar — Resume Studio 3D &amp; ATS Portfolio</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sureshkumar Avula — 2-Page ATS Resume Studio</title>
+<style>
+  :root {
+    --accent: #1e3a8a;
+    --accent-soft: #eff6ff;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+    --paper: #ffffff;
+    --bg: #e2e8f0;
+    --font-main: "Segoe UI", Calibri, Roboto, Arial, sans-serif;
+    --radius: 8px;
+    --card-border: 1.5px solid var(--border);
+    --sec-border: 3px solid var(--accent);
+  }
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Arvo:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=Bitter:wght@400;600;700&family=Cabin:wght@400;600;700&family=Caveat:wght@500;700&family=Cinzel:wght@500;700&family=Comfortaa:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,600&family=Crimson+Pro:wght@400;600;700&family=DM+Sans:wght@400;500;700&family=Exo+2:wght@400;600;700&family=Fira+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Josefin+Sans:wght@400;600;700&family=Karla:wght@400;600;700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Manrope:wght@400;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;600;700;800&family=Mulish:wght@400;600;700&family=Nunito:wght@400;600;700;800&family=Orbitron:wght@500;700;800&family=Oswald:wght@400;600;700&family=Outfit:wght@400;600;700&family=PT+Serif:wght@400;700&family=Pacifico&family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;700;800&family=Poppins:wght@300;400;500;600;700;800&family=Quicksand:wght@400;600;700&family=Rajdhani:wght@500;600;700&family=Raleway:wght@400;600;700;800&family=Roboto:wght@300;400;500;700&family=Rubik:wght@400;600;700&family=Sora:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&family=Ubuntu:wght@400;500;700&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  * {
+    box-sizing: border-box;
+  }
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  body {
+    margin: 0;
+    font-family: var(--font-main);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 10pt;
+    line-height: 1.42;
+  }
 
-  <style>
-    :root {
-      --primary: #0f3d6e;
-      --primary-light: #1e6091;
-      --accent: #d97706;
-      --accent-soft: #fef3c7;
-      --bg-canvas: #e6eef8;
-      --paper-bg: #ffffff;
-      --surface-soft: #f8fafc;
-      --text-main: #111827;
-      --border-color: #cbd5e1;
-      --badge-bg: #e0f2fe;
-      --badge-text: #0369a1;
-      --font-body: 'Poppins', sans-serif;
-      --font-heading: 'Montserrat', sans-serif;
-      --font-size-base: 14px;
-      --page-border-style: 3px solid #0f3d6e;
-      --page-border-radius: 16px;
-      --page-box-shadow: 0 26px 64px rgba(15, 23, 42, 0.2);
-      --divider-style: 2px solid #0f3d6e;
+  /* Studio Toolbar */
+  .studio-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #0f172a;
+    color: #ffffff;
+    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  }
+
+  .bar-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    align-items: center;
+  }
+
+  .s-btn,
+  .s-upload {
+    background: var(--accent);
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .s-btn.ghost {
+    background: #1e293b;
+    color: #f1f5f9;
+    border: 1px solid #334155;
+  }
+
+  .s-btn.on {
+    outline: 2px solid #38bdf8;
+  }
+
+  .s-select,
+  .s-color {
+    height: 27px;
+    border-radius: 5px;
+    border: 1px solid #475569;
+    background: #1e293b;
+    color: #ffffff;
+    font-size: 11.5px;
+    padding: 0 6px;
+    max-width: 195px;
+  }
+
+  .s-color {
+    width: 28px;
+    padding: 1px;
+    cursor: pointer;
+  }
+
+  .db-tag {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: #14532d;
+    color: #dcfce7;
+    font-weight: 700;
+  }
+
+  /* 50 Predefined Sections Drawer */
+  .preset-drawer {
+    display: none;
+    position: fixed;
+    top: 46px;
+    right: 12px;
+    width: min(420px, calc(100vw - 24px));
+    max-height: 75vh;
+    overflow-y: auto;
+    z-index: 60;
+    background: #ffffff;
+    color: #0f172a;
+    border: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 12px;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+  }
+
+  .preset-drawer.open {
+    display: block;
+  }
+
+  .drawer-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #cbd5e1;
+  }
+
+  .drawer-head h3 {
+    margin: 0;
+    font-size: 14px;
+    color: var(--accent);
+  }
+
+  .preset-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+  }
+
+  .preset-item-btn {
+    text-align: left;
+    background: #f8fafc;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    padding: 5px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .preset-item-btn:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+
+  /* Preview & Natural 2-Page Flow */
+  .preview-wrap {
+    padding: 14px 10px 40px;
+    display: flex;
+    justify-content: center;
+  }
+
+  .resume-doc {
+    width: 100%;
+    max-width: 210mm;
+    background: var(--paper);
+    color: var(--ink);
+    border: var(--card-border);
+    border-radius: var(--radius);
+    padding: 12mm 14mm;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.14);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .resume-doc.motion-3d:hover {
+    transform: translateY(-2px);
+  }
+
+  .resume-doc.layout-split-banner .doc-header {
+    background: var(--accent-soft);
+    padding: 9px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--accent);
+  }
+
+  .resume-doc.layout-minimal-top .doc-header {
+    border-bottom: 1.5px solid var(--ink);
+  }
+
+  .doc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .header-left {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .doc-name {
+    margin: 0 0 2px;
+    font-size: 18pt;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .doc-role {
+    font-size: 10pt;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+
+  .doc-contact {
+    font-size: 8.8pt;
+    color: var(--muted);
+    word-break: break-word;
+  }
+
+  .photo-frame {
+    flex: 0 0 78px;
+    width: 78px;
+    height: 92px;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 2px solid var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .doc-sec {
+    margin-bottom: 10px;
+  }
+
+  .sec-head-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 4px;
+    padding-bottom: 2px;
+  }
+
+  .sec-heading {
+    margin: 0;
+    font-size: 10.2pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+
+  .remove-sec-btn {
+    background: transparent;
+    color: #b91c1c;
+    border: none;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0 3px;
+  }
+
+  .doc-sec p {
+    margin: 0;
+    font-size: 9.4pt;
+    text-align: justify;
+  }
+
+  .doc-sec ul {
+    margin: 2px 0 0 15px;
+    padding: 0;
+  }
+
+  .doc-sec li {
+    margin-bottom: 3px;
+    font-size: 9.3pt;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 16px;
+    font-size: 9.2pt;
+  }
+
+  .info-cell {
+    padding: 1px 0;
+  }
+
+  .role-row {
+    margin-bottom: 7px;
+    padding-left: 7px;
+    border-left: var(--sec-border);
+  }
+
+  .role-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 9.5pt;
+    font-weight: 700;
+  }
+
+  .doc-footer {
+    margin-top: 10px;
+    padding-top: 5px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 8.5pt;
+    color: var(--muted);
+  }
+
+  .doc-footer .owner-copy {
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  [contenteditable="true"]:focus {
+    outline: 1.5px dashed var(--accent);
+    outline-offset: 1px;
+    background: #fefce8;
+  }
+
+  /* B&W PDF Print Mode */
+  body.print-bw,
+  body.print-bw .resume-doc,
+  body.print-bw .resume-doc * {
+    filter: grayscale(100%) !important;
+  }
+
+  body.print-bw .resume-doc {
+    --accent: #000000 !important;
+    --accent-soft: #ffffff !important;
+    --paper: #ffffff !important;
+    --ink: #000000 !important;
+    --muted: #222222 !important;
+    --border: #000000 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  @media (max-width: 640px) {
+    .info-grid,
+    .preset-list {
+      grid-template-columns: 1fr;
     }
+    .resume-doc {
+      padding: 12px;
+    }
+    .doc-header {
+      flex-direction: column-reverse;
+      text-align: center;
+    }
+  }
 
-    * { box-sizing: border-box; }
+  @page {
+    size: A4 portrait;
+    margin: 9mm 10mm;
+  }
 
+  @media print {
+    .studio-bar,
+    .preset-drawer,
+    .remove-sec-btn {
+      display: none !important;
+    }
     html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg-canvas);
-      color: var(--text-main);
-      font-family: var(--font-body);
-      font-size: var(--font-size-base);
-      line-height: 1.55;
-      overflow-x: hidden;
-      -webkit-print-color-adjust: exact !important;
-      print-color-adjust: exact !important;
-    }
-
-    .ambient-stage {
-      position: fixed;
-      inset: 0;
-      z-index: 0;
-      pointer-events: none;
-      overflow: hidden;
-      perspective: 1200px;
-    }
-
-    .orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(68px);
-      opacity: 0.36;
-      animation: orbDrift3D 11s ease-in-out infinite alternate;
-    }
-
-    .orb-1 { width: 380px; height: 380px; background: var(--primary); top: -90px; left: -80px; }
-    .orb-2 { width: 340px; height: 340px; background: var(--accent); bottom: -80px; right: -70px; animation-delay: -4s; }
-    .orb-3 { width: 260px; height: 260px; background: var(--primary-light); top: 40%; left: 55%; animation-delay: -8s; }
-
-    @keyframes orbDrift3D {
-      0% { transform: translate3d(0px, 0px, 0px) rotate(0deg) scale(1); }
-      50% { transform: translate3d(46px, -32px, 90px) rotate(14deg) scale(1.14); }
-      100% { transform: translate3d(-28px, 34px, -45px) rotate(-12deg) scale(0.95); }
-    }
-
-    @keyframes sheet3DEnter {
-      0% { opacity: 0; transform: perspective(1400px) rotateX(16deg) rotateY(-12deg) scale(0.92) translateY(42px); }
-      100% { opacity: 1; transform: perspective(1400px) rotateX(0deg) rotateY(0deg) scale(1) translateY(0px); }
-    }
-
-    @keyframes sheet3DPulse {
-      0% { transform: perspective(1400px) rotateY(0deg) scale(1); box-shadow: 0 26px 64px rgba(15, 23, 42, 0.2); }
-      35% { transform: perspective(1400px) rotateY(-5.5deg) rotateX(3deg) scale(1.018); box-shadow: 0 38px 88px rgba(15, 61, 110, 0.34); }
-      70% { transform: perspective(1400px) rotateY(5.5deg) rotateX(-2.5deg) scale(1.018); box-shadow: 0 38px 88px rgba(217, 119, 6, 0.3); }
-      100% { transform: perspective(1400px) rotateY(0deg) rotateX(0deg) scale(1); box-shadow: 0 26px 64px rgba(15, 23, 42, 0.2); }
-    }
-
-    @keyframes photoFloat3D {
-      0%, 100% { transform: perspective(600px) rotateY(-3deg) translateY(0px); }
-      50% { transform: perspective(600px) rotateY(8deg) translateY(-5px); }
-    }
-
-    @keyframes headerShimmer {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    @keyframes sectionSlideIn {
-      0% { opacity: 0; transform: translateY(16px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    .anim-paused, .anim-paused * { animation-play-state: paused !important; }
-
-    .studio-bar {
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      background: rgba(15, 23, 42, 0.96);
-      backdrop-filter: blur(12px);
-      color: #f8fafc;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 10px 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
-    }
-
-    .studio-bar-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .studio-brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15px; }
-
-    .studio-brand span.tag {
-      background: linear-gradient(135deg, #fbbf24, #d97706);
-      color: #111827;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 2px 9px;
-      border-radius: 999px;
-      text-transform: uppercase;
-    }
-
-    .studio-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-
-    .btn {
-      border: none;
-      outline: none;
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 700;
-      padding: 8px 13px;
-      border-radius: 8px;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
-      user-select: none;
-    }
-
-    .btn:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 8px 18px rgba(0, 0, 0, 0.3); }
-    .btn:active { transform: scale(0.96); }
-    .btn-primary { background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff; }
-    .btn-gold { background: linear-gradient(135deg, #fbbf24, #d97706); color: #111827; }
-    .btn-green { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
-    .btn-purple { background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: #fff; }
-    .btn-dark { background: rgba(255, 255, 255, 0.13); color: #f8fafc; border: 1px solid rgba(255, 255, 255, 0.2); }
-    .btn-dark.active { background: #f59e0b; color: #111827; border-color: #f59e0b; }
-
-    .customizer-panel {
-      position: relative;
-      z-index: 500;
-      max-width: 1240px;
-      margin: 14px auto 0;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 14px 16px;
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
-    }
-
-    .customizer-panel.hidden { display: none; }
-
-    .controls-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .control-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
-    .control-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 6px;
-      text-transform: uppercase;
-    }
-
-    .control-row { display: flex; gap: 6px; align-items: center; }
-
-    select, input[type="text"] {
       width: 100%;
-      padding: 6px 8px;
-      border-radius: 7px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #0f172a;
-      font-size: 12.5px;
-      font-family: inherit;
+      margin: 0 !important;
+      padding: 0 !important;
+      background: #ffffff !important;
+      font-size: 9.6pt;
+      line-height: 1.38;
     }
-
-    .mini-btn {
-      padding: 6px 9px;
-      border-radius: 7px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #0f172a;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
+    .preview-wrap {
+      padding: 0 !important;
+      display: block !important;
     }
-
-    .mini-btn:hover { background: #e2e8f0; }
-
-    .format-ribbon {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      padding-top: 10px;
-      border-top: 1px dashed #cbd5e1;
+    .resume-doc {
+      max-width: 100% !important;
+      width: 100% !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      transform: none !important;
+      padding: 0 !important;
+      background: #ffffff !important;
     }
-
-    .fmt-btn {
-      min-width: 32px;
-      height: 32px;
-      padding: 0 8px;
-      border-radius: 7px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: #0f172a;
-      font-weight: 700;
-      font-size: 12.5px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .role-row,
+    .doc-header,
+    .doc-footer {
+      break-inside: avoid;
+      page-break-inside: avoid;
     }
-
-    .fmt-btn:hover { background: #eff6ff; border-color: #3b82f6; }
-
-    input[type="color"] {
-      width: 34px;
-      height: 32px;
-      padding: 0;
-      border: 1px solid #cbd5e1;
-      border-radius: 7px;
-      cursor: pointer;
-      background: transparent;
-    }
-
-    .stage-wrapper {
-      position: relative;
-      z-index: 10;
-      max-width: 960px;
-      margin: 20px auto 40px;
-      padding: 0 14px;
-      perspective: 1500px;
-    }
-
-    .resume-sheet {
-      position: relative;
-      background: var(--paper-bg);
-      color: var(--text-main);
-      border: var(--page-border-style);
-      border-radius: var(--page-border-radius);
-      box-shadow: var(--page-box-shadow);
-      padding: 28px 34px 26px;
-      animation: sheet3DEnter 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
-      transition: transform 0.2s ease-out, box-shadow 0.25s ease;
-      transform-style: preserve-3d;
-    }
-
-    .resume-sheet.pulse-3d { animation: sheet3DPulse 1.2s ease-in-out; }
-
-    .corner-svg {
-      position: absolute;
-      width: 34px;
-      height: 34px;
-      pointer-events: none;
-      opacity: 0.75;
-      color: var(--primary);
-    }
-    .corner-tl { top: 6px; left: 6px; }
-    .corner-tr { top: 6px; right: 6px; transform: scaleX(-1); }
-    .corner-bl { bottom: 6px; left: 6px; transform: scaleY(-1); }
-    .corner-br { bottom: 6px; right: 6px; transform: scale(-1, -1); }
-
-    .resume-header {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 22px;
-      align-items: center;
-      padding: 18px 22px;
-      border-radius: 12px;
-      background: linear-gradient(125deg, var(--primary) 0%, var(--primary-light) 50%, var(--primary) 100%);
-      background-size: 200% 200%;
-      animation: headerShimmer 8s ease infinite;
-      color: #ffffff;
-      margin-bottom: 18px;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.16);
-    }
-
-    .resume-name {
-      margin: 0;
-      font-family: var(--font-heading);
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: 0.6px;
-      line-height: 1.15;
-      text-transform: uppercase;
-    }
-
-    .resume-role { margin: 6px 0 10px; font-size: 14px; font-weight: 600; color: #fde68a; }
-    .contact-chips { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 12px; color: rgba(255, 255, 255, 0.96); }
-
-    .meta-strip {
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.25);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px 16px;
-      font-size: 11.8px;
-      color: #f1f5f9;
-    }
-
-    .photo-column { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-
-    .photo-frame {
-      width: 122px;
-      height: 138px;
-      border-radius: 14px;
-      border: 3px solid #ffffff;
-      overflow: hidden;
-      background: rgba(255, 255, 255, 0.15);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
-      animation: photoFloat3D 4.5s ease-in-out infinite;
-      transition: border-radius 0.25s ease, transform 0.25s ease;
-    }
-
-    .photo-frame:hover { transform: scale(1.06) rotateY(6deg); }
-    .photo-frame.shape-circle { border-radius: 50%; width: 126px; height: 126px; }
-    .photo-frame.shape-rounded { border-radius: 24px; }
-    .photo-frame.shape-sharp { border-radius: 4px; }
-
-    .photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
-
-    .photo-btn {
-      background: var(--accent);
-      color: #111827;
-      border: none;
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform 0.15s ease;
-    }
-
-    .photo-btn:hover { transform: scale(1.06); }
-
-    .section-block {
-      margin-bottom: 16px;
-      transition: transform 0.22s ease;
-      animation: sectionSlideIn 0.6s ease both;
-    }
-    .section-block:nth-of-type(1) { animation-delay: 0.1s; }
-    .section-block:nth-of-type(2) { animation-delay: 0.2s; }
-    .section-block:nth-of-type(3) { animation-delay: 0.3s; }
-    .section-block:nth-of-type(4) { animation-delay: 0.4s; }
-    .section-block:hover { transform: translateX(4px); }
-
-    .section-heading {
-      margin: 0 0 6px;
-      font-family: var(--font-heading);
-      font-size: 15px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
-      color: var(--primary);
-    }
-
-    .custom-divider { width: 100%; height: 12px; display: flex; align-items: center; margin-bottom: 10px; }
-    .custom-divider .line-core { width: 100%; border-top: var(--divider-style); position: relative; }
-    .custom-divider.divider-double .line-core { border-top: 3px double var(--primary); }
-    .custom-divider.divider-dashed .line-core { border-top: 2px dashed var(--accent); }
-    .custom-divider.divider-dotted .line-core { border-top: 3px dotted var(--primary); }
-    .custom-divider.divider-gradient .line-core {
-      border-top: none;
-      height: 3px;
-      background: linear-gradient(90deg, var(--primary), var(--accent), transparent);
-      border-radius: 99px;
-    }
-    .custom-divider.divider-diamond .line-core::after {
-      content: "◆";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -56%);
-      background: var(--paper-bg);
-      padding: 0 8px;
-      color: var(--accent);
-      font-size: 12px;
-    }
-    .custom-divider.divider-star .line-core::after {
-      content: "✦ ✦ ✦";
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -56%);
-      background: var(--paper-bg);
-      padding: 0 10px;
-      color: var(--primary);
-      font-size: 10px;
-      letter-spacing: 2px;
-    }
-
-    .skills-grid { display: flex; flex-wrap: wrap; gap: 7px; }
-    .skill-pill {
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      border: 1px solid rgba(15, 61, 110, 0.16);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.8px;
-      font-weight: 600;
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-    }
-    .skill-pill:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 6px 14px rgba(15, 61, 110, 0.15); }
-
-    .entry-card {
-      background: var(--surface-soft);
-      border-left: 4px solid var(--primary);
-      border-radius: 0 8px 8px 0;
-      padding: 10px 14px;
-      margin-bottom: 10px;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .entry-card:hover { transform: translateY(-3px) scale(1.005); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.1); }
-
-    .entry-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
-    .entry-title { font-weight: 700; font-size: 13.8px; color: var(--text-main); }
-    .entry-org { font-weight: 600; font-size: 12.8px; color: var(--primary-light); }
-    .entry-period {
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-
-    ul.bullet-list { margin: 5px 0 0; padding-left: 18px; }
-    ul.bullet-list li { margin-bottom: 3.5px; font-size: 13px; }
-
-    .edu-table { width: 100%; border-collapse: collapse; font-size: 12.6px; }
-    .edu-table th { background: var(--primary); color: #ffffff; text-align: left; padding: 7px 10px; font-size: 12px; }
-    .edu-table td { padding: 7px 10px; border-bottom: 1px solid var(--border-color); }
-    .edu-table tr:nth-child(even) td { background: var(--surface-soft); }
-
-    [contenteditable="true"]:focus { outline: 2px dashed var(--accent); outline-offset: 2px; border-radius: 4px; }
-
-    .copyright-footer {
-      margin-top: 18px;
-      padding-top: 10px;
-      border-top: 1.5px solid var(--border-color);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--primary);
-    }
-
-    .toast-banner {
-      position: fixed;
-      bottom: 18px;
-      right: 18px;
-      z-index: 3000;
-      background: #0f172a;
-      color: #f8fafc;
-      border: 2px solid #f59e0b;
-      padding: 11px 16px;
-      border-radius: 10px;
-      font-size: 12.5px;
-      font-weight: 700;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.4);
-      opacity: 0;
-      transform: translateY(16px);
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .toast-banner.show { opacity: 1; transform: translateY(0); }
-
-    @media print {
-      @page { size: A4 portrait; margin: 8mm; }
-      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      body { background: var(--paper-bg) !important; margin: 0 !important; padding: 0 !important; }
-      .ambient-stage, .studio-bar, .customizer-panel, .photo-btn, .toast-banner { display: none !important; }
-      .stage-wrapper { max-width: 100% !important; margin: 0 !important; padding: 0 !important; transform: none !important; animation: none !important; }
-      .resume-sheet { transform: none !important; animation: none !important; box-shadow: none !important; width: 100% !important; padding: 18px 22px !important; }
-      .resume-header { animation: none !important; }
-      .photo-frame { animation: none !important; }
-      .section-block { animation: none !important; }
-      .copyright-footer { display: flex !important; }
-    }
-
-    @media (max-width: 720px) {
-      .resume-header { grid-template-columns: 1fr; text-align: center; }
-      .contact-chips, .meta-strip { justify-content: center; }
-      .resume-sheet { padding: 18px 14px; }
-    }
-  </style>
+  }
+</style>
 </head>
 <body>
-  <div class="ambient-stage">
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
+
+<div class="studio-bar" id="studioBar">
+  <div class="bar-group">
+    <label class="s-upload">
+      Change Photo
+      <input type="file" id="photoInput" accept="image/*" hidden />
+    </label>
+    <button type="button" class="s-btn ghost" id="defaultPhotoBtn">Default Photo</button>
+    <select id="templateSelect" class="s-select" title="200 Resume Templates"></select>
+    <button type="button" class="s-btn" id="open50SectionsBtn">+ 50 Sections</button>
+    <button type="button" class="s-btn ghost" id="addCustomSecBtn">+ Custom Section</button>
+    <input type="color" id="accentPicker" class="s-color" value="#1e3a8a" title="Accent Color" />
+    <input type="color" id="inkPicker" class="s-color" value="#0f172a" title="Text Color" />
   </div>
 
-  <header class="studio-bar">
-    <div class="studio-bar-inner">
-      <div class="studio-brand">
-        <span>RESUME STUDIO 3D</span>
-        <span class="tag">210 Themes · 500 Fonts · 300 Borders</span>
-      </div>
+  <div class="bar-group">
+    <button type="button" class="s-btn ghost" id="boldBtn"><b>B</b></button>
+    <button type="button" class="s-btn ghost" id="italicBtn"><i>I</i></button>
+    <button type="button" class="s-btn ghost on" id="motionBtn">3D: ON</button>
+    <button type="button" class="s-btn ghost on" id="soundBtn">Sound: ON</button>
+    <span class="db-tag" id="dbStatus">DB Synced</span>
+    <button type="button" class="s-btn" id="colourPdfBtn">Colour PDF</button>
+    <button type="button" class="s-btn ghost" id="bwPdfBtn">B/W PDF</button>
+    <button type="button" class="s-btn ghost" id="resetBtn">Reset DB</button>
+  </div>
+</div>
 
-      <div class="studio-actions">
-        <button type="button" class="btn btn-dark active" id="toggleStudioBtn">Studio Controls</button>
-        <button type="button" class="btn btn-gold" id="changePhotoTopBtn">Change Photo</button>
-        <button type="button" class="btn btn-dark" id="resetPhotoDefaultBtn">Default Photo</button>
-        <button type="button" class="btn btn-green" id="saveColorPdfBtn">Save Color PDF</button>
-        <button type="button" class="btn btn-purple" id="pulse3DBtn">3D Motion Pulse</button>
-        <button type="button" class="btn btn-primary" id="downloadHtmlBtn">Download index.html</button>
-        <button type="button" class="btn btn-dark active" id="tiltToggleBtn">Animations: ON</button>
-        <button type="button" class="btn btn-dark active" id="soundToggleBtn">Sound: ON</button>
-      </div>
-    </div>
-  </header>
+<aside class="preset-drawer" id="presetDrawer">
+  <div class="drawer-head">
+    <h3>50 Predefined Sections (Click to Add)</h3>
+    <button type="button" class="s-btn ghost" id="closeDrawerBtn">Close</button>
+  </div>
+  <div class="preset-list" id="presetList"></div>
+</aside>
 
-  <section class="customizer-panel" id="customizerPanel">
-    <div class="controls-grid">
-      <div class="control-box">
-        <div class="control-label">
-          <span>Themes (<span id="themeCountLabel">210</span>)</span>
-          <span id="currentThemeName" style="color:var(--primary)">Royal Navy #1</span>
+<div class="preview-wrap">
+  <article class="resume-doc motion-3d" id="resumeDoc">
+    <header class="doc-header">
+      <div class="header-left">
+        <h1 class="doc-name" contenteditable="true" data-key="name">Sureshkumar Avula</h1>
+        <div class="doc-role" contenteditable="true" data-key="role">
+          AI Faculty (CBSE 417) • Mathematics Educator • IT Coordinator &amp; Lab In-Charge • Former IT Team Lead
         </div>
-        <div class="control-row" style="margin-bottom:6px">
-          <button type="button" class="mini-btn" id="prevThemeBtn">◀</button>
-          <select id="themeSelect"></select>
-          <button type="button" class="mini-btn" id="nextThemeBtn">▶</button>
-        </div>
-        <select id="themeCategoryFilter">
-          <option value="ALL">All Categories (210 Themes)</option>
-          <option value="Corporate">Corporate &amp; Executive</option>
-          <option value="Royal">Royal &amp; Gold</option>
-          <option value="Vibrant">Vibrant &amp; Modern</option>
-          <option value="Nature">Emerald &amp; Teal</option>
-          <option value="Crimson">Ruby &amp; Sunset</option>
-          <option value="Pastel">Soft Pastel</option>
-          <option value="DarkTech">Dark &amp; Cyber</option>
-        </select>
-      </div>
-
-      <div class="control-box">
-        <div class="control-label">
-          <span>Fonts (500 Styles)</span>
-          <span id="currentFontLabel" style="color:var(--primary)">Poppins</span>
-        </div>
-        <input type="text" id="fontSearchInput" placeholder="Search among 500 fonts..." style="margin-bottom:6px" />
-        <select id="fontSelect"></select>
-      </div>
-
-      <div class="control-box">
-        <div class="control-label">
-          <span>Page Borders (300)</span>
-          <span id="currentBorderLabel" style="color:var(--primary)">#1</span>
-        </div>
-        <div class="control-row" style="margin-bottom:6px">
-          <button type="button" class="mini-btn" id="prevBorderBtn">◀</button>
-          <select id="borderSelect"></select>
-          <button type="button" class="mini-btn" id="nextBorderBtn">▶</button>
-        </div>
-        <div class="control-row">
-          <button type="button" class="mini-btn shape-btn" data-shape="default">Frame</button>
-          <button type="button" class="mini-btn shape-btn" data-shape="shape-rounded">Rounded</button>
-          <button type="button" class="mini-btn shape-btn" data-shape="shape-circle">Circle</button>
-          <button type="button" class="mini-btn shape-btn" data-shape="shape-sharp">Sharp</button>
+        <div class="doc-contact" contenteditable="true" data-key="contact">
+          Piduguralla, Palnadu, Andhra Pradesh, India | Portfolio: digisuresh1-wq.github.io/sureshkumar-Resume
         </div>
       </div>
-
-      <div class="control-box">
-        <div class="control-label">
-          <span>Divider Lines (300)</span>
-          <span id="currentDividerLabel" style="color:var(--primary)">#1</span>
-        </div>
-        <div class="control-row" style="margin-bottom:6px">
-          <button type="button" class="mini-btn" id="prevDividerBtn">◀</button>
-          <select id="dividerSelect"></select>
-          <button type="button" class="mini-btn" id="nextDividerBtn">▶</button>
-        </div>
-        <div class="control-row">
-          <button type="button" class="mini-btn" id="fontDownBtn">A-</button>
-          <button type="button" class="mini-btn" id="fontUpBtn">A+</button>
-          <button type="button" class="mini-btn" id="resetStylesBtn">Reset</button>
-        </div>
+      <div class="photo-frame">
+        <img id="profileImg" src="File_000000001dcc8211a3b43cf0c66358a3.png" alt="" />
       </div>
-    </div>
+    </header>
 
-    <div class="format-ribbon">
-      <span style="font-size:11.5px;font-weight:700;color:#475569;margin-right:4px">Edit Text &amp; Style:</span>
-      <button type="button" class="fmt-btn" data-cmd="bold"><b>B</b></button>
-      <button type="button" class="fmt-btn" data-cmd="italic"><i>I</i></button>
-      <button type="button" class="fmt-btn" data-cmd="underline"><u>U</u></button>
-      <button type="button" class="fmt-btn" data-cmd="strikeThrough"><s>S</s></button>
-      <label style="font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:3px">
-        Color <input type="color" id="textColorPicker" value="#0f3d6e" />
-      </label>
-      <label style="font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:3px">
-        BG <input type="color" id="bgColorPicker" value="#fef08a" />
-      </label>
-      <button type="button" class="fmt-btn" data-cmd="justifyLeft">≡L</button>
-      <button type="button" class="fmt-btn" data-cmd="justifyCenter">≡C</button>
-      <button type="button" class="fmt-btn" data-cmd="justifyRight">≡R</button>
-      <button type="button" class="fmt-btn" data-cmd="insertUnorderedList">• List</button>
-      <button type="button" class="fmt-btn" data-cmd="undo">↶ Undo</button>
-      <button type="button" class="fmt-btn" data-cmd="redo">↷ Redo</button>
-      <button type="button" class="fmt-btn" id="addExpBtn">+ Experience</button>
-    </div>
-  </section>
+    <section class="doc-sec">
+      <div class="sec-head-row"><h2 class="sec-heading">Career Objective &amp; Summary</h2></div>
+      <p contenteditable="true" data-key="summary">
+        Dedicated Educator, IT Coordinator, and Automation Builder with IT industry progression up to Team Lead (including Google Pixel Watch related initiatives) and school leadership in CBSE Artificial Intelligence (Subject Code 417), NCERT &amp; IIT Foundation Mathematics (Classes 6–10), academic web/automation tools, and AI/IT lab management.
+      </p>
+    </section>
 
-  <input type="file" id="photoFileInput" accept="image/*" style="display:none" />
+    <section class="doc-sec">
+      <div class="sec-head-row"><h2 class="sec-heading">Professional Experience</h2></div>
 
-  <main class="stage-wrapper" id="stageWrapper">
-    <article class="resume-sheet" id="resumeSheet">
-      <svg class="corner-svg corner-tl" viewBox="0 0 40 40" fill="none">
-        <path d="M4 36V8C4 5.79 5.79 4 8 4H36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="11" cy="11" r="2.5" fill="currentColor"/>
-      </svg>
-      <svg class="corner-svg corner-tr" viewBox="0 0 40 40" fill="none">
-        <path d="M4 36V8C4 5.79 5.79 4 8 4H36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="11" cy="11" r="2.5" fill="currentColor"/>
-      </svg>
-      <svg class="corner-svg corner-bl" viewBox="0 0 40 40" fill="none">
-        <path d="M4 36V8C4 5.79 5.79 4 8 4H36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="11" cy="11" r="2.5" fill="currentColor"/>
-      </svg>
-      <svg class="corner-svg corner-br" viewBox="0 0 40 40" fill="none">
-        <path d="M4 36V8C4 5.79 5.79 4 8 4H36" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="11" cy="11" r="2.5" fill="currentColor"/>
-      </svg>
-
-      <div class="resume-header">
-        <div>
-          <h1 class="resume-name" contenteditable="true">AVULA SURESHKUMAR</h1>
-          <div class="resume-role" contenteditable="true">
-            IT Coordinator · AI &amp; Mathematics Faculty (NCERT &amp; IIT Foundation) · Former Team Lead (Google Pixel Watch, Virtusa)
-          </div>
-          <div class="contact-chips" contenteditable="true">
-            <span>Mobile: +91 9381998230</span>
-            <span>|</span>
-            <span>Email: digisuresh1@gmail.com</span>
-            <span>|</span>
-            <span>Location: Piduguralla, Palnadu, AP</span>
-            <span>|</span>
-            <span>GitHub: github.com/digisuresh1-wq</span>
-          </div>
-          <div class="meta-strip" contenteditable="true">
-            <span><strong>Father's Name:</strong> Avula Yedukondalu</span>
-            <span><strong>Date of Birth:</strong> 27 July 1994</span>
-            <span><strong>Education Medium:</strong> English Medium</span>
-          </div>
+      <div class="role-row">
+        <div class="role-top">
+          <span contenteditable="true" data-key="exp1_title">AI Faculty, IT Coordinator &amp; AI/IT Lab In-Charge — ABC English Medium High School (ABC CBSE School), Piduguralla</span>
+          <span contenteditable="true" data-key="exp1_period">2025 – Present</span>
         </div>
-
-        <div class="photo-column">
-          <div class="photo-frame" id="photoFrame">
-            <img id="profilePhoto" src="" alt="Avula Sureshkumar" />
-          </div>
-          <button type="button" class="photo-btn" id="changePhotoCardBtn">Change Photo</button>
-        </div>
+        <ul contenteditable="true" data-key="exp1_points">
+          <li>Teach Artificial Intelligence (CBSE Code 417) and NCERT &amp; IIT Foundation Mathematics for Classes 6–10.</li>
+          <li>Manage school IT systems, smart board workflows, printers, online assessment portals, timetables, and automated progress card generation.</li>
+        </ul>
       </div>
 
-      <section class="section-block">
-        <h2 class="section-heading"><span contenteditable="true">Professional Summary</span></h2>
-        <div class="custom-divider" data-divider-slot><div class="line-core"></div></div>
-        <p style="margin:0" contenteditable="true">
-          Results-driven IT professional and educator with experience progressing from Junior Executive to Team Lead in the IT sector (2019–2024), including working at Virtusa India Pvt. Ltd. for Google on the Google Pixel Watch project, alongside academic leadership at ABC CBSE School, Piduguralla (2025–2027) as IT Coordinator, AI &amp; IT Lab In-Charge, and Mathematics Faculty (Classes 6 &amp; 7 — NCERT &amp; IIT Foundation), plus earlier English faculty &amp; computer/admin support experience (2017–2019). Skilled in Python automation, web development, Firebase, Excel VBA, Generative AI tools, and academic technology systems.
-        </p>
-      </section>
-
-      <section class="section-block">
-        <h2 class="section-heading"><span contenteditable="true">Core Competencies &amp; Technical Skills</span></h2>
-        <div class="custom-divider" data-divider-slot><div class="line-core"></div></div>
-        <div class="skills-grid" contenteditable="true">
-          <span class="skill-pill">Team Leadership &amp; Operations</span>
-          <span class="skill-pill">Google Pixel Watch Project (Virtusa)</span>
-          <span class="skill-pill">IT Lab &amp; Infrastructure Coordination</span>
-          <span class="skill-pill">Artificial Intelligence (CBSE AI 417)</span>
-          <span class="skill-pill">Mathematics (Class 6 &amp; 7 — NCERT &amp; IIT Foundation)</span>
-          <span class="skill-pill">Generative AI (IIT Patna Certified)</span>
-          <span class="skill-pill">Python &amp; Automation</span>
-          <span class="skill-pill">HTML, CSS, JavaScript &amp; Firebase</span>
-          <span class="skill-pill">Excel VBA &amp; Google Apps Script</span>
-          <span class="skill-pill">English Instruction &amp; Admin Operations</span>
+      <div class="role-row">
+        <div class="role-top">
+          <span contenteditable="true" data-key="exp2_title">IT Industry — Junior Executive to Team Lead (Virtusa India Pvt. Limited &amp; IT Sector)</span>
+          <span contenteditable="true" data-key="exp2_period">2019 – 2024</span>
         </div>
-      </section>
+        <ul contenteditable="true" data-key="exp2_points">
+          <li>Advanced from Junior Executive to Team Lead, coordinating technical delivery, reporting, and quality standards.</li>
+          <li>Contributed to technical deliverables including Google Pixel Watch related initiatives in 2024.</li>
+        </ul>
+      </div>
 
-      <section class="section-block" id="experienceSection">
-        <h2 class="section-heading"><span contenteditable="true">Professional Experience</span></h2>
-        <div class="custom-divider" data-divider-slot><div class="line-core"></div></div>
-
-        <div class="entry-card">
-          <div class="entry-top">
-            <div>
-              <span class="entry-title" contenteditable="true">IT Coordinator, AI &amp; IT Lab In-Charge &amp; Mathematics Faculty (Class 6 &amp; 7)</span>
-              <span class="entry-org" contenteditable="true"> — ABC CBSE School, Piduguralla, Andhra Pradesh</span>
-            </div>
-            <span class="entry-period" contenteditable="true">2025 – 2027</span>
-          </div>
-          <ul class="bullet-list" contenteditable="true">
-            <li>Taught Class 6 &amp; Class 7 Mathematics covering both CBSE NCERT curriculum and IIT Foundation concepts, along with Artificial Intelligence (Subject Code 417).</li>
-            <li>Managed AI &amp; IT lab operations, interactive smart boards, computer systems, and digital assessment/school workflows.</li>
-            <li>Developed automation tools, master timetables, progress report pipelines, and digital school portals.</li>
-          </ul>
+      <div class="role-row">
+        <div class="role-top">
+          <span contenteditable="true" data-key="exp3_title">English Faculty &amp; Academic/Computer Operations Support — Bhashyam Educational Institutions, Piduguralla</span>
+          <span contenteditable="true" data-key="exp3_period">2017 – 2019</span>
         </div>
+        <ul contenteditable="true" data-key="exp3_points">
+          <li>Taught English and assisted computer faculty and academic/administrative operations.</li>
+        </ul>
+      </div>
+    </section>
 
-        <div class="entry-card">
-          <div class="entry-top">
-            <div>
-              <span class="entry-title" contenteditable="true">Junior Executive to Team Lead (Client: Google — Google Pixel Watch)</span>
-              <span class="entry-org" contenteditable="true"> — Virtusa India Pvt. Ltd. (Last Company, 2024) &amp; IT Career</span>
-            </div>
-            <span class="entry-period" contenteditable="true">2019 – 2024</span>
-          </div>
-          <ul class="bullet-list" contenteditable="true">
-            <li>Grew from Junior Executive to Team Lead over five years in enterprise IT operations and quality/workflow execution.</li>
-            <li>Worked at Virtusa India Pvt. Ltd. supporting Google's Google Pixel Watch initiative with structured reporting, escalation handling, and team coordination.</li>
-          </ul>
-        </div>
+    <section class="doc-sec">
+      <div class="sec-head-row"><h2 class="sec-heading">Skills &amp; Technical Capabilities</h2></div>
+      <ul contenteditable="true" data-key="skills">
+        <li><strong>Teaching &amp; Academics:</strong> CBSE AI (417), NCERT &amp; IIT Foundation Math (Classes 6–10), digital assessments, academic coordination</li>
+        <li><strong>Software &amp; Automation:</strong> Python, HTML5, CSS3, JavaScript, Excel VBA, Google Apps Script, Firebase, GitHub Pages, Flutter</li>
+      </ul>
+    </section>
 
-        <div class="entry-card">
-          <div class="entry-top">
-            <div>
-              <span class="entry-title" contenteditable="true">English Faculty &amp; Computer / Administrative Support</span>
-              <span class="entry-org" contenteditable="true"> — Bhashyam Educational Institutions, Piduguralla</span>
-            </div>
-            <span class="entry-period" contenteditable="true">2017 – 2019</span>
-          </div>
-          <ul class="bullet-list" contenteditable="true">
-            <li>Delivered English language instruction while supporting computer faculty and institutional administrative operations.</li>
-          </ul>
-        </div>
-      </section>
+    <section class="doc-sec">
+      <div class="sec-head-row"><h2 class="sec-heading">Projects, Initiatives &amp; Certifications</h2></div>
+      <ul contenteditable="true" data-key="projects">
+        <li><strong>School Automation Suite:</strong> Built AS ACADEMIAFLOW 360 timetable/conflict resolver, ABC CBSE School Diary (GitHub Pages + Firebase), Class 10 AI (417) portal, and batch progress report pipelines.</li>
+        <li><strong>Entrepreneurial &amp; Training Initiatives:</strong> Co-founded Bright Builders (online competitive exam training for RRB and APPSC) and initiated Auracogency Media (digital marketing, branding, web design, and brand strategy).</li>
+        <li><strong>Certifications &amp; Exam Prep:</strong> Generative AI certification from IIT Patna; S Chand CPD on AI &amp; cybersecurity; preparing for APPSC Group 1 and RRB recruitment cycles.</li>
+      </ul>
+    </section>
 
-      <section class="section-block">
-        <h2 class="section-heading"><span contenteditable="true">Academic Qualifications (All English Medium)</span></h2>
-        <div class="custom-divider" data-divider-slot><div class="line-core"></div></div>
-        <table class="edu-table" contenteditable="true">
-          <thead>
-            <tr>
-              <th>Qualification</th>
-              <th>Institution &amp; Board / University</th>
-              <th>Medium</th>
-              <th>Year</th>
-              <th>Score</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>B.Tech</strong></td>
-              <td>Eswar College of Engineering, Kesanupalli, Narasaraopeta (JNTUK)</td>
-              <td>English</td>
-              <td>2012 – 2016</td>
-              <td><strong>79.3%</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Intermediate (10+2)</strong></td>
-              <td>Vidhyardhi Junior College, Piduguralla</td>
-              <td>English</td>
-              <td>Completed 2012</td>
-              <td><strong>80.3%</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Class 10 (SSC)</strong></td>
-              <td>Vidhyardhi Global School, Piduguralla (Classes 5 – 10)</td>
-              <td>English</td>
-              <td>Completed 2010</td>
-              <td><strong>85.0%</strong></td>
-            </tr>
-            <tr>
-              <td><strong>Primary Schooling</strong></td>
-              <td>Vikas Public High School, Piduguralla (Classes 1 – 4)</td>
-              <td>English</td>
-              <td>Classes 1 – 4</td>
-              <td><strong>Completed</strong></td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
+    <section class="doc-sec">
+      <div class="sec-head-row"><h2 class="sec-heading">Education</h2></div>
+      <ul contenteditable="true" data-key="education">
+        <li><strong>B.Tech (JNTUK):</strong> Eswar College of Engineering, Kesanupalli, Narsaraopeta (2012 – 2016)</li>
+        <li><strong>Intermediate (2012):</strong> Vidhyardhi Junior College, Piduguralla (80.3%)</li>
+        <li><strong>Class 10 (2010):</strong> Vidhyardhi Global School, Piduguralla (85%) | <strong>Classes 1–4:</strong> Vikas Public High School, Piduguralla</li>
+      </ul>
+    </section>
 
-      <footer class="copyright-footer">
-        <span contenteditable="true">copyright @ Sureshkumar Avula</span>
-        <span contenteditable="true">Avula Sureshkumar · +91 9381998230 · digisuresh1@gmail.com</span>
-      </footer>
-    </article>
-  </main>
+    <section class="doc-sec">
+      <div class="sec-head-row"><h2 class="sec-heading">Personal Details</h2></div>
+      <div class="info-grid" contenteditable="true" data-key="personal_details">
+        <div class="info-cell"><strong>Full Name:</strong> Avula Sureshkumar</div>
+        <div class="info-cell"><strong>Father's Name:</strong> Avula Yedukondalu</div>
+        <div class="info-cell"><strong>Location:</strong> Piduguralla, Palnadu Dist., Andhra Pradesh</div>
+        <div class="info-cell"><strong>Languages Known:</strong> English, Telugu</div>
+      </div>
+    </section>
 
-  <div class="toast-banner" id="toastBanner">Ready</div>
+    <section class="doc-sec">
+      <div class="sec-head-row"><h2 class="sec-heading">Salary &amp; Compensation Details</h2></div>
+      <div class="info-grid" contenteditable="true" data-key="salary_details">
+        <div class="info-cell"><strong>Current / Expected CTC:</strong> As per role &amp; organization standards</div>
+        <div class="info-cell"><strong>Compensation Type:</strong> Negotiable / Open to discussion</div>
+        <div class="info-cell"><strong>Notice Period / Availability:</strong> As mutually agreed</div>
+        <div class="info-cell"><strong>Work Mode Preference:</strong> On-site / Hybrid / Academic &amp; Tech</div>
+      </div>
+    </section>
 
-  <script>
-    (function () {
-      const DEFAULT_PHOTO_FILE = "56087.png";
-      const PERSISTENT_PHOTO_KEY = "sureshkumar_resume_active_photo";
+    <div id="customSectionsContainer"></div>
 
-      let soundEnabled = true;
-      let animationsEnabled = true;
-      let currentThemeIdx = 0;
-      let currentBorderIdx = 0;
-      let currentDividerIdx = 0;
-      let baseFontSize = 14;
-      let audioCtx = null;
+    <footer class="doc-footer">
+      <span class="owner-copy" contenteditable="true" data-key="copyright">@ Sureshkumar Avula</span>
+      <span id="dbTimestamp">Live DB Ready</span>
+    </footer>
+  </article>
+</div>
 
-      function showToast(message) {
-        const toast = document.getElementById("toastBanner");
-        if (!toast) return;
-        toast.textContent = message;
-        toast.classList.add("show");
-        clearTimeout(toast._timer);
-        toast._timer = setTimeout(function () {
-          toast.classList.remove("show");
-        }, 3200);
-      }
+<script>
+  const DEFAULT_PHOTO = "File_000000001dcc8211a3b43cf0c66358a3.png";
+  const LOCAL_DB_KEY = "sureshkumar_2page_resume_v4";
+  const FIREBASE_DB_URL = "";
 
-      function playTone(freq, duration, type, gainVal) {
-        if (!soundEnabled) return;
-        try {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioContextClass) return;
-          if (!audioCtx) audioCtx = new AudioContextClass();
-          if (audioCtx.state === "suspended") audioCtx.resume();
-          const osc = audioCtx.createOscillator();
-          const gain = audioCtx.createGain();
-          osc.type = type || "sine";
-          osc.frequency.setValueAtTime(freq || 520, audioCtx.currentTime);
-          gain.gain.setValueAtTime(gainVal || 0.05, audioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (duration || 0.08));
-          osc.connect(gain);
-          gain.connect(audioCtx.destination);
-          osc.start();
-          osc.stop(audioCtx.currentTime + (duration || 0.08));
-        } catch (e) {}
-      }
+  const TEMPLATES_200 = (() => {
+    const bases = [
+      ["Executive Navy", "#1e3a8a", "#eff6ff", "#ffffff", "#e2e8f0", "layout-classic"],
+      ["Emerald Academic", "#065f46", "#ecfdf5", "#ffffff", "#e2e8f0", "layout-split-banner"],
+      ["Slate Tech Lead", "#1e293b", "#f1f5f9", "#ffffff", "#cbd5e1", "layout-minimal-top"],
+      ["Indigo Modern", "#3730a3", "#eef2ff", "#ffffff", "#e2e8f0", "layout-split-banner"],
+      ["Burgundy Editorial", "#881337", "#fff1f2", "#ffffff", "#e5e7eb", "layout-classic"],
+      ["Teal Systems", "#115e59", "#f0fdfa", "#ffffff", "#e2e8f0", "layout-minimal-top"],
+      ["Amber Studio", "#92400e", "#fffbeb", "#ffffff", "#e7e5e4", "layout-split-banner"],
+      ["Royal Plum", "#6b21a8", "#faf5ff", "#ffffff", "#e9d5ff", "layout-classic"]
+    ];
+    const fonts = [
+      '"Segoe UI", Calibri, Roboto, Arial, sans-serif',
+      'Georgia, "Times New Roman", serif',
+      'Arial, Helvetica, sans-serif',
+      '"Trebuchet MS", "Lucida Sans", sans-serif',
+      'Verdana, Geneva, sans-serif',
+      'Garamond, Baskerville, "Times New Roman", serif'
+    ];
+    const borders = [
+      ["3px solid var(--accent)", "1.5px solid var(--border)", "8px"],
+      ["4px double var(--accent)", "2px solid var(--accent)", "6px"],
+      ["3px dashed var(--accent)", "1.5px dashed var(--border)", "10px"],
+      ["3px solid var(--accent)", "1.5px solid var(--ink)", "0px"],
+      ["3px solid var(--accent)", "1.5px solid var(--border)", "14px"]
+    ];
+    const out = [];
+    for (let i = 1; i <= 200; i++) {
+      const b = bases[(i - 1) % bases.length];
+      const fn = fonts[(i - 1) % fonts.length];
+      const bd = borders[(i - 1) % borders.length];
+      const hue = (i * 19) % 360;
+      const accent = i <= 8 ? b[1] : `hsl(${hue}, 68%, 34%)`;
+      const soft = i <= 8 ? b[2] : `hsla(${hue}, 78%, 95%, 0.8)`;
+      out.push({
+        label: `Template ${i}: ${i <= 8 ? b[0] : "Style " + i + " (H" + hue + "°)"}`,
+        accent,
+        soft,
+        paper: "#ffffff",
+        bg: i <= 8 ? b[4] : `hsl(${hue}, 22%, 92%)`,
+        layoutClass: i <= 8 ? b[5] : (i % 3 === 0 ? "layout-split-banner" : (i % 2 === 0 ? "layout-minimal-top" : "layout-classic")),
+        font: fn,
+        secBorder: bd[0],
+        cardBorder: bd[1],
+        radius: bd[2]
+      });
+    }
+    return out;
+  })();
 
-      function playChime() {
-        playTone(520, 0.07, "triangle", 0.05);
-        setTimeout(function () {
-          playTone(780, 0.11, "sine", 0.05);
-        }, 60);
-      }
+  const SECTIONS_50 = [
+    "Career Objective", "Executive Summary", "Core Competencies", "Technical Skills",
+    "Teaching & Academic Expertise", "Curriculum & Lesson Planning", "Lab & Infrastructure Management",
+    "Work Experience", "Leadership Experience", "Project Highlights", "Key Achievements",
+    "Academic Projects", "Automation & Tools Built", "Certifications & Training", "Workshops Attended",
+    "Conferences & Seminars", "Publications & Articles", "Research & Innovation", "Awards & Recognition",
+    "Scholarships & Honors", "Education Qualifications", "School & College Records", "Professional Development",
+    "Tools & Technologies", "Programming Languages", "Databases & Cloud", "EdTech & Smart Class Tools",
+    "Assessment & Evaluation", "Student Mentorship", "Coaching & Training", "Entrepreneurship & Ventures",
+    "Community & Social Work", "Volunteering", "Extracurricular Activities", "Sports & Fitness Discipline",
+    "Languages Known", "Personal Details", "Family Details", "Salary & CTC Details",
+    "Expected Remuneration", "Availability & Notice Period", "Relocation & Travel", "Work Authorization",
+    "References", "Declaration", "Portfolio & Links", "Soft Skills",
+    "Communication & Presentation", "Problem Solving & Analytics", "Time & Project Management"
+  ];
 
-      function createDefaultPortraitDataURL() {
-        const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="360" viewBox="0 0 320 360">' +
-          '<defs><linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">' +
-          '<stop offset="0%" stop-color="#1e3a8a"/><stop offset="100%" stop-color="#0f172a"/></linearGradient>' +
-          '<linearGradient id="shirtGrad" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0%" stop-color="#1d4ed8"/><stop offset="100%" stop-color="#1e293b"/></linearGradient></defs>' +
-          '<rect width="320" height="360" fill="url(#bgGrad)"/>' +
-          '<circle cx="160" cy="132" r="64" fill="#d99b72"/>' +
-          '<path d="M92 126 C86 76, 125 46, 165 48 C208 46, 236 78, 228 128 C218 96, 198 84, 160 84 C124 84, 104 98, 92 126 Z" fill="#18181b"/>' +
-          '<path d="M104 142 C106 184, 130 202, 160 202 C190 202, 214 184, 216 142 C206 164, 188 188, 160 188 C132 188, 114 164, 104 142 Z" fill="#18181b"/>' +
-          '<path d="M134 156 Q160 148 186 156" stroke="#18181b" stroke-width="6" fill="none" stroke-linecap="round"/>' +
-          '<rect x="112" y="114" width="42" height="26" rx="6" fill="rgba(255,255,255,0.12)" stroke="#f8fafc" stroke-width="3"/>' +
-          '<rect x="166" y="114" width="42" height="26" rx="6" fill="rgba(255,255,255,0.12)" stroke="#f8fafc" stroke-width="3"/>' +
-          '<line x1="154" y1="126" x2="166" y2="126" stroke="#f8fafc" stroke-width="3"/>' +
-          '<circle cx="133" cy="127" r="4" fill="#0f172a"/><circle cx="187" cy="127" r="4" fill="#0f172a"/>' +
-          '<path d="M145 170 Q160 180 175 170" stroke="#fef3c7" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-          '<path d="M58 360 C66 266, 108 232, 160 232 C212 232, 254 266, 262 360 Z" fill="url(#shirtGrad)"/>' +
-          '<text x="160" y="338" text-anchor="middle" fill="#fde68a" font-family="sans-serif" font-size="14" font-weight="bold">SURESHKUMAR AVULA</text>' +
-          '</svg>';
-        return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-      }
+  const profileImg = document.getElementById("profileImg");
+  const photoInput = document.getElementById("photoInput");
+  const defaultPhotoBtn = document.getElementById("defaultPhotoBtn");
+  const templateSelect = document.getElementById("templateSelect");
+  const open50SectionsBtn = document.getElementById("open50SectionsBtn");
+  const closeDrawerBtn = document.getElementById("closeDrawerBtn");
+  const presetDrawer = document.getElementById("presetDrawer");
+  const presetList = document.getElementById("presetList");
+  const addCustomSecBtn = document.getElementById("addCustomSecBtn");
+  const accentPicker = document.getElementById("accentPicker");
+  const inkPicker = document.getElementById("inkPicker");
+  const boldBtn = document.getElementById("boldBtn");
+  const italicBtn = document.getElementById("italicBtn");
+  const motionBtn = document.getElementById("motionBtn");
+  const soundBtn = document.getElementById("soundBtn");
+  const colourPdfBtn = document.getElementById("colourPdfBtn");
+  const bwPdfBtn = document.getElementById("bwPdfBtn");
+  const resetBtn = document.getElementById("resetBtn");
+  const dbStatus = document.getElementById("dbStatus");
+  const dbTimestamp = document.getElementById("dbTimestamp");
+  const resumeDoc = document.getElementById("resumeDoc");
+  const customSectionsContainer = document.getElementById("customSectionsContainer");
 
-      const DEFAULT_FALLBACK_SVG = createDefaultPortraitDataURL();
+  TEMPLATES_200.forEach((tpl, idx) => {
+    const opt = document.createElement("option");
+    opt.value = String(idx);
+    opt.textContent = tpl.label;
+    templateSelect.appendChild(opt);
+  });
 
-      function applyDefaultPhoto(imgEl) {
-        if (!imgEl) return;
-        imgEl.src = DEFAULT_FALLBACK_SVG;
-        const probe = new Image();
-        probe.onload = function () {
-          if (probe.naturalWidth > 0) {
-            imgEl.src = DEFAULT_PHOTO_FILE;
-          }
-        };
-        probe.src = DEFAULT_PHOTO_FILE;
-      }
+  const baseEditables = Array.from(document.querySelectorAll("[contenteditable='true']"));
+  const defaultMap = {};
+  baseEditables.forEach(el => {
+    defaultMap[el.dataset.key] = el.innerHTML;
+  });
 
-      function initPersistentPhoto() {
-        const imgEl = document.getElementById("profilePhoto");
-        if (!imgEl) return;
-        let saved = null;
-        try { saved = localStorage.getItem(PERSISTENT_PHOTO_KEY); } catch (e) {}
-        if (saved && saved.startsWith("data:image")) {
-          imgEl.onerror = function () {
-            imgEl.onerror = null;
-            applyDefaultPhoto(imgEl);
-          };
-          imgEl.src = saved;
-        } else {
-          applyDefaultPhoto(imgEl);
-        }
-      }
+  function makeInitialState() {
+    return {
+      photo: DEFAULT_PHOTO,
+      templateIdx: 0,
+      accent: TEMPLATES_200[0].accent,
+      ink: "#0f172a",
+      motion3d: true,
+      soundOn: true,
+      fields: { ...defaultMap },
+      extraSections: [],
+      savedAt: ""
+    };
+  }
 
-      const basePalettes = [
-        { name: "Royal Navy", cat: "Corporate", primary: "#0f3d6e", light: "#1e6091", accent: "#d97706", bg: "#e6eef8", paper: "#ffffff", badgeBg: "#e0f2fe", badgeText: "#0369a1" },
-        { name: "Imperial Gold", cat: "Royal", primary: "#4a2c0a", light: "#7c4a12", accent: "#eab308", bg: "#faf3e0", paper: "#fffdf7", badgeBg: "#fef3c7", badgeText: "#92400e" },
-        { name: "Emerald Executive", cat: "Nature", primary: "#064e3b", light: "#047857", accent: "#10b981", bg: "#e6f5ef", paper: "#ffffff", badgeBg: "#d1fae5", badgeText: "#065f46" },
-        { name: "Crimson Leadership", cat: "Crimson", primary: "#7f1d1d", light: "#b91c1c", accent: "#f59e0b", bg: "#fdecec", paper: "#ffffff", badgeBg: "#fee2e2", badgeText: "#991b1b" },
-        { name: "Cobalt Tech", cat: "Vibrant", primary: "#1d4ed8", light: "#3b82f6", accent: "#06b6d4", bg: "#e8f0fe", paper: "#ffffff", badgeBg: "#dbeafe", badgeText: "#1e40af" },
-        { name: "Plum Prestige", cat: "Royal", primary: "#4c1d95", light: "#6d28d9", accent: "#ec4899", bg: "#f3e8ff", paper: "#ffffff", badgeBg: "#ede9fe", badgeText: "#5b21b6" },
-        { name: "Teal Modernist", cat: "Nature", primary: "#115e59", light: "#0f766e", accent: "#f97316", bg: "#e6f4f1", paper: "#ffffff", badgeBg: "#ccfbf1", badgeText: "#115e59" },
-        { name: "Slate Minimal", cat: "Corporate", primary: "#1e293b", light: "#475569", accent: "#0284c7", bg: "#e2e8f0", paper: "#ffffff", badgeBg: "#f1f5f9", badgeText: "#0f172a" },
-        { name: "Sunset Coral", cat: "Crimson", primary: "#9a3412", light: "#ea580c", accent: "#eab308", bg: "#fff1e6", paper: "#ffffff", badgeBg: "#ffedd5", badgeText: "#9a3412" },
-        { name: "Lavender Pastel", cat: "Pastel", primary: "#5b21b6", light: "#7c3aed", accent: "#db2777", bg: "#f5f3ff", paper: "#fdfcff", badgeBg: "#fae8ff", badgeText: "#86198f" },
-        { name: "Cyber Indigo", cat: "DarkTech", primary: "#312e81", light: "#4338ca", accent: "#22d3ee", bg: "#e0e7ff", paper: "#ffffff", badgeBg: "#cffafe", badgeText: "#155e75" },
-        { name: "Forest Olive", cat: "Nature", primary: "#365314", light: "#4d7c0f", accent: "#d97706", bg: "#f0f5e6", paper: "#ffffff", badgeBg: "#ecfccb", badgeText: "#3f6212" }
-      ];
+  let state = makeInitialState();
+  let audioCtx = null;
 
-      const THEMES = [];
-      for (let i = 0; i < 210; i++) {
-        const b = basePalettes[i % basePalettes.length];
-        const variant = Math.floor(i / basePalettes.length) + 1;
-        THEMES.push({
-          id: i + 1,
-          name: b.name + " #" + variant,
-          category: b.cat,
-          primary: b.primary,
-          light: b.light,
-          accent: b.accent,
-          bg: b.bg,
-          paper: b.paper,
-          badgeBg: b.badgeBg,
-          badgeText: b.badgeText
-        });
-      }
+  function playTone(freq = 580) {
+    if (!state.soundOn) return;
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.06);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.065);
+    } catch (e) {}
+  }
 
-      const coreFonts = [
-        "Poppins", "Montserrat", "Inter", "Roboto", "Playfair Display", "Merriweather",
-        "Lora", "Oswald", "Raleway", "Nunito", "Ubuntu", "Work Sans", "Rubik",
-        "DM Sans", "Plus Jakarta Sans", "Space Grotesk", "Outfit", "Manrope", "Sora",
-        "Bitter", "Crimson Pro", "Libre Baskerville", "PT Serif", "Source Sans 3",
-        "Fira Sans", "JetBrains Mono", "Cinzel", "Cormorant Garamond", "Josefin Sans",
-        "Quicksand", "Mulish", "Karla", "Cabin", "Arvo", "Exo 2", "Rajdhani",
-        "Orbitron", "Bebas Neue", "Anton", "Comfortaa", "Pacifico", "Caveat"
-      ];
-      const fallbacks = ["sans-serif", "serif", "monospace", "cursive", "Georgia, serif"];
-      const FONTS_500 = [];
-      for (let i = 0; i < 500; i++) {
-        const f = coreFonts[i % coreFonts.length];
-        const fb = fallbacks[i % fallbacks.length];
-        const tier = Math.floor(i / coreFonts.length) + 1;
-        FONTS_500.push({
-          label: f + " — Style " + tier + " (" + (i + 1) + "/500)",
-          css: "'" + f + "', " + fb
-        });
-      }
+  function addExtraSection(title, bodyHtml = "Add section details here...") {
+    const id = "sec_" + Date.now() + "_" + Math.floor(Math.random() * 1000);
+    state.extraSections.push({ id, title, html: bodyHtml });
+    renderExtraSections();
+    playTone(640);
+    syncDb();
+  }
 
-      const bStyles = ["solid", "double", "dashed", "dotted", "groove", "ridge"];
-      const bRadii = ["8px", "14px", "20px", "26px", "4px"];
-      const bWidths = ["2px", "3px", "4px", "5px"];
-      const BORDERS_300 = [];
-      for (let i = 0; i < 300; i++) {
-        const st = bStyles[i % bStyles.length];
-        const rad = bRadii[i % bRadii.length];
-        const w = bWidths[i % bWidths.length];
-        const col = (i % 3 === 1) ? "var(--accent)" : "var(--primary)";
-        BORDERS_300.push({
-          id: i + 1,
-          label: "Page Border #" + (i + 1) + " (" + st + ", " + rad + ")",
-          border: w + " " + st + " " + col,
-          radius: rad
-        });
-      }
+  function renderExtraSections() {
+    customSectionsContainer.innerHTML = "";
+    (state.extraSections || []).forEach(sec => {
+      const secEl = document.createElement("section");
+      secEl.className = "doc-sec";
+      secEl.dataset.secId = sec.id;
 
-      const dClasses = ["", "divider-double", "divider-dashed", "divider-dotted", "divider-gradient", "divider-diamond", "divider-star"];
-      const DIVIDERS_300 = [];
-      for (let i = 0; i < 300; i++) {
-        const cls = dClasses[i % dClasses.length];
-        DIVIDERS_300.push({
-          id: i + 1,
-          label: "Divider Line #" + (i + 1) + (cls ? " (" + cls.replace("divider-", "") + ")" : " (classic)"),
-          className: cls
-        });
-      }
+      const headRow = document.createElement("div");
+      headRow.className = "sec-head-row";
 
-      function trigger3DPulse() {
-        const sheetEl = document.getElementById("resumeSheet");
-        if (!animationsEnabled || !sheetEl) return;
-        sheetEl.classList.remove("pulse-3d");
-        void sheetEl.offsetWidth;
-        sheetEl.classList.add("pulse-3d");
-      }
-
-      function applyThemeByIndex(idx) {
-        currentThemeIdx = ((Number(idx) % THEMES.length) + THEMES.length) % THEMES.length;
-        const t = THEMES[currentThemeIdx];
-        const root = document.documentElement;
-        root.style.setProperty("--primary", t.primary);
-        root.style.setProperty("--primary-light", t.light);
-        root.style.setProperty("--accent", t.accent);
-        root.style.setProperty("--bg-canvas", t.bg);
-        root.style.setProperty("--paper-bg", t.paper);
-        root.style.setProperty("--badge-bg", t.badgeBg);
-        root.style.setProperty("--badge-text", t.badgeText);
-        const sel = document.getElementById("themeSelect");
-        const lbl = document.getElementById("currentThemeName");
-        if (sel) sel.value = String(currentThemeIdx);
-        if (lbl) lbl.textContent = t.name;
-        playChime();
-        trigger3DPulse();
-        showToast("Theme: " + t.name + " (" + (currentThemeIdx + 1) + "/210)");
-      }
-
-      function applyFontByName(cssFont) {
-        if (!cssFont) return;
-        document.documentElement.style.setProperty("--font-body", cssFont);
-        document.documentElement.style.setProperty("--font-heading", cssFont);
-        const cleanName = cssFont.split(",")[0].replace(/'/g, "").trim();
-        const lbl = document.getElementById("currentFontLabel");
-        if (lbl) lbl.textContent = cleanName;
-        playTone(620, 0.06, "sine", 0.05);
-        showToast("Font applied: " + cleanName);
-      }
-
-      function applyBorderByIndex(idx) {
-        currentBorderIdx = ((Number(idx) % BORDERS_300.length) + BORDERS_300.length) % BORDERS_300.length;
-        const b = BORDERS_300[currentBorderIdx];
-        document.documentElement.style.setProperty("--page-border-style", b.border);
-        document.documentElement.style.setProperty("--page-border-radius", b.radius);
-        const sel = document.getElementById("borderSelect");
-        const lbl = document.getElementById("currentBorderLabel");
-        if (sel) sel.value = String(currentBorderIdx);
-        if (lbl) lbl.textContent = "#" + b.id;
-        playTone(460, 0.06, "triangle", 0.05);
-      }
-
-      function applyDividerByIndex(idx) {
-        currentDividerIdx = ((Number(idx) % DIVIDERS_300.length) + DIVIDERS_300.length) % DIVIDERS_300.length;
-        const d = DIVIDERS_300[currentDividerIdx];
-        document.querySelectorAll("[data-divider-slot]").forEach(function (el) {
-          el.className = ("custom-divider " + d.className).trim();
-        });
-        const sel = document.getElementById("dividerSelect");
-        const lbl = document.getElementById("currentDividerLabel");
-        if (sel) sel.value = String(currentDividerIdx);
-        if (lbl) lbl.textContent = "#" + d.id;
-        playTone(580, 0.06, "triangle", 0.05);
-      }
-
-      function populateFonts(list) {
-        const fontSel = document.getElementById("fontSelect");
-        if (!fontSel) return;
-        fontSel.innerHTML = list.map(function (f) {
-          return '<option value="' + f.css.replace(/"/g, "&quot;") + '">' + f.label + '</option>';
-        }).join("");
-        if (list.length) fontSel.value = list[0].css;
-      }
-
-      function setupAll() {
-        const themeSel = document.getElementById("themeSelect");
-        if (themeSel) {
-          themeSel.innerHTML = THEMES.map(function (t, idx) {
-            return '<option value="' + idx + '">' + t.id + '. ' + t.name + ' [' + t.category + ']</option>';
-          }).join("");
-        }
-
-        const borderSel = document.getElementById("borderSelect");
-        if (borderSel) {
-          borderSel.innerHTML = BORDERS_300.map(function (b, idx) {
-            return '<option value="' + idx + '">' + b.label + '</option>';
-          }).join("");
-        }
-
-        const divSel = document.getElementById("dividerSelect");
-        if (divSel) {
-          divSel.innerHTML = DIVIDERS_300.map(function (d, idx) {
-            return '<option value="' + idx + '">' + d.label + '</option>';
-          }).join("");
-        }
-
-        populateFonts(FONTS_500);
-        initPersistentPhoto();
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", setupAll);
-      } else {
-        setupAll();
-      }
-
-      document.addEventListener("click", function (e) {
-        const target = e.target.closest("button");
-        if (!target) return;
-        const id = target.id;
-        const sheetEl = document.getElementById("resumeSheet");
-        const imgEl = document.getElementById("profilePhoto");
-        const fileInputEl = document.getElementById("photoFileInput");
-
-        if (id === "toggleStudioBtn") {
-          document.getElementById("customizerPanel").classList.toggle("hidden");
-          target.classList.toggle("active");
-          playTone(600, 0.06, "sine", 0.05);
-        } else if (id === "prevThemeBtn") {
-          applyThemeByIndex(currentThemeIdx - 1);
-        } else if (id === "nextThemeBtn") {
-          applyThemeByIndex(currentThemeIdx + 1);
-        } else if (id === "prevBorderBtn") {
-          applyBorderByIndex(currentBorderIdx - 1);
-        } else if (id === "nextBorderBtn") {
-          applyBorderByIndex(currentBorderIdx + 1);
-        } else if (id === "prevDividerBtn") {
-          applyDividerByIndex(currentDividerIdx - 1);
-        } else if (id === "nextDividerBtn") {
-          applyDividerByIndex(currentDividerIdx + 1);
-        } else if (id === "fontDownBtn") {
-          baseFontSize = Math.max(11, baseFontSize - 1);
-          document.documentElement.style.setProperty("--font-size-base", baseFontSize + "px");
-        } else if (id === "fontUpBtn") {
-          baseFontSize = Math.min(18, baseFontSize + 1);
-          document.documentElement.style.setProperty("--font-size-base", baseFontSize + "px");
-        } else if (id === "resetStylesBtn") {
-          baseFontSize = 14;
-          document.documentElement.style.setProperty("--font-size-base", "14px");
-          applyThemeByIndex(0);
-          applyBorderByIndex(0);
-          applyDividerByIndex(0);
-          applyFontByName("'Poppins', sans-serif");
-          const frame = document.getElementById("photoFrame");
-          if (frame) frame.classList.remove("shape-circle", "shape-rounded", "shape-sharp");
-          showToast("Styles reset. Your active photo is preserved.");
-        } else if (target.classList.contains("shape-btn")) {
-          const frame = document.getElementById("photoFrame");
-          if (frame) {
-            frame.classList.remove("shape-circle", "shape-rounded", "shape-sharp");
-            const s = target.getAttribute("data-shape");
-            if (s && s !== "default") frame.classList.add(s);
-          }
-          playChime();
-        } else if (target.classList.contains("fmt-btn") && target.getAttribute("data-cmd")) {
-          document.execCommand(target.getAttribute("data-cmd"), false, null);
-          playTone(680, 0.05, "sine", 0.04);
-        } else if (id === "addExpBtn") {
-          const expSection = document.getElementById("experienceSection");
-          if (expSection) {
-            const card = document.createElement("div");
-            card.className = "entry-card";
-            card.innerHTML = '<div class="entry-top"><div><span class="entry-title" contenteditable="true">Role / Designation Title</span> <span class="entry-org" contenteditable="true">— Organization Name</span></div><span class="entry-period" contenteditable="true">Year – Year</span></div><ul class="bullet-list" contenteditable="true"><li>Key responsibility or achievement summary.</li></ul>';
-            expSection.appendChild(card);
-            playChime();
-            showToast("New experience entry added.");
-          }
-        } else if (id === "changePhotoTopBtn" || id === "changePhotoCardBtn") {
-          playTone(540, 0.06, "sine", 0.05);
-          if (fileInputEl) {
-            fileInputEl.value = "";
-            fileInputEl.click();
-          }
-        } else if (id === "resetPhotoDefaultBtn") {
-          try { localStorage.removeItem(PERSISTENT_PHOTO_KEY); } catch (err) {}
-          applyDefaultPhoto(imgEl);
-          playChime();
-          trigger3DPulse();
-          showToast("Default photo restored.");
-        } else if (id === "pulse3DBtn") {
-          playChime();
-          trigger3DPulse();
-          showToast("3D Motion Pulse played!");
-        } else if (id === "tiltToggleBtn") {
-          animationsEnabled = !animationsEnabled;
-          document.body.classList.toggle("anim-paused", !animationsEnabled);
-          target.textContent = "Animations: " + (animationsEnabled ? "ON" : "OFF");
-          target.classList.toggle("active", animationsEnabled);
-          if (!animationsEnabled && sheetEl) sheetEl.style.transform = "none";
-          playTone(animationsEnabled ? 700 : 380, 0.07, "triangle", 0.05);
-        } else if (id === "soundToggleBtn") {
-          soundEnabled = !soundEnabled;
-          target.textContent = "Sound: " + (soundEnabled ? "ON" : "OFF");
-          target.classList.toggle("active", soundEnabled);
-          if (soundEnabled) playChime();
-        } else if (id === "saveColorPdfBtn") {
-          playChime();
-          if (!sheetEl) return;
-          const prevTransform = sheetEl.style.transform;
-          const cardPhotoBtn = document.getElementById("changePhotoCardBtn");
-          sheetEl.style.transform = "none";
-          if (cardPhotoBtn) cardPhotoBtn.style.visibility = "hidden";
-          if (typeof html2pdf !== "undefined") {
-            showToast("Generating Color PDF (Avula_Sureshkumar_Resume.pdf)...");
-            const opt = {
-              margin: [6, 6, 6, 6],
-              filename: "Avula_Sureshkumar_Resume.pdf",
-              image: { type: "jpeg", quality: 0.98 },
-              html2canvas: { scale: 2, useCORS: true, allowTaint: true, backgroundColor: "#ffffff" },
-              jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-            };
-            html2pdf().set(opt).from(sheetEl).save().then(function () {
-              sheetEl.style.transform = prevTransform;
-              if (cardPhotoBtn) cardPhotoBtn.style.visibility = "visible";
-              showToast("Color PDF saved! Check Downloads folder (Ctrl + J).");
-            }).catch(function () {
-              sheetEl.style.transform = prevTransform;
-              if (cardPhotoBtn) cardPhotoBtn.style.visibility = "visible";
-              window.print();
-            });
-          } else {
-            window.print();
-            sheetEl.style.transform = prevTransform;
-            if (cardPhotoBtn) cardPhotoBtn.style.visibility = "visible";
-          }
-        } else if (id === "downloadHtmlBtn") {
-          playChime();
-          try {
-            const currentImgSrc = (imgEl && imgEl.getAttribute("src")) || DEFAULT_FALLBACK_SVG;
-            const docClone = document.documentElement.cloneNode(true);
-            const clonedImg = docClone.querySelector("#profilePhoto");
-            if (clonedImg) clonedImg.setAttribute("src", currentImgSrc);
-            const htmlContent = "<!DOCTYPE html>\n" + docClone.outerHTML;
-            const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = "index.html";
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
-            showToast("Downloaded index.html with your active photo & styles embedded!");
-          } catch (err) {
-            showToast("Download blocked in preview. Open index.html in Chrome/Edge.");
-          }
-        }
+      const h2 = document.createElement("h2");
+      h2.className = "sec-heading";
+      h2.contentEditable = "true";
+      h2.textContent = sec.title;
+      h2.addEventListener("input", () => {
+        sec.title = h2.textContent;
+        syncDb();
       });
 
-      document.addEventListener("change", function (e) {
-        const el = e.target;
-        if (!el) return;
-        if (el.id === "themeSelect") {
-          applyThemeByIndex(el.value);
-        } else if (el.id === "themeCategoryFilter") {
-          const cat = el.value;
-          const list = cat === "ALL" ? THEMES : THEMES.filter(function (t) { return t.category === cat; });
-          const themeSel = document.getElementById("themeSelect");
-          const countLbl = document.getElementById("themeCountLabel");
-          if (themeSel) {
-            themeSel.innerHTML = list.map(function (t) {
-              const realIdx = THEMES.indexOf(t);
-              return '<option value="' + realIdx + '">' + t.id + '. ' + t.name + '</option>';
-            }).join("");
-          }
-          if (countLbl) countLbl.textContent = String(list.length);
-          if (list.length) applyThemeByIndex(THEMES.indexOf(list[0]));
-        } else if (el.id === "fontSelect") {
-          applyFontByName(el.value);
-        } else if (el.id === "borderSelect") {
-          applyBorderByIndex(el.value);
-        } else if (el.id === "dividerSelect") {
-          applyDividerByIndex(el.value);
-        } else if (el.id === "textColorPicker") {
-          document.execCommand("foreColor", false, el.value);
-        } else if (el.id === "bgColorPicker") {
-          document.execCommand("hiliteColor", false, el.value);
-        } else if (el.id === "photoFileInput") {
-          const file = el.files && el.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = function (ev) {
-            const dataUrl = ev.target && ev.target.result;
-            const imgEl = document.getElementById("profilePhoto");
-            if (imgEl && typeof dataUrl === "string") {
-              imgEl.onerror = null;
-              imgEl.src = dataUrl;
-              try { localStorage.setItem(PERSISTENT_PHOTO_KEY, dataUrl); } catch (err) {}
-              playChime();
-              trigger3DPulse();
-              showToast("Photo saved! It will stay until you add another photo.");
-            }
-          };
-          reader.readAsDataURL(file);
-        }
+      const delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "remove-sec-btn";
+      delBtn.title = "Remove Section";
+      delBtn.textContent = "×";
+      delBtn.addEventListener("click", () => {
+        state.extraSections = state.extraSections.filter(item => item.id !== sec.id);
+        renderExtraSections();
+        playTone(420);
+        syncDb();
       });
 
-      document.addEventListener("input", function (e) {
-        const el = e.target;
-        if (el && el.id === "fontSearchInput") {
-          const q = el.value.trim().toLowerCase();
-          const filtered = q ? FONTS_500.filter(function (f) { return f.label.toLowerCase().includes(q); }) : FONTS_500;
-          populateFonts(filtered.length ? filtered : FONTS_500);
-          if (filtered.length) {
-            applyFontByName(filtered[0].css);
-          }
-        }
+      headRow.appendChild(h2);
+      headRow.appendChild(delBtn);
+
+      const p = document.createElement("p");
+      p.contentEditable = "true";
+      p.innerHTML = sec.html;
+      p.addEventListener("input", () => {
+        sec.html = p.innerHTML;
+        syncDb();
       });
 
-      document.addEventListener("mousemove", function (e) {
-        const sheetEl = document.getElementById("resumeSheet");
-        if (!animationsEnabled || !sheetEl || window.innerWidth < 768) return;
-        if (sheetEl.classList.contains("pulse-3d")) return;
-        const rect = sheetEl.getBoundingClientRect();
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        const dx = (e.clientX - cx) / (window.innerWidth / 2);
-        const dy = (e.clientY - cy) / (window.innerHeight / 2);
-        const rotY = Math.max(-6, Math.min(6, dx * 5));
-        const rotX = Math.max(-6, Math.min(6, -dy * 5));
-        sheetEl.style.transform = "perspective(1500px) rotateX(" + rotX.toFixed(2) + "deg) rotateY(" + rotY.toFixed(2) + "deg)";
-      });
-    })();
-  </script>
+      secEl.appendChild(headRow);
+      secEl.appendChild(p);
+      customSectionsContainer.appendChild(secEl);
+    });
+  }
+
+  SECTIONS_50.forEach(secTitle => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "preset-item-btn";
+    btn.textContent = "+ " + secTitle;
+    btn.addEventListener("click", () => {
+      addExtraSection(secTitle, `Details for ${secTitle}...`);
+      presetDrawer.classList.remove("open");
+    });
+    presetList.appendChild(btn);
+  });
+
+  function applyAll(next) {
+    state = {
+      ...makeInitialState(),
+      ...next,
+      fields: { ...defaultMap, ...(next && next.fields ? next.fields : {}) },
+      extraSections: Array.isArray(next && next.extraSections) ? next.extraSections : []
+    };
+
+    const tpl = TEMPLATES_200[state.templateIdx] || TEMPLATES_200[0];
+    const acc = state.accent || tpl.accent;
+    const ink = state.ink || "#0f172a";
+
+    document.documentElement.style.setProperty("--accent", acc);
+    document.documentElement.style.setProperty("--accent-soft", tpl.soft);
+    document.documentElement.style.setProperty("--paper", tpl.paper);
+    document.documentElement.style.setProperty("--bg", tpl.bg);
+    document.documentElement.style.setProperty("--ink", ink);
+    document.documentElement.style.setProperty("--font-main", tpl.font);
+    document.documentElement.style.setProperty("--sec-border", tpl.secBorder);
+    document.documentElement.style.setProperty("--card-border", tpl.cardBorder);
+    document.documentElement.style.setProperty("--radius", tpl.radius);
+
+    resumeDoc.className = "resume-doc " + tpl.layoutClass + (state.motion3d ? " motion-3d" : "");
+    templateSelect.value = String(state.templateIdx || 0);
+    accentPicker.value = acc.startsWith("#") ? acc : "#1e3a8a";
+    inkPicker.value = ink.startsWith("#") ? ink : "#0f172a";
+    profileImg.src = state.photo || DEFAULT_PHOTO;
+
+    motionBtn.textContent = "3D: " + (state.motion3d ? "ON" : "OFF");
+    motionBtn.classList.toggle("on", Boolean(state.motion3d));
+    soundBtn.textContent = "Sound: " + (state.soundOn ? "ON" : "OFF");
+    soundBtn.classList.toggle("on", Boolean(state.soundOn));
+
+    baseEditables.forEach(el => {
+      const k = el.dataset.key;
+      if (Object.prototype.hasOwnProperty.call(state.fields, k)) {
+        el.innerHTML = state.fields[k];
+      }
+    });
+
+    renderExtraSections();
+
+    if (state.savedAt) {
+      dbTimestamp.textContent = "Saved: " + state.savedAt;
+    }
+  }
+
+  async function syncDb() {
+    state.savedAt = new Date().toLocaleString();
+    baseEditables.forEach(el => {
+      state.fields[el.dataset.key] = el.innerHTML;
+    });
+
+    try {
+      localStorage.setItem(LOCAL_DB_KEY, JSON.stringify(state));
+      dbStatus.textContent = "DB Synced";
+      dbTimestamp.textContent = "Saved: " + state.savedAt;
+    } catch (e) {
+      dbStatus.textContent = "Storage Full";
+    }
+
+    if (FIREBASE_DB_URL) {
+      try {
+        await fetch(FIREBASE_DB_URL + ".json", {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(state)
+        });
+        dbStatus.textContent = "Cloud DB Synced";
+      } catch (e) {
+        dbStatus.textContent = "Local DB Saved";
+      }
+    }
+  }
+
+  profileImg.addEventListener("error", () => {
+    if (profileImg.getAttribute("src") !== DEFAULT_PHOTO) {
+      profileImg.src = DEFAULT_PHOTO;
+    }
+  });
+
+  photoInput.addEventListener("change", e => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      state.photo = reader.result;
+      profileImg.src = state.photo;
+      playTone(660);
+      syncDb();
+    };
+    reader.readAsDataURL(file);
+  });
+
+  defaultPhotoBtn.addEventListener("click", () => {
+    state.photo = DEFAULT_PHOTO;
+    profileImg.src = DEFAULT_PHOTO;
+    photoInput.value = "";
+    playTone(520);
+    syncDb();
+  });
+
+  templateSelect.addEventListener("change", e => {
+    state.templateIdx = Number(e.target.value) || 0;
+    state.accent = TEMPLATES_200[state.templateIdx].accent;
+    playTone(620);
+    applyAll(state);
+    syncDb();
+  });
+
+  open50SectionsBtn.addEventListener("click", () => {
+    presetDrawer.classList.toggle("open");
+    playTone(590);
+  });
+
+  closeDrawerBtn.addEventListener("click", () => {
+    presetDrawer.classList.remove("open");
+  });
+
+  addCustomSecBtn.addEventListener("click", () => {
+    const title = prompt("Enter new section title:", "Additional Highlights");
+    if (title && title.trim()) {
+      addExtraSection(title.trim(), "Add custom details here...");
+    }
+  });
+
+  accentPicker.addEventListener("input", e => {
+    state.accent = e.target.value;
+    document.documentElement.style.setProperty("--accent", state.accent);
+    syncDb();
+  });
+
+  inkPicker.addEventListener("input", e => {
+    state.ink = e.target.value;
+    document.documentElement.style.setProperty("--ink", state.ink);
+    syncDb();
+  });
+
+  boldBtn.addEventListener("click", () => {
+    document.execCommand("bold", false, null);
+    playTone(680);
+    syncDb();
+  });
+
+  italicBtn.addEventListener("click", () => {
+    document.execCommand("italic", false, null);
+    playTone(640);
+    syncDb();
+  });
+
+  motionBtn.addEventListener("click", () => {
+    state.motion3d = !state.motion3d;
+    playTone(state.motion3d ? 700 : 420);
+    applyAll(state);
+    syncDb();
+  });
+
+  soundBtn.addEventListener("click", () => {
+    const prev = state.soundOn;
+    state.soundOn = !state.soundOn;
+    if (prev) playTone(380);
+    applyAll(state);
+    syncDb();
+  });
+
+  resumeDoc.addEventListener("mousemove", e => {
+    if (!state.motion3d || window.innerWidth <= 768) return;
+    const r = resumeDoc.getBoundingClientRect();
+    const dx = (e.clientX - r.left) / r.width - 0.5;
+    const dy = (e.clientY - r.top) / r.height - 0.5;
+    resumeDoc.style.transform = `rotateY(${dx * 3}deg) rotateX(${-dy * 3}deg)`;
+  });
+
+  resumeDoc.addEventListener("mouseleave", () => {
+    resumeDoc.style.transform = "";
+  });
+
+  baseEditables.forEach(el => {
+    el.addEventListener("input", () => {
+      syncDb();
+    });
+  });
+
+  colourPdfBtn.addEventListener("click", () => {
+    document.body.classList.remove("print-bw");
+    playTone(720);
+    window.print();
+  });
+
+  bwPdfBtn.addEventListener("click", () => {
+    document.body.classList.add("print-bw");
+    playTone(490);
+    window.print();
+    setTimeout(() => document.body.classList.remove("print-bw"), 700);
+  });
+
+  resetBtn.addEventListener("click", () => {
+    localStorage.removeItem(LOCAL_DB_KEY);
+    playTone(360);
+    applyAll(makeInitialState());
+    dbTimestamp.textContent = "Reset to defaults";
+  });
+
+  (async function init() {
+    let loaded = null;
+    try {
+      const raw = localStorage.getItem(LOCAL_DB_KEY);
+      if (raw) loaded = JSON.parse(raw);
+    } catch (e) {}
+
+    if (FIREBASE_DB_URL) {
+      try {
+        const res = await fetch(FIREBASE_DB_URL + ".json");
+        if (res.ok) {
+          const cloud = await res.json();
+          if (cloud && cloud.fields) loaded = cloud;
+        }
+      } catch (e) {}
+    }
+
+    applyAll(loaded || makeInitialState());
+  })();
+</script>
 </body>
 </html>
