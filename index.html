@@ -35,7 +35,6 @@
     overflow-x: hidden;
   }
 
-  /* 100 Pointer / Touch Effects Layer */
   #fxLayer {
     position: fixed;
     inset: 0;
@@ -66,7 +65,6 @@
     }
   }
 
-  /* Header */
   .hero-top {
     text-align: center;
     padding: 16px 12px 8px;
@@ -85,7 +83,6 @@
     color: #dbeafe;
   }
 
-  /* Studio Control Bar */
   .studio-toolbar {
     position: sticky;
     top: 0;
@@ -162,7 +159,6 @@
     color: #dcfce7;
   }
 
-  /* Live Box Adjustment Bar when Editing a Box */
   .box-adjust-bar {
     display: none;
     position: fixed;
@@ -215,7 +211,6 @@
     border-color: #f87171;
   }
 
-  /* 50 Predefined Sections Drawer */
   .drawer-50 {
     display: none;
     position: fixed;
@@ -270,7 +265,6 @@
     cursor: pointer;
   }
 
-  /* A4 Stage */
   .a4-stage {
     padding: 16px 10px 76px;
     display: flex;
@@ -368,7 +362,6 @@
     display: block;
   }
 
-  /* Sections & Neat Line-by-Line Items */
   .sections-stack {
     position: relative;
     z-index: 4;
@@ -416,10 +409,6 @@
     color: var(--muted);
   }
 
-  .drag-handle:active {
-    cursor: grabbing;
-  }
-
   .sec-symbol {
     font-size: 12.5px;
   }
@@ -460,7 +449,6 @@
     color: #991b1b;
   }
 
-  /* Editable Box with Drag-Resize & Rotate Cursors */
   .editable-box {
     position: relative;
     padding: 5px 7px;
@@ -513,16 +501,11 @@
     display: none;
   }
 
-  .rotate-grip:active {
-    cursor: grabbing;
-  }
-
   .editable-box.editing-active .resize-grip,
   .editable-box.editing-active .rotate-grip {
     display: block;
   }
 
-  /* Signature & Footer */
   .signature-zone {
     margin-top: 9px;
     padding: 7px 10px;
@@ -575,7 +558,6 @@
     color: var(--ink);
   }
 
-  /* Save Modal */
   .save-modal {
     display: none;
     position: fixed;
@@ -640,7 +622,6 @@
     margin-bottom: 12px;
   }
 
-  /* B&W Mode */
   body.bw-print,
   body.bw-print .a4-card,
   body.bw-print .a4-card * {
@@ -801,7 +782,6 @@
   <button type="button" class="tool-btn dark" id="resetDbBtn">Reset DB</button>
 </div>
 
-<!-- Live Floating Box Adjustment Controls when any editable box is selected -->
 <div class="box-adjust-bar" id="boxAdjustBar">
   <span class="adj-label" id="adjBoxName">Box Adjust:</span>
   <button type="button" class="adj-btn" id="adjWPlus">W+</button>
@@ -900,7 +880,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     )));
 
   const DB_STORAGE_KEY = "sureshkumar_8d_100fx_boxadj_v1";
-  const FIREBASE_DB_URL = "";
+  const FIREBASE_DB_URL = "https://sureshkumar-reaume-sync-default-rtdb.firebaseio.com/resume_live";
 
   const THEMES = [
     { name: "Royal Sapphire", accent: "#1d4ed8", soft: "#eff6ff", paper: "#ffffff", font: '"Segoe UI", Arial, sans-serif' },
@@ -1320,32 +1300,27 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     });
   }
 
-  // Floating Adjustment Bar Actions
   $("adjWPlus").addEventListener("click", () => {
     if (!activeBoxEl) return;
-    const cur = activeBoxEl.offsetWidth || 680;
-    activeBoxEl.style.width = Math.min(760, cur + 30) + "px";
+    activeBoxEl.style.width = Math.min(760, (activeBoxEl.offsetWidth || 680) + 30) + "px";
     saveDb();
   });
 
   $("adjWMinus").addEventListener("click", () => {
     if (!activeBoxEl) return;
-    const cur = activeBoxEl.offsetWidth || 680;
-    activeBoxEl.style.width = Math.max(220, cur - 30) + "px";
+    activeBoxEl.style.width = Math.max(220, (activeBoxEl.offsetWidth || 680) - 30) + "px";
     saveDb();
   });
 
   $("adjHPlus").addEventListener("click", () => {
     if (!activeBoxEl) return;
-    const cur = activeBoxEl.offsetHeight || 36;
-    activeBoxEl.style.minHeight = (cur + 16) + "px";
+    activeBoxEl.style.minHeight = ((activeBoxEl.offsetHeight || 36) + 16) + "px";
     saveDb();
   });
 
   $("adjHMinus").addEventListener("click", () => {
     if (!activeBoxEl) return;
-    const cur = activeBoxEl.offsetHeight || 36;
-    activeBoxEl.style.minHeight = Math.max(26, cur - 16) + "px";
+    activeBoxEl.style.minHeight = Math.max(26, (activeBoxEl.offsetHeight || 36) - 16) + "px";
     saveDb();
   });
 
@@ -1864,7 +1839,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
 
     if (FIREBASE_DB_URL) {
       try {
-        const res = await fetch(FIREBASE_DB_URL + ".json");
+        const res = await fetch(FIREBASE_DB_URL + ".json?t=" + Date.now());
         if (res.ok) {
           const cloud = await res.json();
           if (cloud && Array.isArray(cloud.sections)) loaded = cloud;
