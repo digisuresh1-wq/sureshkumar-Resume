@@ -409,6 +409,10 @@
     color: var(--muted);
   }
 
+  .drag-handle:active {
+    cursor: grabbing;
+  }
+
   .sec-symbol {
     font-size: 12.5px;
   }
@@ -499,6 +503,10 @@
     text-align: center;
     color: var(--accent);
     display: none;
+  }
+
+  .rotate-grip:active {
+    cursor: grabbing;
   }
 
   .editable-box.editing-active .resize-grip,
@@ -739,7 +747,7 @@
 
 <header class="hero-top">
   <h1>SURESHKUMAR AVULA</h1>
-  <p>8D Executive Resume Studio · 100 Effects &amp; 100 Sounds · Text 3D · Live Box Adjuster · A4 Live DB</p>
+  <p>8D Executive Resume Studio · 100 Effects &amp; 100 Sounds · Text 3D · Live Box Adjuster · Permanent DB</p>
 </header>
 
 <div class="studio-toolbar" id="studioToolbar">
@@ -852,7 +860,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
 
     <footer class="sheet-footer">
       <span class="brand-mark" contenteditable="true" data-key="copyright_mark">@ Sureshkumar Avula</span>
-      <span id="dbStatusText">A4 · Live DB Ready</span>
+      <span id="dbStatusText">A4 · Permanent DB Ready</span>
     </footer>
   </article>
 </main>
@@ -880,7 +888,61 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     )));
 
   const DB_STORAGE_KEY = "sureshkumar_8d_100fx_boxadj_v1";
+  const PHOTO_STORAGE_KEY = "sureshkumar_permanent_photo_v1";
+  const IDB_NAME = "SureshkumarResumeDB";
+  const IDB_STORE = "resume_store";
   const FIREBASE_DB_URL = "https://sureshkumar-reaume-sync-default-rtdb.firebaseio.com/resume_live";
+
+  // IndexedDB helper (పెద్ద ఫోటోలు కూడా పోకుండా పర్మనెంట్‌గా సేవ్ చేయడానికి)
+  function openIdb() {
+    return new Promise((resolve, reject) => {
+      if (!("indexedDB" in window)) return reject(new Error("No IndexedDB"));
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => {
+        const db = req.result;
+        if (!db.objectStoreNames.contains(IDB_STORE)) {
+          db.createObjectStore(IDB_STORE);
+        }
+      };
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function idbSet(key, val) {
+    try {
+      const db = await openIdb();
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).put(val, key);
+      await new Promise((res, rej) => {
+        tx.oncomplete = res;
+        tx.onerror = () => rej(tx.error);
+      });
+    } catch (e) {}
+  }
+
+  async function idbGet(key) {
+    try {
+      const db = await openIdb();
+      const tx = db.transaction(IDB_STORE, "readonly");
+      const req = tx.objectStore(IDB_STORE).get(key);
+      return await new Promise((res, rej) => {
+        req.onsuccess = () => res(req.result);
+        req.onerror = () => rej(req.error);
+      });
+    } catch (e) {
+      return null;
+    }
+  }
+
+  async function idbClearAll() {
+    try {
+      const db = await openIdb();
+      const tx = db.transaction(IDB_STORE, "readwrite");
+      tx.objectStore(IDB_STORE).clear();
+      await new Promise(res => { tx.oncomplete = res; });
+    } catch (e) {}
+  }
 
   const THEMES = [
     { name: "Royal Sapphire", accent: "#1d4ed8", soft: "#eff6ff", paper: "#ffffff", font: '"Segoe UI", Arial, sans-serif' },
@@ -1217,12 +1279,13 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
 
   function renderPhoto(src) {
     const img = $("profilePhoto");
+    const chosen = (typeof src === "string" && src.trim().length > 20) ? src.trim() : DEFAULT_PHOTO_BASE64;
     img.onerror = () => {
       if (img.src !== DEFAULT_PHOTO_BASE64) {
         img.src = DEFAULT_PHOTO_BASE64;
       }
     };
-    img.src = src || DEFAULT_PHOTO_BASE64;
+    img.src = chosen;
   }
 
   function renderLinesHtml(rawText) {
@@ -1572,11 +1635,19 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
   });
 
   function applyState(next) {
+    const safePhoto =
+      next && typeof next.photo === "string" && next.photo.trim().length > 20
+        ? next.photo.trim()
+        : state.photo || DEFAULT_PHOTO_BASE64;
+
     state = {
       ...createInitialState(),
       ...next,
+      photo: safePhoto,
       staticFields: { ...defaultStatic, ...(next && next.staticFields ? next.staticFields : {}) },
-      sections: Array.isArray(next && next.sections) ? next.sections : defaultSectionsList()
+      sections: Array.isArray(next && next.sections) && next.sections.length > 0
+        ? next.sections
+        : defaultSectionsList()
     };
 
     const t = THEMES[state.themeIdx] || THEMES[0];
@@ -1638,14 +1709,29 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
       state.staticFields[el.dataset.key] = el.innerHTML;
     });
 
+    // 1. ఫోటోని ప్రత్యేకంగా IndexedDB & localStorage లో పర్మనెంట్‌గా సేవ్ చేయడం
+    await idbSet("permanent_photo", state.photo);
+    await idbSet("full_resume_state", state);
+    try {
+      localStorage.setItem(PHOTO_STORAGE_KEY, state.photo);
+    } catch (e) {}
+
+    // 2. మొత్తం స్టేట్‌ను localStorage లో సేవ్ చేయడం (సైజు పరిమితి దాటితే ఫోటో లేకుండా మిగతా డేటా అయినా సేఫ్‌గా ఉంచడం)
     try {
       localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(state));
       $("dbBadge").textContent = "DB Synced";
       $("dbStatusText").textContent = "A4 · Saved: " + state.savedAt;
     } catch (e) {
-      $("dbBadge").textContent = "Local Limit";
+      try {
+        const lightState = { ...state, photo: DEFAULT_PHOTO_BASE64 };
+        localStorage.setItem(DB_STORAGE_KEY, JSON.stringify(lightState));
+        $("dbBadge").textContent = "IDB + Cloud Saved";
+      } catch (e2) {
+        $("dbBadge").textContent = "IDB Saved";
+      }
     }
 
+    // 3. Firebase Realtime DB లో సేవ్ చేయడం
     if (FIREBASE_DB_URL) {
       try {
         await fetch(FIREBASE_DB_URL + ".json", {
@@ -1655,7 +1741,7 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
         });
         $("dbBadge").textContent = "Cloud DB Synced";
       } catch (e) {
-        $("dbBadge").textContent = "Local DB Saved";
+        $("dbBadge").textContent = "Local + IDB Saved";
       }
     }
   }
@@ -1786,23 +1872,29 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
     saveDb();
   });
 
+  // ఫోటో అప్‌లోడ్ చేసినప్పుడు ఎట్టి పరిస్థితుల్లోనూ పోకుండా తక్షణమే IndexedDB + localStorage + Firebase లో లాక్ అవుతుంది
   $("photoInput").addEventListener("change", e => {
     const file = e.target.files && e.target.files[0];
     if (!file || !file.type.startsWith("image/")) return;
     const reader = new FileReader();
-    reader.onload = () => {
-      state.photo = reader.result;
-      renderPhoto(state.photo);
-      saveDb();
+    reader.onload = async () => {
+      const dataUrl = reader.result;
+      state.photo = dataUrl;
+      renderPhoto(dataUrl);
+      await idbSet("permanent_photo", dataUrl);
+      try { localStorage.setItem(PHOTO_STORAGE_KEY, dataUrl); } catch (err) {}
+      await saveDb();
     };
     reader.readAsDataURL(file);
   });
 
-  $("defaultPhotoBtn").addEventListener("click", () => {
+  $("defaultPhotoBtn").addEventListener("click", async () => {
     state.photo = DEFAULT_PHOTO_BASE64;
     $("photoInput").value = "";
     renderPhoto(DEFAULT_PHOTO_BASE64);
-    saveDb();
+    await idbSet("permanent_photo", DEFAULT_PHOTO_BASE64);
+    try { localStorage.setItem(PHOTO_STORAGE_KEY, DEFAULT_PHOTO_BASE64); } catch (err) {}
+    await saveDb();
   });
 
   $("open50Drawer").addEventListener("click", () => $("drawer50").classList.toggle("open"));
@@ -1822,32 +1914,71 @@ Portfolio: https://digisuresh1-wq.github.io/sureshkumar-Resume/ · LinkedIn: htt
   $("saveColorPdfBtn").addEventListener("click", () => openSaveModal("colour"));
   $("saveBwPdfBtn").addEventListener("click", () => openSaveModal("bw"));
 
-  $("resetDbBtn").addEventListener("click", () => {
-    if (confirm("Reset resume data and DB back to default?")) {
+  // యూజర్ explicitly Reset DB నొక్కినప్పుడు మాత్రమే డిలీట్ అవుతుంది
+  $("resetDbBtn").addEventListener("click", async () => {
+    if (confirm("Are you sure you want to delete saved resume data and photo and reset to default?")) {
       localStorage.removeItem(DB_STORAGE_KEY);
-      applyState(createInitialState());
+      localStorage.removeItem(PHOTO_STORAGE_KEY);
+      await idbClearAll();
+      state = createInitialState();
+      applyState(state);
+      await saveDb();
       $("dbStatusText").textContent = "A4 · Reset to Default";
     }
   });
 
   (async function boot() {
     let loaded = null;
+
+    // 1. IndexedDB నుండి లోడ్
     try {
-      const raw = localStorage.getItem(DB_STORAGE_KEY);
-      if (raw) loaded = JSON.parse(raw);
+      const idbState = await idbGet("full_resume_state");
+      if (idbState && typeof idbState === "object") loaded = idbState;
     } catch (e) {}
 
+    // 2. localStorage నుండి లోడ్
+    if (!loaded) {
+      try {
+        const raw = localStorage.getItem(DB_STORAGE_KEY);
+        if (raw) loaded = JSON.parse(raw);
+      } catch (e) {}
+    }
+
+    // 3. Firebase నుండి లేటెస్ట్ డేటా లోడ్
     if (FIREBASE_DB_URL) {
       try {
         const res = await fetch(FIREBASE_DB_URL + ".json?t=" + Date.now());
         if (res.ok) {
           const cloud = await res.json();
-          if (cloud && Array.isArray(cloud.sections)) loaded = cloud;
+          if (cloud && typeof cloud === "object" && Array.isArray(cloud.sections) && cloud.sections.length > 0) {
+            loaded = cloud;
+          }
         }
       } catch (e) {}
     }
 
-    applyState(loaded || createInitialState());
+    // 4. ఫోటో ఎక్కడా మిస్ అవ్వకుండా పర్మనెంట్ ఫోటో బ్యాకప్ నుండి రికవరీ చేయడం
+    let backupPhoto = null;
+    try {
+      backupPhoto = (await idbGet("permanent_photo")) || localStorage.getItem(PHOTO_STORAGE_KEY);
+    } catch (e) {}
+
+    if (loaded) {
+      if (!loaded.photo || loaded.photo === DEFAULT_PHOTO_BASE64) {
+        if (backupPhoto && backupPhoto.length > 20) {
+          loaded.photo = backupPhoto;
+        }
+      }
+      applyState(loaded);
+    } else {
+      const init = createInitialState();
+      if (backupPhoto && backupPhoto.length > 20) init.photo = backupPhoto;
+      applyState(init);
+    }
+
+    if (FIREBASE_DB_URL && (!loaded || !loaded.savedAt)) {
+      saveDb();
+    }
   })();
 </script>
 </body>
